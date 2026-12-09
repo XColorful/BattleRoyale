@@ -1,6 +1,10 @@
 package xiao.battleroyale.api.minecraft.command;
 
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.server.permissions.LevelBasedPermissionSet;
+import net.minecraft.server.permissions.Permission;
+import net.minecraft.server.permissions.PermissionLevel;
+import net.minecraft.server.permissions.PermissionSet;
 
 import java.util.function.Predicate;
 
@@ -11,13 +15,13 @@ public class CommandLevel {
      */
     public static boolean hasPermission(CommandSourceStack sourceStack, int level) {
         // [1.20.1, 1.21.11)
-        return sourceStack.hasPermission(level);
+//        return sourceStack.hasPermission(level);
 
         // [1.21.11, )
-//        return sourceStack.permissions()
-//                .hasPermission(
-//                        new Permission.HasCommandLevel(PermissionLevel.byId(level))
-//                );
+        return sourceStack.permissions()
+                .hasPermission(
+                        new Permission.HasCommandLevel(PermissionLevel.byId(level))
+                );
     }
 
     /**
@@ -45,11 +49,11 @@ public class CommandLevel {
      *     <li>调用方如需左值则使用 {@code var permission} 来跨版本编译期兼容</li>
      * </ul>
      */
-    public static int permission(int level) {
+    public static PermissionSet permission(int level) {
         // [1.20.1, 1.21.11)
-        return level;
+//        return level;
 
         // [1.21.11, )
-//        return LevelBasedPermissionSet.forLevel(PermissionLevel.byId(level));
+        return LevelBasedPermissionSet.forLevel(PermissionLevel.byId(level));
     }
 }
