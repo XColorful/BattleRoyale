@@ -12,7 +12,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerContainerEvent;
 import org.jetbrains.annotations.Nullable;
 import xiao.battleroyale.api.event.EventType;
 import xiao.battleroyale.api.event.IPlayerCloseContainerEvent;
-import xiao.battleroyale.api.minecraft.CommandLevel;
+import xiao.battleroyale.api.minecraft.command.CommandLevel;
 import xiao.battleroyale.util.CommandUtils;
 
 public class NeoPlayerCloseContainerEvent extends NeoEvent implements IPlayerCloseContainerEvent {
