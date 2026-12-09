@@ -221,7 +221,8 @@ public class CommandArgument {
     }
 
     public static <T> ResourceArgument<T> _resource(CommandBuildContext context, ResourceKey<? extends Registry<T>> key) {
-        return ResourceArgument.resource(context, key);
+//        return ResourceArgument.getStructure(context, name);
+        return ResourceKeyArgument.getStructure(context, name);
     }
 
     public static <T> ResourceOrTagArgument<T> _resourceOrTag(CommandBuildContext context, ResourceKey<? extends Registry<T>> key) {
