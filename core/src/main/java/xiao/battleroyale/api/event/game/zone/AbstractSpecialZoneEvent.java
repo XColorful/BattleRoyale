@@ -11,7 +11,7 @@ import xiao.battleroyale.BattleRoyale;
 import xiao.battleroyale.api.event.game.AbstractGameEvent;
 import xiao.battleroyale.api.game.IGameManager;
 import xiao.battleroyale.api.game.zone.gamezone.IGameZone;
-import xiao.battleroyale.api.minecraft.CommandLevel;
+import xiao.battleroyale.api.minecraft.command.CommandLevel;
 import xiao.battleroyale.common.game.zone.ZoneManager;
 import xiao.battleroyale.util.CommandUtils;
 
