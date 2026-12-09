@@ -14,8 +14,8 @@ import org.jetbrains.annotations.Nullable;
 import xiao.battleroyale.BattleRoyale;
 import xiao.battleroyale.api.game.IGameManager;
 import xiao.battleroyale.api.game.lobby.IGameLobbyManager;
-import xiao.battleroyale.common.game.team.GamePlayer;
 import xiao.battleroyale.api.minecraft.command.CommandArgument;
+import xiao.battleroyale.common.game.team.GamePlayer;
 
 import static xiao.battleroyale.command.CommandArg.*;
 

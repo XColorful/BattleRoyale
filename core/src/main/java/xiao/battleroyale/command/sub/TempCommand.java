@@ -8,10 +8,10 @@ import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import xiao.battleroyale.BattleRoyale;
 import xiao.battleroyale.api.data.TempDataTag;
+import xiao.battleroyale.api.minecraft.command.CommandArgument;
 import xiao.battleroyale.api.minecraft.command.CommandLevel;
 import xiao.battleroyale.data.io.TempDataManager;
 import xiao.battleroyale.init.CommandSelector;
-import xiao.battleroyale.api.minecraft.command.CommandArgument;
 
 import static xiao.battleroyale.command.CommandArg.*;
 
