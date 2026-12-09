@@ -278,7 +278,7 @@ public class CommandUtils {
 
         try {
             InstantiatedFunction<CommandSourceStack> instantiated =
-                    function.instantiate(null, manager.getDispatcher());
+                    function.instantiate(null);
             executeCommandInContext(source, (context) -> {
                 ExecutionContext.queueInitialFunctionCall(context, instantiated, source, CommandResultCallback.EMPTY);
             });

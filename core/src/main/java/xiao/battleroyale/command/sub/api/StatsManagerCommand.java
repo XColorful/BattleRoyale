@@ -1,8 +1,8 @@
 package xiao.battleroyale.command.sub.api;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -30,14 +30,14 @@ public class StatsManagerCommand {
                                 )
                         )
                         .then(Commands.literal(BY_ID)
-                                .then(Commands.argument(ID, IntegerArgumentType.integer(0))
+                                .then(Commands.argument(ID, IntegerArgument.integer(0))
                                         .executes(StatsManagerCommand::isInRecordGamePlayersByGamePlayerId)
                                 )
                         )
                 )
                 .then(Commands.literal(SAVE_STATS)
                         .executes(StatsManagerCommand::saveStats)
-                        .then(Commands.argument(FILE_PATH, StringArgumentType.string())
+                        .then(Commands.argument(FILE_PATH, StringArgument.string())
                                 .executes(StatsManagerCommand::saveStatsWithPath)
                         )
                 );
@@ -56,7 +56,7 @@ public class StatsManagerCommand {
     }
     private static int isInRecordGamePlayersByGamePlayerId(CommandContext<CommandSourceStack> context) {
         IGameMainManager gameManager = BattleRoyale.getGameManager();
-        int playerId = IntegerArgumentType.getInteger(context, ID);
+        int playerId = IntegerArgument.getInteger(context, ID);
         @Nullable GamePlayer gamePlayer = gameManager.getTeamManager().getGamePlayerBySingleId(playerId);
         return gamePlayer != null && gameManager.getStatsManager().isInRecordGamePlayers(gamePlayer) ? Command.SINGLE_SUCCESS : 0;
     }
@@ -69,7 +69,7 @@ public class StatsManagerCommand {
         }
     }
     private static int saveStatsWithPath(CommandContext<CommandSourceStack> context) {
-        String path = StringArgumentType.getString(context, FILE_PATH);
+        String path = StringArgument.getString(context, FILE_PATH);
         try {
             BattleRoyale.getGameManager().getStatsManager().saveStats(path);
             return Command.SINGLE_SUCCESS;

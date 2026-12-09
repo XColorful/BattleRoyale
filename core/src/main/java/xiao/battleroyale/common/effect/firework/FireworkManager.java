@@ -107,7 +107,7 @@ public class FireworkManager implements IFireworkManager {
         IntList colors = IntList.of(colorArray);
 
         // 确定爆炸形状 (使用 Shape.byId 静态方法)
-        FireworkExplosion.Shape shape = FireworkExplosion.Shape.byId(random.nextInt(5)); // 0-4 对应五种形状
+        FireworkExplosion.Shape shape = FireworkExplosion.Shape.values()[random.nextInt(5)]; // 0-4 对应五种形状
 
         // 创建 FireworkExplosion 记录
         FireworkExplosion explosion = new FireworkExplosion(

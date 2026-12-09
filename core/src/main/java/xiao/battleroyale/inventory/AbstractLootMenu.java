@@ -41,7 +41,7 @@ public abstract class AbstractLootMenu extends AbstractContainerMenu {
                 if (index >= size) {
                     break;
                 }
-                this.addSlot(new Slot(lootContainer, index, 8 + col * 18, offset + row * 18));
+                this.addSlot(new Slot(lootContainer, index, 8 + col * 18, offset + row * 18, Slot.Section.CONTAINER));
             }
         }
     }
@@ -51,14 +51,14 @@ public abstract class AbstractLootMenu extends AbstractContainerMenu {
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
                 int index = 9 + col + row * 9;
-                this.addSlot(new Slot(playerInventory, index, 8 + col * 18, offset + row * 18));
+                this.addSlot(new Slot(playerInventory, index, 8 + col * 18, offset + row * 18, Slot.Section.INVENTORY));
             }
         }
         // 玩家快捷栏槽位
         for (int row = 3; row < 4; row++) {
             for (int col = 0; col < 9; col++) {
                 int index = col;
-                this.addSlot(new Slot(playerInventory, index, 8 + col * 18, offset + row * 18 + 4));
+                this.addSlot(new Slot(playerInventory, index, 8 + col * 18, offset + row * 18 + 4, Slot.Section.HOTBAR));
             }
         }
     }

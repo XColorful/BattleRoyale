@@ -1,12 +1,13 @@
 package xiao.battleroyale.command.sub;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.network.chat.Component;
 import xiao.battleroyale.BattleRoyale;
 
@@ -29,12 +30,12 @@ public class RegisterCommand {
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         return Commands.literal(REGISTER)
                 .then(Commands.literal(MANAGER)
-                                .then(Commands.argument(PROTOCOL, StringArgumentType.string())
-                                        .suggests((context, builder) -> {
+                                .then(Commands.argument(PROTOCOL, StringArgument.string())
+                                        .suggests(((ServerOnlyCustomSuggestion) (server, context, builder) -> {
                                             synchronized (lock) {
-                                                return SharedSuggestionProvider.suggest(EXTRA_PROTOCOLS, builder);
+                                                return SuggestionContext.suggest(EXTRA_PROTOCOLS, builder);
                                             }
-                                        })
+                                        }).toBrigadier())
                                         .executes(RegisterCommand::registerManager)
                                 )
                 );
@@ -43,7 +44,7 @@ public class RegisterCommand {
 
     public static int registerManager(CommandContext<CommandSourceStack> context) {
         CommandSourceStack source = context.getSource();
-        String protocol = StringArgumentType.getString(context, PROTOCOL);
+        String protocol = StringArgument.getString(context, PROTOCOL);
         if (BattleRoyale.registerManager(source, protocol)) {
             source.sendSuccess(() -> Component.translatable("battleroyale.message.register_manager_success", protocol), true);
             return Command.SINGLE_SUCCESS;

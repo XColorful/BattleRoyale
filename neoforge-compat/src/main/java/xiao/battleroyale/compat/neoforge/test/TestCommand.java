@@ -1,6 +1,6 @@
 package xiao.battleroyale.compat.neoforge.test;
 
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
@@ -25,7 +25,7 @@ public class TestCommand {
         event.getDispatcher().register(Commands.literal("cbr")
                 .then(Commands.literal("db")
                         .then(Commands.literal("testNeo")
-                                .then(Commands.argument("count", IntegerArgumentType.integer(1))
+                                .then(Commands.argument("count", IntegerArgument.integer(1))
                                         .executes(TestCommand::testNeoPostEvent)
                                 )
                         )
@@ -41,7 +41,7 @@ public class TestCommand {
 
         CommandSourceStack source = context.getSource();
         int count = 0;
-        int total = IntegerArgumentType.getInteger(context, "count");
+        int total = IntegerArgument.getInteger(context, "count");
 
         NeoForge.EVENT_BUS.register(_Handler.INSTANCE);
 

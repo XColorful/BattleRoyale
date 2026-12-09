@@ -1,7 +1,7 @@
 package xiao.battleroyale.developer.gm.command.sub;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
@@ -23,24 +23,24 @@ public class LootManager {
                 .then(Commands.literal(useFullName ? QUEUED_CHUNK : QUEUED_CHUNK_SHORT)
                         .then(Commands.literal(ALL)
                                 .executes(context -> deleteQueuedChunk(context, Integer.MAX_VALUE)))
-                        .then(Commands.argument(AMOUNT, IntegerArgumentType.integer())
-                                .executes(context -> deleteQueuedChunk(context, IntegerArgumentType.getInteger(context, AMOUNT))))));
+                        .then(Commands.argument(AMOUNT, IntegerArgument.integer())
+                                .executes(context -> deleteQueuedChunk(context, IntegerArgument.getInteger(context, AMOUNT))))));
         // 清理区块缓存
         // /battleroyale gamemaster delete processedchunk [amount / all]
         gmCommand.then(Commands.literal(useFullName ? DELETE : DELETE_SHORT)
                 .then(Commands.literal(useFullName ? PROCESSED_CHUNK : PROCESSED_CHUNK_SHORT)
                         .then(Commands.literal(ALL)
                                 .executes(context -> deleteProcessedChunk(context, Integer.MAX_VALUE)))
-                        .then(Commands.argument(AMOUNT, IntegerArgumentType.integer())
-                                .executes(context -> deleteProcessedChunk(context, IntegerArgumentType.getInteger(context, AMOUNT))))));
+                        .then(Commands.argument(AMOUNT, IntegerArgument.integer())
+                                .executes(context -> deleteProcessedChunk(context, IntegerArgument.getInteger(context, AMOUNT))))));
         // 清理中心缓存
         // /battleroyale gamemaster delete cachedcenter [amount / all]
         gmCommand.then(Commands.literal(useFullName ? DELETE : DELETE_SHORT)
                 .then(Commands.literal(useFullName ? CACHED_CENTER : CACHED_CENTER_SHORT)
                         .then(Commands.literal(ALL)
                                 .executes(context -> deleteCachedCenter(context, Integer.MAX_VALUE)))
-                        .then(Commands.argument(AMOUNT, IntegerArgumentType.integer())
-                                .executes(context -> deleteCachedCenter(context, IntegerArgumentType.getInteger(context, AMOUNT))))));
+                        .then(Commands.argument(AMOUNT, IntegerArgument.integer())
+                                .executes(context -> deleteCachedCenter(context, IntegerArgument.getInteger(context, AMOUNT))))));
     }
 
     /**

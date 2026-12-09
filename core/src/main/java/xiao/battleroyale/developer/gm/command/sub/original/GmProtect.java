@@ -1,7 +1,7 @@
 package xiao.battleroyale.developer.gm.command.sub.original;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -25,7 +25,7 @@ public class GmProtect {
         // 无摔传送
         // /battleroyale original saveteleport [id / entity / xyz]
         ogCommand.then(Commands.literal(useFullName ? SAVE_TELEPORT : SAVE_TELEPORT_SHORT)
-                .then(Commands.argument(SINGLE_ID, IntegerArgumentType.integer())
+                .then(Commands.argument(SINGLE_ID, IntegerArgument.integer())
                         .executes(GmProtect::saveTeleportById))
                 .then(Commands.argument(ENTITY, EntityArgument.entity())
                         .executes(GmProtect::saveTeleportByEntity))
@@ -45,7 +45,7 @@ public class GmProtect {
      * 无摔传送
      */
     private static int saveTeleportById(CommandContext<CommandSourceStack> context) {
-        final int id = IntegerArgumentType.getInteger(context, SINGLE_ID);
+        final int id = IntegerArgument.getInteger(context, SINGLE_ID);
         context.getSource().sendSuccess(() -> Component.literal("Executing saveteleport for ID: " + id), false);
         return Command.SINGLE_SUCCESS;
     }

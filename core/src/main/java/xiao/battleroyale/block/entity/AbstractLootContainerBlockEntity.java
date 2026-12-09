@@ -1,7 +1,7 @@
 package xiao.battleroyale.block.entity;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
@@ -134,7 +134,7 @@ public abstract class AbstractLootContainerBlockEntity extends AbstractLootBlock
     }
 
     @Override
-    public @NotNull CompoundTag getUpdateTag(HolderLookup.@NotNull Provider p_329179_) {
+    public @NotNull CompoundTag getUpdateTag(HolderGetter.@NotNull Provider p_329179_) {
         TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, p_329179_);
         saveAdditional(output);
         return output.buildResult();

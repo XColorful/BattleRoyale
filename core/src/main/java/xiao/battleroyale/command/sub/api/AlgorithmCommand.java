@@ -1,17 +1,17 @@
 package xiao.battleroyale.command.sub.api;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.DoubleArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.DoubleArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestLiteralString;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.coordinates.Vec3Argument;
 import net.minecraft.world.entity.Entity;
@@ -83,9 +83,9 @@ public class AlgorithmCommand {
                 // 生成点位
                 .then(Commands.argument(POS, Vec3Argument.vec3())
                         .then(Commands.argument(XYZ, Vec3Argument.vec3())
-                                .then(Commands.argument(COUNT, IntegerArgumentType.integer(1, MAX_DISTRIBUTED_COUNT))
-                                        .then(Commands.argument(ALLOW_ON_BORDER, BoolArgumentType.bool())
-                                                .then(Commands.argument(GLOBAL_SHRINK_RATIO, DoubleArgumentType.doubleArg())
+                                .then(Commands.argument(COUNT, IntegerArgument.integer(1, MAX_DISTRIBUTED_COUNT))
+                                        .then(Commands.argument(ALLOW_ON_BORDER, BooleanArgument.bool())
+                                                .then(Commands.argument(GLOBAL_SHRINK_RATIO, DoubleArgument.doubleArg())
                                                         .executes(distribute)
                                                 )
                                         )
@@ -93,9 +93,9 @@ public class AlgorithmCommand {
                         )
                 )
                 .then(Commands.argument(XYZ, Vec3Argument.vec3())
-                        .then(Commands.argument(COUNT, IntegerArgumentType.integer(1, MAX_DISTRIBUTED_COUNT))
-                                .then(Commands.argument(ALLOW_ON_BORDER, BoolArgumentType.bool())
-                                        .then(Commands.argument(GLOBAL_SHRINK_RATIO, DoubleArgumentType.doubleArg())
+                        .then(Commands.argument(COUNT, IntegerArgument.integer(1, MAX_DISTRIBUTED_COUNT))
+                                .then(Commands.argument(ALLOW_ON_BORDER, BooleanArgument.bool())
+                                        .then(Commands.argument(GLOBAL_SHRINK_RATIO, DoubleArgument.doubleArg())
                                                 .executes(distributeAt)
                                         )
                                 )
@@ -104,15 +104,15 @@ public class AlgorithmCommand {
                 // 操作点位
                 .then(Commands.literal(SHUFFLE).executes(shuffle))
                 .then(Commands.literal(BOUND)
-                        .then(Commands.argument(MIN_POINT, IntegerArgumentType.integer(1))
-                                .then(Commands.argument(MAX_POINT, IntegerArgumentType.integer(MAX_DISTRIBUTED_COUNT))
+                        .then(Commands.argument(MIN_POINT, IntegerArgument.integer(1))
+                                .then(Commands.argument(MAX_POINT, IntegerArgument.integer(MAX_DISTRIBUTED_COUNT))
                                         .executes(bound)
                                 )
                         )
                 )
                 .then(Commands.literal(RANDOM_RANGE)
                         .then(Commands.argument(XYZ, Vec3Argument.vec3())
-                                .then(Commands.argument(RANGE_TYPE, StringArgumentType.word())
+                                .then(Commands.argument(RANGE_TYPE, StringArgument.word())
                                         .suggests(RANGE_TYPE_SUGGESTS)
                                         .executes(randomRange)
                                 )
@@ -121,15 +121,11 @@ public class AlgorithmCommand {
 
                 // TeleportScheduler
                 .then(Commands.literal(TELEPORT)
-                        .then(Commands.argument(FIND_GROUND, BoolArgumentType.bool())
-                                .then(Commands.argument(MAX_HANG_TIME, IntegerArgumentType.integer(0))
+                        .then(Commands.argument(FIND_GROUND, BooleanArgument.bool())
+                                .then(Commands.argument(MAX_HANG_TIME, IntegerArgument.integer(0))
                                         .then(Commands.literal(GAME_PLAYER)
-                                                .then(Commands.argument(TYPE, StringArgumentType.word())
-                                                        .suggests((context, builder) -> {
-                                                            builder.suggest(GAME_PLAYERS);
-                                                            builder.suggest(STANDING_GAME_PLAYERS);
-                                                            return builder.buildFuture();
-                                                        })
+                                                .then(Commands.argument(TYPE, StringArgument.word())
+                                                        .suggests(SuggestLiteralString.suggestLiteral(GAME_PLAYERS, STANDING_GAME_PLAYERS))
                                                         .executes(teleportGamePlayers)
                                                 )
                                         )
@@ -143,14 +139,13 @@ public class AlgorithmCommand {
                 );
     }
 
-    private static final SuggestionProvider<CommandSourceStack> RANGE_TYPE_SUGGESTS = (context, builder) ->
-            SharedSuggestionProvider.suggest(new String[]{
+    private static final SuggestionProvider<CommandSourceStack> RANGE_TYPE_SUGGESTS = SuggestLiteralString.suggestLiteral(new String[]{
                     RANDOM_ADJUST_XYZ,
                     RANDOM_ADJUST_XZ_EXPAND_Y,
                     SCALE_XYZ,
                     RANDOM_CIRCLE_XZ_EXPAND_Y,
                     RANDOM_SPHERE_XYZ
-            }, builder);
+            });
 
     private static void applyRandomRange(List<Vec3> vec3List, Vec3 xyz, String rangeType) {
         switch (rangeType) {
@@ -169,23 +164,23 @@ public class AlgorithmCommand {
         return LAST_RECTANGLE_GRID.size();
     }
     private static int rectangleGridBound(CommandContext<CommandSourceStack> context) {
-        int minIndex = IntegerArgumentType.getInteger(context, MIN_POINT) - 1;
-        int maxIndex = IntegerArgumentType.getInteger(context, MAX_POINT) - 1;
+        int minIndex = IntegerArgument.getInteger(context, MIN_POINT) - 1;
+        int maxIndex = IntegerArgument.getInteger(context, MAX_POINT) - 1;
         LAST_RECTANGLE_GRID = ListUtils.getSubListSafely(LAST_RECTANGLE_GRID, minIndex, maxIndex);
         return LAST_RECTANGLE_GRID.size();
     }
     private static int rectangleGridRandomRange(CommandContext<CommandSourceStack> context) {
         if (LAST_RECTANGLE_GRID.isEmpty()) return -1;
-        applyRandomRange(LAST_RECTANGLE_GRID, Vec3Argument.getVec3(context, XYZ), StringArgumentType.getString(context, RANGE_TYPE));
+        applyRandomRange(LAST_RECTANGLE_GRID, Vec3Argument.getVec3(context, XYZ), StringArgument.getString(context, RANGE_TYPE));
         return LAST_RECTANGLE_GRID.size();
     }
     private static int rectangleGrid(CommandContext<CommandSourceStack> context) {
         IRectangleGrid rectangleGrid = BattleRoyale.getAlgorithmApi().rectangleGrid();
         LAST_RECTANGLE_GRID = rectangleGrid.distributed(Vec3Argument.getVec3(context, POS),
                 Vec3Argument.getVec3(context, XYZ),
-                IntegerArgumentType.getInteger(context, COUNT),
-                BoolArgumentType.getBool(context, ALLOW_ON_BORDER),
-                DoubleArgumentType.getDouble(context, GLOBAL_SHRINK_RATIO)
+                IntegerArgument.getInteger(context, COUNT),
+                BooleanArgument.getBool(context, ALLOW_ON_BORDER),
+                DoubleArgument.getDouble(context, GLOBAL_SHRINK_RATIO)
         );
         return LAST_RECTANGLE_GRID.size();
     }
@@ -193,17 +188,17 @@ public class AlgorithmCommand {
         IRectangleGrid rectangleGrid = BattleRoyale.getAlgorithmApi().rectangleGrid();
         LAST_RECTANGLE_GRID = rectangleGrid.distributed(context.getSource().getPosition(),
                 Vec3Argument.getVec3(context, XYZ),
-                IntegerArgumentType.getInteger(context, COUNT),
-                BoolArgumentType.getBool(context, ALLOW_ON_BORDER),
-                DoubleArgumentType.getDouble(context, GLOBAL_SHRINK_RATIO)
+                IntegerArgument.getInteger(context, COUNT),
+                BooleanArgument.getBool(context, ALLOW_ON_BORDER),
+                DoubleArgument.getDouble(context, GLOBAL_SHRINK_RATIO)
         );
         return LAST_RECTANGLE_GRID.size();
     }
     // TeleportScheduler
     private static int rectangleGridTeleportGamePlayers(CommandContext<CommandSourceStack> context) {
-        boolean findGround = BoolArgumentType.getBool(context, FIND_GROUND);
-        int maxHangTime = IntegerArgumentType.getInteger(context, MAX_HANG_TIME);
-        List<GamePlayer> gamePlayers = switch (StringArgumentType.getString(context, TYPE)) {
+        boolean findGround = BooleanArgument.getBool(context, FIND_GROUND);
+        int maxHangTime = IntegerArgument.getInteger(context, MAX_HANG_TIME);
+        List<GamePlayer> gamePlayers = switch (StringArgument.getString(context, TYPE)) {
             case GAME_PLAYERS -> BattleRoyale.getGameManager().getTeamManager().getGamePlayers();
             case STANDING_GAME_PLAYERS -> BattleRoyale.getGameManager().getTeamManager().getStandingGamePlayers();
             default -> new ArrayList<>();
@@ -213,8 +208,8 @@ public class AlgorithmCommand {
                 ? Command.SINGLE_SUCCESS : 0;
     }
     private static int rectangleGridTeleportPlayers(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        boolean findGround = BoolArgumentType.getBool(context, FIND_GROUND);
-        int maxHangTime = IntegerArgumentType.getInteger(context, MAX_HANG_TIME);
+        boolean findGround = BooleanArgument.getBool(context, FIND_GROUND);
+        int maxHangTime = IntegerArgument.getInteger(context, MAX_HANG_TIME);
         Collection<? extends Entity> players = EntityArgument.getEntities(context, ALL);
         if (players.isEmpty() || LAST_RECTANGLE_GRID.isEmpty()) return 0;
         return TeleportScheduler.createWithPlayers(context.getSource().getLevel().dimension(), LAST_RECTANGLE_GRID, findGround, maxHangTime, players)
@@ -228,23 +223,23 @@ public class AlgorithmCommand {
         return LAST_GOLDEN_SPIRAL.size();
     }
     private static int goldenSpiralBound(CommandContext<CommandSourceStack> context) {
-        int minIndex = IntegerArgumentType.getInteger(context, MIN_POINT) - 1;
-        int maxIndex = IntegerArgumentType.getInteger(context, MAX_POINT) - 1;
+        int minIndex = IntegerArgument.getInteger(context, MIN_POINT) - 1;
+        int maxIndex = IntegerArgument.getInteger(context, MAX_POINT) - 1;
         LAST_GOLDEN_SPIRAL = ListUtils.getSubListSafely(LAST_GOLDEN_SPIRAL, minIndex, maxIndex);
         return LAST_GOLDEN_SPIRAL.size();
     }
     private static int goldenSpiralRandomRange(CommandContext<CommandSourceStack> context) {
         if (LAST_GOLDEN_SPIRAL.isEmpty()) return -1;
-        applyRandomRange(LAST_GOLDEN_SPIRAL, Vec3Argument.getVec3(context, XYZ), StringArgumentType.getString(context, RANGE_TYPE));
+        applyRandomRange(LAST_GOLDEN_SPIRAL, Vec3Argument.getVec3(context, XYZ), StringArgument.getString(context, RANGE_TYPE));
         return LAST_GOLDEN_SPIRAL.size();
     }
     private static int goldenSpiral(CommandContext<CommandSourceStack> context) {
         IGoldenSpiral algorithm = BattleRoyale.getAlgorithmApi().goldenSpiral();
         LAST_GOLDEN_SPIRAL = algorithm.distributed(Vec3Argument.getVec3(context, POS),
                 Vec3Argument.getVec3(context, XYZ),
-                IntegerArgumentType.getInteger(context, COUNT),
-                BoolArgumentType.getBool(context, ALLOW_ON_BORDER),
-                DoubleArgumentType.getDouble(context, GLOBAL_SHRINK_RATIO)
+                IntegerArgument.getInteger(context, COUNT),
+                BooleanArgument.getBool(context, ALLOW_ON_BORDER),
+                DoubleArgument.getDouble(context, GLOBAL_SHRINK_RATIO)
         );
         return LAST_GOLDEN_SPIRAL.size();
     }
@@ -252,17 +247,17 @@ public class AlgorithmCommand {
         IGoldenSpiral algorithm = BattleRoyale.getAlgorithmApi().goldenSpiral();
         LAST_GOLDEN_SPIRAL = algorithm.distributed(context.getSource().getPosition(),
                 Vec3Argument.getVec3(context, XYZ),
-                IntegerArgumentType.getInteger(context, COUNT),
-                BoolArgumentType.getBool(context, ALLOW_ON_BORDER),
-                DoubleArgumentType.getDouble(context, GLOBAL_SHRINK_RATIO)
+                IntegerArgument.getInteger(context, COUNT),
+                BooleanArgument.getBool(context, ALLOW_ON_BORDER),
+                DoubleArgument.getDouble(context, GLOBAL_SHRINK_RATIO)
         );
         return LAST_GOLDEN_SPIRAL.size();
     }
     // TeleportScheduler
     private static int goldenSpiralTeleportGamePlayers(CommandContext<CommandSourceStack> context) {
-        boolean findGround = BoolArgumentType.getBool(context, FIND_GROUND);
-        int maxHangTime = IntegerArgumentType.getInteger(context, MAX_HANG_TIME);
-        List<GamePlayer> gamePlayers = switch (StringArgumentType.getString(context, TYPE)) {
+        boolean findGround = BooleanArgument.getBool(context, FIND_GROUND);
+        int maxHangTime = IntegerArgument.getInteger(context, MAX_HANG_TIME);
+        List<GamePlayer> gamePlayers = switch (StringArgument.getString(context, TYPE)) {
             case GAME_PLAYERS -> BattleRoyale.getGameManager().getTeamManager().getGamePlayers();
             case STANDING_GAME_PLAYERS -> BattleRoyale.getGameManager().getTeamManager().getStandingGamePlayers();
             default -> new ArrayList<>();
@@ -272,8 +267,8 @@ public class AlgorithmCommand {
                 ? Command.SINGLE_SUCCESS : 0;
     }
     private static int goldenSpiralTeleportPlayers(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        boolean findGround = BoolArgumentType.getBool(context, FIND_GROUND);
-        int maxHangTime = IntegerArgumentType.getInteger(context, MAX_HANG_TIME);
+        boolean findGround = BooleanArgument.getBool(context, FIND_GROUND);
+        int maxHangTime = IntegerArgument.getInteger(context, MAX_HANG_TIME);
         Collection<? extends Entity> players = EntityArgument.getEntities(context, ALL);
         if (players.isEmpty() || LAST_GOLDEN_SPIRAL.isEmpty()) return 0;
         return TeleportScheduler.createWithPlayers(context.getSource().getLevel().dimension(), LAST_GOLDEN_SPIRAL, findGround, maxHangTime, players)
@@ -287,23 +282,23 @@ public class AlgorithmCommand {
         return LAST_CIRCLE_GRID.size();
     }
     private static int circleGridBound(CommandContext<CommandSourceStack> context) {
-        int minIndex = IntegerArgumentType.getInteger(context, MIN_POINT) - 1;
-        int maxIndex = IntegerArgumentType.getInteger(context, MAX_POINT) - 1;
+        int minIndex = IntegerArgument.getInteger(context, MIN_POINT) - 1;
+        int maxIndex = IntegerArgument.getInteger(context, MAX_POINT) - 1;
         LAST_CIRCLE_GRID = ListUtils.getSubListSafely(LAST_CIRCLE_GRID, minIndex, maxIndex);
         return LAST_CIRCLE_GRID.size();
     }
     private static int circleGridRandomRange(CommandContext<CommandSourceStack> context) {
         if (LAST_CIRCLE_GRID.isEmpty()) return -1;
-        applyRandomRange(LAST_CIRCLE_GRID, Vec3Argument.getVec3(context, XYZ), StringArgumentType.getString(context, RANGE_TYPE));
+        applyRandomRange(LAST_CIRCLE_GRID, Vec3Argument.getVec3(context, XYZ), StringArgument.getString(context, RANGE_TYPE));
         return LAST_CIRCLE_GRID.size();
     }
     private static int circleGrid(CommandContext<CommandSourceStack> context) {
         ICircleGrid algorithm = BattleRoyale.getAlgorithmApi().circleGrid();
         LAST_CIRCLE_GRID = algorithm.distributed(Vec3Argument.getVec3(context, POS),
                 Vec3Argument.getVec3(context, XYZ),
-                IntegerArgumentType.getInteger(context, COUNT),
-                BoolArgumentType.getBool(context, ALLOW_ON_BORDER),
-                DoubleArgumentType.getDouble(context, GLOBAL_SHRINK_RATIO)
+                IntegerArgument.getInteger(context, COUNT),
+                BooleanArgument.getBool(context, ALLOW_ON_BORDER),
+                DoubleArgument.getDouble(context, GLOBAL_SHRINK_RATIO)
         );
         return LAST_CIRCLE_GRID.size();
     }
@@ -311,17 +306,17 @@ public class AlgorithmCommand {
         ICircleGrid algorithm = BattleRoyale.getAlgorithmApi().circleGrid();
         LAST_CIRCLE_GRID = algorithm.distributed(context.getSource().getPosition(),
                 Vec3Argument.getVec3(context, XYZ),
-                IntegerArgumentType.getInteger(context, COUNT),
-                BoolArgumentType.getBool(context, ALLOW_ON_BORDER),
-                DoubleArgumentType.getDouble(context, GLOBAL_SHRINK_RATIO)
+                IntegerArgument.getInteger(context, COUNT),
+                BooleanArgument.getBool(context, ALLOW_ON_BORDER),
+                DoubleArgument.getDouble(context, GLOBAL_SHRINK_RATIO)
         );
         return LAST_CIRCLE_GRID.size();
     }
     // TeleportScheduler
     private static int circleGridTeleportGamePlayers(CommandContext<CommandSourceStack> context) {
-        boolean findGround = BoolArgumentType.getBool(context, FIND_GROUND);
-        int maxHangTime = IntegerArgumentType.getInteger(context, MAX_HANG_TIME);
-        List<GamePlayer> gamePlayers = switch (StringArgumentType.getString(context, TYPE)) {
+        boolean findGround = BooleanArgument.getBool(context, FIND_GROUND);
+        int maxHangTime = IntegerArgument.getInteger(context, MAX_HANG_TIME);
+        List<GamePlayer> gamePlayers = switch (StringArgument.getString(context, TYPE)) {
             case GAME_PLAYERS -> BattleRoyale.getGameManager().getTeamManager().getGamePlayers();
             case STANDING_GAME_PLAYERS -> BattleRoyale.getGameManager().getTeamManager().getStandingGamePlayers();
             default -> new ArrayList<>();
@@ -331,8 +326,8 @@ public class AlgorithmCommand {
                 ? Command.SINGLE_SUCCESS : 0;
     }
     private static int circleGridTeleportPlayers(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        boolean findGround = BoolArgumentType.getBool(context, FIND_GROUND);
-        int maxHangTime = IntegerArgumentType.getInteger(context, MAX_HANG_TIME);
+        boolean findGround = BooleanArgument.getBool(context, FIND_GROUND);
+        int maxHangTime = IntegerArgument.getInteger(context, MAX_HANG_TIME);
         Collection<? extends Entity> players = EntityArgument.getEntities(context, ALL);
         if (players.isEmpty() || LAST_CIRCLE_GRID.isEmpty()) return 0;
         return TeleportScheduler.createWithPlayers(context.getSource().getLevel().dimension(), LAST_CIRCLE_GRID, findGround, maxHangTime, players)

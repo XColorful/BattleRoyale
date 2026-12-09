@@ -3,10 +3,10 @@ package xiao.battleroyale.api.minecraft;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.permissions.LevelBasedPermissionSet;
 import net.minecraft.server.permissions.Permission;
+import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.PermissionLevel;
+import net.minecraft.server.permissions.PermissionProviderCheck;
 import net.minecraft.server.permissions.PermissionSet;
-
-import java.util.function.Predicate;
 
 public class CommandLevel {
 
@@ -17,8 +17,9 @@ public class CommandLevel {
         return sourceStack.permissions().hasPermission(new Permission.HasCommandLevel(PermissionLevel.byId(level)));
     }
 
-    public static Predicate<CommandSourceStack> hasPermission(int level) {
-        return source -> hasPermission(source, level);
+    public static PermissionProviderCheck<CommandSourceStack> hasPermission(int level) {
+        return new PermissionProviderCheck<>(new PermissionCheck.Require(
+                new Permission.HasCommandLevel(PermissionLevel.byId(level))));
     }
 
     /**

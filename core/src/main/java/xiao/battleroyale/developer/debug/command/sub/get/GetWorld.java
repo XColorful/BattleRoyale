@@ -1,8 +1,8 @@
 package xiao.battleroyale.developer.debug.command.sub.get;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
@@ -43,12 +43,12 @@ public class GetWorld {
                                         EntityArgument.getPlayer(context, PLAYER),
                                         0,
                                         Integer.MAX_VALUE - 1)))
-                        .then(Commands.argument(ID_MIN, IntegerArgumentType.integer(0))
-                                .then(Commands.argument(ID_MAX, IntegerArgumentType.integer())
+                        .then(Commands.argument(ID_MIN, IntegerArgument.integer(0))
+                                .then(Commands.argument(ID_MAX, IntegerArgument.integer())
                                         .executes(context -> getPlayerItemStacks(context,
                                                 EntityArgument.getPlayer(context, PLAYER),
-                                                IntegerArgumentType.getInteger(context, ID_MIN),
-                                                IntegerArgumentType.getInteger(context, ID_MAX)))))));
+                                                IntegerArgument.getInteger(context, ID_MIN),
+                                                IntegerArgument.getInteger(context, ID_MAX)))))));
 
         // get playeritemstack [player]
         getCommand.then(Commands.literal(useFullName ? PLAYER_ITEM_STACK : PLAYER_ITEM_STACK_SHORT)
@@ -71,8 +71,8 @@ public class GetWorld {
 
         // get serverlevel [name]
         getCommand.then(Commands.literal(useFullName ? SERVER_LEVEL : SERVER_LEVEL_SHORT)
-                .then(Commands.argument(NAME, StringArgumentType.greedyString())
-                        .executes(context -> getServerLevel(context, StringArgumentType.getString(context, NAME)))));
+                .then(Commands.argument(NAME, StringArgument.greedyString())
+                        .executes(context -> getServerLevel(context, StringArgument.getString(context, NAME)))));
 
         // get levelkey
         getCommand.then(Commands.literal(useFullName ? LEVEL_KEY : LEVEL_KEY_SHORT)

@@ -1,8 +1,8 @@
 package xiao.battleroyale.command.sub.api;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -35,28 +35,28 @@ public class GameProcessManagerCommand {
                         .then(Commands.argument(PLAYER, EntityArgument.entity())
                                 .executes(GameProcessManagerCommand::teleportToLobbyInGame)))
                 .then(Commands.literal(TELEPORT_AFTER_GAME)
-                        .then(Commands.argument(TELEPORT_WINNER, BoolArgumentType.bool())
-                                .then(Commands.argument(TELEPORT_NON_WINNER, BoolArgumentType.bool())
+                        .then(Commands.argument(TELEPORT_WINNER, BooleanArgument.bool())
+                                .then(Commands.argument(TELEPORT_NON_WINNER, BooleanArgument.bool())
                                         .executes(GameProcessManagerCommand::teleportAfterGame))))
                 .then(Commands.literal(SPECTATE_GAME)
                         .then(Commands.argument(PLAYER, EntityArgument.entity())
                                 .executes(GameProcessManagerCommand::spectateGame)))
                 .then(Commands.literal(HEAL_GAME_PLAYERS).executes(GameProcessManagerCommand::healGamePlayers))
                 .then(Commands.literal(FINISH_GAME_ADD_WINNER)
-                        .then(Commands.argument(HAS_WINNER, BoolArgumentType.bool())
+                        .then(Commands.argument(HAS_WINNER, BooleanArgument.bool())
                                 .executes(GameProcessManagerCommand::finishGameAddWinner)))
                 // IGameNotification
                 .then(Commands.literal(SEND_WINNER_RESULT).executes(GameProcessManagerCommand::sendWinnerResult))
                 .then(Commands.literal(NOTIFY_WINNER)
                         .then(Commands.argument(PLAYER, EntityArgument.entity())
-                                .then(Commands.argument(ID, IntegerArgumentType.integer(0))
+                                .then(Commands.argument(ID, IntegerArgument.integer(0))
                                         .executes(GameProcessManagerCommand::notifyWinner)
                                 )
                         )
                 )
                 .then(Commands.literal(SEND_GAME_SPECTATE_MESSAGE)
                         .then(Commands.argument(PLAYER, EntityArgument.entity())
-                                .then(Commands.argument(ALLOW_SPECTATE, BoolArgumentType.bool())
+                                .then(Commands.argument(ALLOW_SPECTATE, BooleanArgument.bool())
                                         .executes(GameProcessManagerCommand::sendGameSpectateMessage)
                                 )
                         )
@@ -68,7 +68,7 @@ public class GameProcessManagerCommand {
                                 )
                         )
                         .then(Commands.literal(BY_ID)
-                                .then(Commands.argument(ID, IntegerArgumentType.integer(0))
+                                .then(Commands.argument(ID, IntegerArgument.integer(0))
                                         .executes(GameProcessManagerCommand::sendDownMessageByGamePlayerId)
                                 )
                         )
@@ -80,7 +80,7 @@ public class GameProcessManagerCommand {
                                 )
                         )
                         .then(Commands.literal(BY_ID)
-                                .then(Commands.argument(ID, IntegerArgumentType.integer(0))
+                                .then(Commands.argument(ID, IntegerArgument.integer(0))
                                         .executes(GameProcessManagerCommand::sendReviveMessageByGamePlayerId)
                                 )
                         )
@@ -92,7 +92,7 @@ public class GameProcessManagerCommand {
                                 )
                         )
                         .then(Commands.literal(BY_ID)
-                                .then(Commands.argument(ID, IntegerArgumentType.integer(0))
+                                .then(Commands.argument(ID, IntegerArgument.integer(0))
                                         .executes(GameProcessManagerCommand::sendEliminateMessageByGamePlayerId)
                                 )
                         )
@@ -135,8 +135,8 @@ public class GameProcessManagerCommand {
         IGameManager gameManager = BattleRoyale.getGameManager();
         @Nullable ServerLevel serverLevel = gameManager.getServerLevel();
         if (serverLevel == null) return 0;
-        boolean teleportWinner = BoolArgumentType.getBool(context, TELEPORT_WINNER);
-        boolean teleportNonWinner = BoolArgumentType.getBool(context, TELEPORT_NON_WINNER);
+        boolean teleportWinner = BooleanArgument.getBool(context, TELEPORT_WINNER);
+        boolean teleportNonWinner = BooleanArgument.getBool(context, TELEPORT_NON_WINNER);
         gameManager.getGameProcessManager().teleportAfterGame(serverLevel, gameManager.getWinnerGamePlayers(), gameManager.getWinnerGameTeams(),
                 teleportWinner, teleportNonWinner);
         return Command.SINGLE_SUCCESS;
@@ -155,7 +155,7 @@ public class GameProcessManagerCommand {
         return Command.SINGLE_SUCCESS;
     }
     private static int finishGameAddWinner(CommandContext<CommandSourceStack> context) {
-        boolean hasWinner = BoolArgumentType.getBool(context, HAS_WINNER);
+        boolean hasWinner = BooleanArgument.getBool(context, HAS_WINNER);
         IGameManager gameManager = BattleRoyale.getGameManager();
         if (!gameManager.isInGame()) return 0;
         gameManager.getGameProcessManager().finishGameAddWinner(hasWinner);
@@ -178,13 +178,13 @@ public class GameProcessManagerCommand {
         Entity player = EntityArgument.getEntity(context, PLAYER);
         @Nullable GamePlayer gamePlayer = gameManager.getTeamManager().getGamePlayerByUUID(player.getUUID());
         if (gamePlayer == null) return 0;
-        gameManager.getGameProcessManager().notifyWinner(serverLevel, gamePlayer, IntegerArgumentType.getInteger(context, ID));
+        gameManager.getGameProcessManager().notifyWinner(serverLevel, gamePlayer, IntegerArgument.getInteger(context, ID));
         return Command.SINGLE_SUCCESS;
     }
     private static int sendGameSpectateMessage(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         Entity player = EntityArgument.getEntity(context, PLAYER);
         if (!(player instanceof ServerPlayer serverPlayer)) return 0;
-        boolean allowSpectate = BoolArgumentType.getBool(context, ALLOW_SPECTATE);
+        boolean allowSpectate = BooleanArgument.getBool(context, ALLOW_SPECTATE);
         BattleRoyale.getGameManager().getGameProcessManager().sendGameSpectateMessage(serverPlayer, allowSpectate);
         return Command.SINGLE_SUCCESS;
     }
@@ -197,7 +197,7 @@ public class GameProcessManagerCommand {
         return Command.SINGLE_SUCCESS;
     }
     private static int sendDownMessageByGamePlayerId(CommandContext<CommandSourceStack> context) {
-        int playerId = IntegerArgumentType.getInteger(context, ID);
+        int playerId = IntegerArgument.getInteger(context, ID);
         IGameManager gameManager = BattleRoyale.getGameManager();
         @Nullable GamePlayer gamePlayer = gameManager.getTeamManager().getGamePlayerBySingleId(playerId);
         if (gamePlayer == null) return 0;
@@ -213,7 +213,7 @@ public class GameProcessManagerCommand {
         return Command.SINGLE_SUCCESS;
     }
     private static int sendReviveMessageByGamePlayerId(CommandContext<CommandSourceStack> context) {
-        int playerId = IntegerArgumentType.getInteger(context, ID);
+        int playerId = IntegerArgument.getInteger(context, ID);
         IGameManager gameManager = BattleRoyale.getGameManager();
         @Nullable GamePlayer gamePlayer = gameManager.getTeamManager().getGamePlayerBySingleId(playerId);
         if (gamePlayer == null) return 0;
@@ -229,7 +229,7 @@ public class GameProcessManagerCommand {
         return Command.SINGLE_SUCCESS;
     }
     private static int sendEliminateMessageByGamePlayerId(CommandContext<CommandSourceStack> context) {
-        int playerId = IntegerArgumentType.getInteger(context, ID);
+        int playerId = IntegerArgument.getInteger(context, ID);
         IGameManager gameManager = BattleRoyale.getGameManager();
         @Nullable GamePlayer gamePlayer = gameManager.getTeamManager().getGamePlayerBySingleId(playerId);
         if (gamePlayer == null) return 0;

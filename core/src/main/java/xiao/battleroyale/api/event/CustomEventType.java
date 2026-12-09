@@ -2,7 +2,7 @@ package xiao.battleroyale.api.event;
 
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestLiteralString;
 import org.jetbrains.annotations.Nullable;
 import xiao.battleroyale.api.event.client.render.SpecialZoneRenderEvent;
 import xiao.battleroyale.api.event.game.finish.*;
@@ -111,8 +111,7 @@ public enum CustomEventType {
         return this.name();
     }
 
-    public static final SuggestionProvider<CommandSourceStack> CUSTOM_EVENT_TYPE_SUGGESTS = (context, builder) ->
-            SharedSuggestionProvider.suggest(new String[]{
+    public static final SuggestionProvider<CommandSourceStack> CUSTOM_EVENT_TYPE_SUGGESTS = SuggestLiteralString.suggestLiteral(new String[]{
                     // finish
                     GAME_COMPLETE_EVENT.getName(),
                     GAME_COMPLETE_FINISH_EVENT.getName(),
@@ -172,5 +171,5 @@ public enum CustomEventType {
                     TRIGGER_EVENT.getName()
                     // custom
 //                    CUSTOM_EVENT.getName()
-            }, builder);
+            });
 }

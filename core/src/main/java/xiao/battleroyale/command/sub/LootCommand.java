@@ -1,8 +1,8 @@
 package xiao.battleroyale.command.sub;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -56,15 +56,15 @@ public class LootCommand {
         // loot player lootId generate
         // loot player lootId skipNonEmpty dropBeforeReplace first last
         loot.then(Commands.argument(PLAYER, EntityArgument.players())
-                .then(Commands.argument(ID, IntegerArgumentType.integer(0))
+                .then(Commands.argument(ID, IntegerArgument.integer(0))
                         .then(Commands.literal(RESET)
                                 .executes(LootCommand::resetInventoryWithLoot)
                         )
                         .then(Commands.literal(GENERATE)
-                                .then(Commands.argument(SKIP_NON_EMPTY, BoolArgumentType.bool())
-                                        .then(Commands.argument(DROP_BEFORE_REPLACE, BoolArgumentType.bool())
-                                                .then(Commands.argument(FIRST_SLOT_INDEX, IntegerArgumentType.integer(InventoryIndex.HOTBAR_START, InventoryIndex.OFFHAND_END))
-                                                        .then(Commands.argument(LAST_SLOT_INDEX, IntegerArgumentType.integer(InventoryIndex.HOTBAR_START, InventoryIndex.OFFHAND_END))
+                                .then(Commands.argument(SKIP_NON_EMPTY, BooleanArgument.bool())
+                                        .then(Commands.argument(DROP_BEFORE_REPLACE, BooleanArgument.bool())
+                                                .then(Commands.argument(FIRST_SLOT_INDEX, IntegerArgument.integer(InventoryIndex.HOTBAR_START, InventoryIndex.OFFHAND_END))
+                                                        .then(Commands.argument(LAST_SLOT_INDEX, IntegerArgument.integer(InventoryIndex.HOTBAR_START, InventoryIndex.OFFHAND_END))
                                                                 .executes(LootCommand::generatePlayerInventoryLoot)
                                                         )
                                                 )
@@ -127,7 +127,7 @@ public class LootCommand {
     public static int resetInventoryWithLoot(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         CommandSourceStack source = context.getSource();
         List<ServerPlayer> players = net.minecraft.commands.arguments.EntityArgument.getPlayers(context, PLAYER).stream().toList();
-        int lootId = IntegerArgumentType.getInteger(context, ID);
+        int lootId = IntegerArgument.getInteger(context, ID);
 
         ICommonInventoryManager inventoryManager = BattleRoyale.getCommonInventoryManager();
 
@@ -144,11 +144,11 @@ public class LootCommand {
     public static int generatePlayerInventoryLoot(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         CommandSourceStack source = context.getSource();
         List<ServerPlayer> players = net.minecraft.commands.arguments.EntityArgument.getPlayers(context, PLAYER).stream().toList();
-        int lootId = IntegerArgumentType.getInteger(context, ID);
-        boolean skipNonEmpty = BoolArgumentType.getBool(context, SKIP_NON_EMPTY);
-        boolean dropBeforeReplace = BoolArgumentType.getBool(context, DROP_BEFORE_REPLACE);
-        int firstIndex = IntegerArgumentType.getInteger(context, FIRST_SLOT_INDEX);
-        int lastIndex = IntegerArgumentType.getInteger(context, LAST_SLOT_INDEX);
+        int lootId = IntegerArgument.getInteger(context, ID);
+        boolean skipNonEmpty = BooleanArgument.getBool(context, SKIP_NON_EMPTY);
+        boolean dropBeforeReplace = BooleanArgument.getBool(context, DROP_BEFORE_REPLACE);
+        int firstIndex = IntegerArgument.getInteger(context, FIRST_SLOT_INDEX);
+        int lastIndex = IntegerArgument.getInteger(context, LAST_SLOT_INDEX);
 
         ICommonInventoryManager inventoryManager = BattleRoyale.getCommonInventoryManager();
 

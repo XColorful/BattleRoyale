@@ -1,7 +1,7 @@
 package xiao.battleroyale.developer.gm.command.sub;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -31,38 +31,38 @@ public class EffectManager {
                                 .executes(context -> deleteFirework(context, null, Integer.MIN_VALUE, Integer.MAX_VALUE)))
                         .then(Commands.argument(ENTITY, EntityArgument.entity())
                                 .executes(context -> deleteFirework(context, EntityArgument.getEntity(context, ENTITY), Integer.MIN_VALUE, Integer.MAX_VALUE)))
-                        .then(Commands.argument(ID_MIN, IntegerArgumentType.integer())
-                                .then(Commands.argument(ID_MAX, IntegerArgumentType.integer())
+                        .then(Commands.argument(ID_MIN, IntegerArgument.integer())
+                                .then(Commands.argument(ID_MAX, IntegerArgument.integer())
                                         .executes(context -> deleteFirework(context, null,
-                                                IntegerArgumentType.getInteger(context, ID_MIN),
-                                                IntegerArgumentType.getInteger(context, ID_MAX)))))));
+                                                IntegerArgument.getInteger(context, ID_MIN),
+                                                IntegerArgument.getInteger(context, ID_MAX)))))));
         // 修改无敌时间上限
         // /battleroyale gamemaster change mutekitime [amount]
         gmCommand.then(Commands.literal(useFullName ? CHANGE : CHANGE_SHORT)
                 .then(Commands.literal(useFullName ? MUTEKI_TIME : MUTEKI_TIME_SHORT)
-                        .then(Commands.argument(AMOUNT, IntegerArgumentType.integer())
+                        .then(Commands.argument(AMOUNT, IntegerArgument.integer())
                                 .executes(EffectManager::changeMutekiTime))));
         // 修改玩家能量
         // /battleroyale gamemaster change boost [id / entity] [amount]
         gmCommand.then(Commands.literal(useFullName ? CHANGE : CHANGE_SHORT)
                 .then(Commands.literal(useFullName ? BOOST : BOOST_SHORT)
-                        .then(Commands.argument(SINGLE_ID, IntegerArgumentType.integer())
-                                .then(Commands.argument(AMOUNT, IntegerArgumentType.integer())
+                        .then(Commands.argument(SINGLE_ID, IntegerArgument.integer())
+                                .then(Commands.argument(AMOUNT, IntegerArgument.integer())
                                         .executes(EffectManager::changeBoost)))
                         .then(Commands.argument(ENTITY, EntityArgument.entity())
-                                .then(Commands.argument(AMOUNT, IntegerArgumentType.integer())
+                                .then(Commands.argument(AMOUNT, IntegerArgument.integer())
                                         .executes(EffectManager::changeBoostByEntity)))));
         // 修改能量恢复频率
         // /battleroyale gamemaster change boostheal [amount]
         gmCommand.then(Commands.literal(useFullName ? CHANGE : CHANGE_SHORT)
                 .then(Commands.literal(useFullName ? BOOST_HEAL : BOOST_HEAL_SHORT)
-                        .then(Commands.argument(AMOUNT, IntegerArgumentType.integer())
+                        .then(Commands.argument(AMOUNT, IntegerArgument.integer())
                                 .executes(EffectManager::changeBoostHeal))));
         // 修改能量效果频率
         // /battleroyale gamemaster change boosteffect [amount]
         gmCommand.then(Commands.literal(useFullName ? CHANGE : CHANGE_SHORT)
                 .then(Commands.literal(useFullName ? BOOST_EFFECT : BOOST_EFFECT_SHORT)
-                        .then(Commands.argument(AMOUNT, IntegerArgumentType.integer())
+                        .then(Commands.argument(AMOUNT, IntegerArgument.integer())
                                 .executes(EffectManager::changeBoostEffect))));
     }
 
@@ -96,7 +96,7 @@ public class EffectManager {
      * 修改无敌时间上限
      */
     private static int changeMutekiTime(CommandContext<CommandSourceStack> context) {
-        final int amount = IntegerArgumentType.getInteger(context, AMOUNT);
+        final int amount = IntegerArgument.getInteger(context, AMOUNT);
         context.getSource().sendSuccess(() -> Component.literal("Executing change muteki time to: " + amount), false);
         return Command.SINGLE_SUCCESS;
     }
@@ -105,8 +105,8 @@ public class EffectManager {
      * 修改玩家能量
      */
     private static int changeBoost(CommandContext<CommandSourceStack> context) {
-        final int id = IntegerArgumentType.getInteger(context, SINGLE_ID);
-        final int amount = IntegerArgumentType.getInteger(context, AMOUNT);
+        final int id = IntegerArgument.getInteger(context, SINGLE_ID);
+        final int amount = IntegerArgument.getInteger(context, AMOUNT);
         context.getSource().sendSuccess(() -> Component.literal("Executing change boost for ID " + id + " to: " + amount), false);
         return Command.SINGLE_SUCCESS;
     }
@@ -116,7 +116,7 @@ public class EffectManager {
      */
     private static int changeBoostByEntity(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         Entity entity = EntityArgument.getEntity(context, ENTITY);
-        final int amount = IntegerArgumentType.getInteger(context, AMOUNT);
+        final int amount = IntegerArgument.getInteger(context, AMOUNT);
         context.getSource().sendSuccess(() -> Component.literal("Executing change boost for entity " + entity.getName().getString() + " to: " + amount), false);
         return Command.SINGLE_SUCCESS;
     }
@@ -125,7 +125,7 @@ public class EffectManager {
      * 修改能量恢复频率
      */
     private static int changeBoostHeal(CommandContext<CommandSourceStack> context) {
-        final int amount = IntegerArgumentType.getInteger(context, AMOUNT);
+        final int amount = IntegerArgument.getInteger(context, AMOUNT);
         context.getSource().sendSuccess(() -> Component.literal("Executing change boost heal frequency to: " + amount), false);
         return Command.SINGLE_SUCCESS;
     }
@@ -134,7 +134,7 @@ public class EffectManager {
      * 修改能量效果频率
      */
     private static int changeBoostEffect(CommandContext<CommandSourceStack> context) {
-        final int amount = IntegerArgumentType.getInteger(context, AMOUNT);
+        final int amount = IntegerArgument.getInteger(context, AMOUNT);
         context.getSource().sendSuccess(() -> Component.literal("Executing change boost effect frequency to: " + amount), false);
         return Command.SINGLE_SUCCESS;
     }

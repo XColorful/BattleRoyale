@@ -1,8 +1,8 @@
 package xiao.battleroyale.command.sub.api;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.DoubleArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.DoubleArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -31,7 +31,7 @@ public class ZoneManagerCommand {
                 .then(Commands.literal(RANDOMIZE_ZONE_TICK_OFFSET).executes(ZoneManagerCommand::randomizeZoneTickOffset))
                 // IGameZoneReadApi
                 .then(Commands.literal(GET_GAME_ZONE)
-                        .then(Commands.argument(ID, IntegerArgumentType.integer(0))
+                        .then(Commands.argument(ID, IntegerArgument.integer(0))
                                 .executes(ZoneManagerCommand::getGameZone)
                                 // IGameZone
                                 .then(Commands.literal(GET_ZONE_DELAY).executes(ZoneManagerCommand::getZoneDelay))
@@ -43,13 +43,13 @@ public class ZoneManagerCommand {
                                         .then(Commands.literal(IS_READY).executes(ZoneManagerCommand::isReady))
                                         .then(Commands.literal(GET_TICK_FREQUENCY).executes(ZoneManagerCommand::getTickFrequency))
                                         .then(Commands.literal(SET_TICK_FREQUENCY)
-                                                .then(Commands.argument(TICK_FREQ, IntegerArgumentType.integer(1))
+                                                .then(Commands.argument(TICK_FREQ, IntegerArgument.integer(1))
                                                         .executes(ZoneManagerCommand::setTickFrequency)
                                                 )
                                         )
                                         .then(Commands.literal(GET_TICK_OFFSET).executes(ZoneManagerCommand::getTickOffset))
                                         .then(Commands.literal(SET_TICK_OFFSET)
-                                                .then(Commands.argument(TICK_OFFSET, IntegerArgumentType.integer(0))
+                                                .then(Commands.argument(TICK_OFFSET, IntegerArgument.integer(0))
                                                         .executes(ZoneManagerCommand::setTickOffset)))
                                         .then(Commands.literal(PLAYER_FUNC)
                                                 .then(Commands.argument(PLAYER, EntityArgument.entity())
@@ -63,7 +63,7 @@ public class ZoneManagerCommand {
                                                 .executes(ZoneManagerCommand::isWithinZoneAtExecute)
                                                 .then(Commands.argument(XYZ, Vec3Argument.vec3())
                                                         .executes(ZoneManagerCommand::isWithinZoneAtPos)
-                                                        .then(Commands.argument(PROGRESS, DoubleArgumentType.doubleArg(0, 1))
+                                                        .then(Commands.argument(PROGRESS, DoubleArgument.doubleArg(0, 1))
                                                                 .executes(ZoneManagerCommand::isWithinZone)
                                                         )
                                                 )
@@ -93,26 +93,26 @@ public class ZoneManagerCommand {
         return BattleRoyale.getGameManager().getZoneManager().getGameZone(zoneId);
     }
     private static int getZoneDelay(CommandContext<CommandSourceStack> context) {
-        @Nullable IGameZone gameZone = getGameZone(IntegerArgumentType.getInteger(context, ID));
+        @Nullable IGameZone gameZone = getGameZone(IntegerArgument.getInteger(context, ID));
         if (gameZone == null) return -1;
         return gameZone.getZoneDelay();
     }
     private static int getGameZone(CommandContext<CommandSourceStack> context) {
-        @Nullable IGameZone gameZone = getGameZone(IntegerArgumentType.getInteger(context, ID));
+        @Nullable IGameZone gameZone = getGameZone(IntegerArgument.getInteger(context, ID));
         return gameZone != null ? Command.SINGLE_SUCCESS : 0;
     }
     private static int isCreated(CommandContext<CommandSourceStack> context) {
-        @Nullable IGameZone gameZone = getGameZone(IntegerArgumentType.getInteger(context, ID));
+        @Nullable IGameZone gameZone = getGameZone(IntegerArgument.getInteger(context, ID));
         if (gameZone == null) return -1;
         return gameZone.isCreated() ? Command.SINGLE_SUCCESS : 0;
     }
     private static int isPresent(CommandContext<CommandSourceStack> context) {
-        @Nullable IGameZone gameZone = getGameZone(IntegerArgumentType.getInteger(context, ID));
+        @Nullable IGameZone gameZone = getGameZone(IntegerArgument.getInteger(context, ID));
         if (gameZone == null) return -1;
         return gameZone.isPresent() ? Command.SINGLE_SUCCESS : 0;
     }
     private static int isFinished(CommandContext<CommandSourceStack> context) {
-        @Nullable IGameZone gameZone = getGameZone(IntegerArgumentType.getInteger(context, ID));
+        @Nullable IGameZone gameZone = getGameZone(IntegerArgument.getInteger(context, ID));
         if (gameZone == null) return -1;
         return gameZone.isFinished() ? Command.SINGLE_SUCCESS : 0;
     }
@@ -121,34 +121,34 @@ public class ZoneManagerCommand {
         return BattleRoyale.getGameManager().getZoneManager().getGameZone(zoneId);
     }
     private static int isReady(CommandContext<CommandSourceStack> context) {
-        @Nullable ITickableZone tickableZone = getTickableZone(IntegerArgumentType.getInteger(context, ID));
+        @Nullable ITickableZone tickableZone = getTickableZone(IntegerArgument.getInteger(context, ID));
         if (tickableZone == null) return -1;
         return tickableZone.isReady() ? Command.SINGLE_SUCCESS : 0;
     }
     private static int getTickFrequency(CommandContext<CommandSourceStack> context) {
-        @Nullable ITickableZone tickableZone = getTickableZone(IntegerArgumentType.getInteger(context, ID));
+        @Nullable ITickableZone tickableZone = getTickableZone(IntegerArgument.getInteger(context, ID));
         if (tickableZone == null) return -1;
         return tickableZone.getTickFrequency();
     }
     private static int setTickFrequency(CommandContext<CommandSourceStack> context) {
-        @Nullable ITickableZone tickableZone = getTickableZone(IntegerArgumentType.getInteger(context, ID));
+        @Nullable ITickableZone tickableZone = getTickableZone(IntegerArgument.getInteger(context, ID));
         if (tickableZone == null) return -1;
-        tickableZone.setTickFrequency(IntegerArgumentType.getInteger(context, TICK_FREQ));
+        tickableZone.setTickFrequency(IntegerArgument.getInteger(context, TICK_FREQ));
         return Command.SINGLE_SUCCESS;
     }
     private static int getTickOffset(CommandContext<CommandSourceStack> context) {
-        @Nullable ITickableZone tickableZone = getTickableZone(IntegerArgumentType.getInteger(context, ID));
+        @Nullable ITickableZone tickableZone = getTickableZone(IntegerArgument.getInteger(context, ID));
         if (tickableZone == null) return -1;
         return tickableZone.getTickOffset();
     }
     private static int setTickOffset(CommandContext<CommandSourceStack> context) {
-        @Nullable ITickableZone tickableZone = getTickableZone(IntegerArgumentType.getInteger(context, ID));
+        @Nullable ITickableZone tickableZone = getTickableZone(IntegerArgument.getInteger(context, ID));
         if (tickableZone == null) return -1;
-        tickableZone.setTickOffset(IntegerArgumentType.getInteger(context, TICK_OFFSET));
+        tickableZone.setTickOffset(IntegerArgument.getInteger(context, TICK_OFFSET));
         return Command.SINGLE_SUCCESS;
     }
     private static int playerFunc(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        @Nullable ITickableZone tickableZone = getTickableZone(IntegerArgumentType.getInteger(context, ID));
+        @Nullable ITickableZone tickableZone = getTickableZone(IntegerArgument.getInteger(context, ID));
         if (tickableZone == null) return -1;
         Entity entity = EntityArgument.getEntity(context, PLAYER);
         IGameMainManager gameManager = BattleRoyale.getGameManager();
@@ -160,12 +160,12 @@ public class ZoneManagerCommand {
         return Command.SINGLE_SUCCESS;
     }
     private static int getShapeMoveDelay(CommandContext<CommandSourceStack> context) {
-        @Nullable ITickableZone tickableZone = getTickableZone(IntegerArgumentType.getInteger(context, ID));
+        @Nullable ITickableZone tickableZone = getTickableZone(IntegerArgument.getInteger(context, ID));
         if (tickableZone == null) return -1;
         return tickableZone.getShapeMoveDelay();
     }
     private static int getShapeMoveTime(CommandContext<CommandSourceStack> context) {
-        @Nullable ITickableZone tickableZone = getTickableZone(IntegerArgumentType.getInteger(context, ID));
+        @Nullable ITickableZone tickableZone = getTickableZone(IntegerArgument.getInteger(context, ID));
         if (tickableZone == null) return -1;
         return tickableZone.getShapeMoveTime();
     }
@@ -174,35 +174,35 @@ public class ZoneManagerCommand {
         return BattleRoyale.getGameManager().getZoneManager().getGameZone(zoneId);
     }
     private static int isWithinZoneAtExecute(CommandContext<CommandSourceStack> context) {
-        @Nullable IGameZone gameZone = getGameZone(IntegerArgumentType.getInteger(context, ID));
+        @Nullable IGameZone gameZone = getGameZone(IntegerArgument.getInteger(context, ID));
         if (gameZone == null) return -1;
         return gameZone.isWithinZone(context.getSource().getPosition(), gameZone.getShapeProgress(BattleRoyale.getGameManager().getGameTime()))
                 ? Command.SINGLE_SUCCESS : 0;
     }
     private static int isWithinZoneAtPos(CommandContext<CommandSourceStack> context) {
-        @Nullable IGameZone gameZone = getGameZone(IntegerArgumentType.getInteger(context, ID));
+        @Nullable IGameZone gameZone = getGameZone(IntegerArgument.getInteger(context, ID));
         if (gameZone == null) return -1;
         return gameZone.isWithinZone(Vec3Argument.getVec3(context, XYZ), gameZone.getShapeProgress(BattleRoyale.getGameManager().getGameTime()))
                 ? Command.SINGLE_SUCCESS : 0;
     }
     private static int isWithinZone(CommandContext<CommandSourceStack> context) {
-        @Nullable ISpatialZone spatialZone = getSpatialZone(IntegerArgumentType.getInteger(context, ID));
+        @Nullable ISpatialZone spatialZone = getSpatialZone(IntegerArgument.getInteger(context, ID));
         if (spatialZone == null) return -1;
-        return spatialZone.isWithinZone(Vec3Argument.getVec3(context, XYZ), DoubleArgumentType.getDouble(context, PROGRESS))
+        return spatialZone.isWithinZone(Vec3Argument.getVec3(context, XYZ), DoubleArgument.getDouble(context, PROGRESS))
                 ? Command.SINGLE_SUCCESS : 0;
     }
     private static int isDetermined(CommandContext<CommandSourceStack> context) {
-        @Nullable ISpatialZone spatialZone = getSpatialZone(IntegerArgumentType.getInteger(context, ID));
+        @Nullable ISpatialZone spatialZone = getSpatialZone(IntegerArgument.getInteger(context, ID));
         if (spatialZone == null) return -1;
         return spatialZone.isDetermined() ? Command.SINGLE_SUCCESS : 0;
     }
     private static int hasBadShape(CommandContext<CommandSourceStack> context) {
-        @Nullable ISpatialZone spatialZone = getSpatialZone(IntegerArgumentType.getInteger(context, ID));
+        @Nullable ISpatialZone spatialZone = getSpatialZone(IntegerArgument.getInteger(context, ID));
         if (spatialZone == null) return -1;
         return spatialZone.hasBadShape() ? Command.SINGLE_SUCCESS : 0;
     }
     private static int getSegments(CommandContext<CommandSourceStack> context) {
-        @Nullable ISpatialZone spatialZone = getSpatialZone(IntegerArgumentType.getInteger(context, ID));
+        @Nullable ISpatialZone spatialZone = getSpatialZone(IntegerArgument.getInteger(context, ID));
         if (spatialZone == null) return -1;
         return spatialZone.getSegments();
     }

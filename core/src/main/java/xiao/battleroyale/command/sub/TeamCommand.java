@@ -1,8 +1,8 @@
 package xiao.battleroyale.command.sub;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -28,7 +28,7 @@ public class TeamCommand {
                 // .requires(CommandSourceStack::isPlayer) // 兼容命令方块内执行
                 .then(Commands.literal(JOIN)
                         .executes(TeamCommand::joinTeam)
-                        .then(Commands.argument(TEAM_ID, IntegerArgumentType.integer(1))
+                        .then(Commands.argument(TEAM_ID, IntegerArgument.integer(1))
                                 .executes(TeamCommand::joinTeamSpecific)
                         )
                 )
@@ -81,7 +81,7 @@ public class TeamCommand {
                 .then(Commands.literal(ADD)
                         .requires(CommandLevel.hasPermission(2))
                         .then(Commands.argument(PLAYER, EntityArgument.entity())
-                                .then(Commands.argument(TEAM_ID, IntegerArgumentType.integer(1))
+                                .then(Commands.argument(TEAM_ID, IntegerArgument.integer(1))
                                         .executes(TeamCommand::addToTeam)
                                 )
                         )
@@ -89,10 +89,10 @@ public class TeamCommand {
                 .then(Commands.literal(BUILD)
                         .requires(CommandLevel.hasPermission(2))
                         .then(Commands.argument(PLAYER, EntityArgument.entities())
-                                .then(Commands.argument(SIZE, IntegerArgumentType.integer(1))
+                                .then(Commands.argument(SIZE, IntegerArgument.integer(1))
                                         .executes(context -> buildTeamForAll(context, false))
-                                        .then(Commands.argument(FORCE_REBUILD, BoolArgumentType.bool())
-                                                .executes(context -> buildTeamForAll(context, BoolArgumentType.getBool(context, FORCE_REBUILD)))
+                                        .then(Commands.argument(FORCE_REBUILD, BooleanArgument.bool())
+                                                .executes(context -> buildTeamForAll(context, BooleanArgument.getBool(context, FORCE_REBUILD)))
                                         )
                                 )
                         )
@@ -107,7 +107,7 @@ public class TeamCommand {
 
     private static int joinTeamSpecific(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
-        int teamId = IntegerArgumentType.getInteger(context, TEAM_ID);
+        int teamId = IntegerArgument.getInteger(context, TEAM_ID);
         BattleRoyale.getGameManager().getTeamManager().joinTeamSpecific(player, teamId);
         return Command.SINGLE_SUCCESS;
     }
@@ -176,7 +176,7 @@ public class TeamCommand {
     public static int addToTeam(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         CommandSourceStack source = context.getSource();
         Entity target = EntityArgument.getEntity(context, PLAYER);
-        int teamId = IntegerArgumentType.getInteger(context, TEAM_ID);
+        int teamId = IntegerArgument.getInteger(context, TEAM_ID);
         if (!(target instanceof LivingEntity livingEntity)) { // 不能只是Entity
             source.sendFailure(Component.translatable("battleroyale.message.not_include_living_entity"));
             return 0;
@@ -195,7 +195,7 @@ public class TeamCommand {
                 .filter(e -> e instanceof LivingEntity)
                 .map(e -> (LivingEntity) e)
                 .toList();
-        int teamSize = IntegerArgumentType.getInteger(context, SIZE);
+        int teamSize = IntegerArgument.getInteger(context, SIZE);
         if (livingEntities.isEmpty()) { // 不能只是Entity
             source.sendFailure(Component.translatable("battleroyale.message.not_include_living_entity"));
             return 0;

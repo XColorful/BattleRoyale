@@ -1,7 +1,7 @@
 package xiao.battleroyale.command.sub;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
@@ -26,7 +26,7 @@ public class MutekiCommand {
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         LiteralArgumentBuilder<CommandSourceStack> mutekiCommand = Commands.literal(MUTEKI);
 
-        RequiredArgumentBuilder<CommandSourceStack, Integer> timeArgument = Commands.argument(TIME, IntegerArgumentType.integer(1, BattleRoyale.getEffectManager().getMutekiManager().getMaxMutekiTime()));
+        RequiredArgumentBuilder<CommandSourceStack, Integer> timeArgument = Commands.argument(TIME, IntegerArgument.integer(1, BattleRoyale.getEffectManager().getMutekiManager().getMaxMutekiTime()));
         RequiredArgumentBuilder<CommandSourceStack, EntitySelector> playerArgument = Commands.argument(PLAYER, EntityArgument.players());
 
         // muteki <players> <time>
@@ -83,7 +83,7 @@ public class MutekiCommand {
     }
     private static int addMutekiWithTimeForPlayers(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         Collection<ServerPlayer> players = EntityArgument.getPlayers(context, PLAYER);
-        int time = IntegerArgumentType.getInteger(context, TIME);
+        int time = IntegerArgument.getInteger(context, TIME);
         if (players.isEmpty()) {
             throw EntityArgument.NO_PLAYERS_FOUND.create(); // 与原版相同的提示
         }

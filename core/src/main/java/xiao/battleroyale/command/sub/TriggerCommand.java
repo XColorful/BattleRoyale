@@ -1,10 +1,10 @@
 package xiao.battleroyale.command.sub;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.DoubleArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.DoubleArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
@@ -19,12 +19,12 @@ public class TriggerCommand {
 
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         return Commands.literal(TRIGGER)
-                .then(Commands.argument(PROTOCOL, StringArgumentType.string())
+                .then(Commands.argument(PROTOCOL, StringArgument.string())
                         .executes(TriggerCommand::trigger)
                         .then(Commands.argument(POS, Vec3Argument.vec3())
-                                .then(Commands.argument(INT, IntegerArgumentType.integer())
-                                        .then(Commands.argument(DOUBLE, DoubleArgumentType.doubleArg())
-                                                .then(Commands.argument(BOOL, BoolArgumentType.bool())
+                                .then(Commands.argument(INT, IntegerArgument.integer())
+                                        .then(Commands.argument(DOUBLE, DoubleArgument.doubleArg())
+                                                .then(Commands.argument(BOOL, BooleanArgument.bool())
                                                         .executes(TriggerCommand::triggerFull)
                                                 )
                                         )
@@ -37,7 +37,7 @@ public class TriggerCommand {
         return BattleRoyale.getEventPoster().postCustomEvent(
                 new TriggerEvent(
                         context.getSource(),
-                        StringArgumentType.getString(context, PROTOCOL)
+                        StringArgument.getString(context, PROTOCOL)
                 )
         ) ? Command.SINGLE_SUCCESS : 0;
     }
@@ -46,11 +46,11 @@ public class TriggerCommand {
         return BattleRoyale.getEventPoster().postCustomEvent(
                 new TriggerEvent(
                         context.getSource(),
-                        StringArgumentType.getString(context, PROTOCOL),
+                        StringArgument.getString(context, PROTOCOL),
                         Vec3Argument.getVec3(context, POS),
-                        IntegerArgumentType.getInteger(context, INT),
-                        DoubleArgumentType.getDouble(context, DOUBLE),
-                        BoolArgumentType.getBool(context, BOOL)
+                        IntegerArgument.getInteger(context, INT),
+                        DoubleArgument.getDouble(context, DOUBLE),
+                        BooleanArgument.getBool(context, BOOL)
                 )
         ) ? Command.SINGLE_SUCCESS : 0;
     }

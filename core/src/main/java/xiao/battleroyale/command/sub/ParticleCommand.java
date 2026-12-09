@@ -1,7 +1,7 @@
 package xiao.battleroyale.command.sub;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
@@ -26,11 +26,11 @@ public class ParticleCommand {
         LiteralArgumentBuilder<CommandSourceStack> particleCommand = Commands.literal(PARTICLE);
 
         // /battleroyale particle [~ ~ ~] [ID] [COOLDOWN]
-        RequiredArgumentBuilder<CommandSourceStack, Integer> cooldownArg_pos = Commands.argument(COOLDOWN, IntegerArgumentType.integer(0));
+        RequiredArgumentBuilder<CommandSourceStack, Integer> cooldownArg_pos = Commands.argument(COOLDOWN, IntegerArgument.integer(0));
         cooldownArg_pos.requires(CommandLevel.hasPermission(3))
                 .executes(ParticleCommand::particleAtPosWithIdAndCooldown);
 
-        RequiredArgumentBuilder<CommandSourceStack, Integer> particleIdArg_pos = Commands.argument(ID, IntegerArgumentType.integer(0));
+        RequiredArgumentBuilder<CommandSourceStack, Integer> particleIdArg_pos = Commands.argument(ID, IntegerArgument.integer(0));
         particleIdArg_pos.executes(ParticleCommand::particleAtPosWithId);
         particleIdArg_pos.then(cooldownArg_pos);
 
@@ -38,11 +38,11 @@ public class ParticleCommand {
         coordArg.then(particleIdArg_pos);
 
         // /battleroyale particle [ID] [COOLDOWN]
-        RequiredArgumentBuilder<CommandSourceStack, Integer> cooldownArg = Commands.argument(COOLDOWN, IntegerArgumentType.integer(0));
+        RequiredArgumentBuilder<CommandSourceStack, Integer> cooldownArg = Commands.argument(COOLDOWN, IntegerArgument.integer(0));
         cooldownArg.requires(CommandLevel.hasPermission(3))
                 .executes(ParticleCommand::particleWithIdAndCooldown);
 
-        RequiredArgumentBuilder<CommandSourceStack, Integer> particleIdArg = Commands.argument(ID, IntegerArgumentType.integer(0));
+        RequiredArgumentBuilder<CommandSourceStack, Integer> particleIdArg = Commands.argument(ID, IntegerArgument.integer(0));
         particleIdArg.executes(ParticleCommand::particleWithId);
         particleIdArg.then(cooldownArg);
 
@@ -70,15 +70,15 @@ public class ParticleCommand {
         return spawnParticle(source, spawnPos, DEFAULT_PARTICLE_ID, DEFAULT_CHANNEL_COOLDOWN);
     }
     private static int particleWithId(CommandContext<CommandSourceStack> context) {
-        int particleId = IntegerArgumentType.getInteger(context, ID);
+        int particleId = IntegerArgument.getInteger(context, ID);
         CommandSourceStack source = context.getSource();
         Vec3 spawnPos = source.getPosition();
 
         return spawnParticle(source, spawnPos, particleId, DEFAULT_CHANNEL_COOLDOWN);
     }
     private static int particleWithIdAndCooldown(CommandContext<CommandSourceStack> context) {
-        int particleId = IntegerArgumentType.getInteger(context, ID);
-        int cooldown = IntegerArgumentType.getInteger(context, COOLDOWN);
+        int particleId = IntegerArgument.getInteger(context, ID);
+        int cooldown = IntegerArgument.getInteger(context, COOLDOWN);
         CommandSourceStack source = context.getSource();
         Vec3 spawnPos = source.getPosition();
 
@@ -86,15 +86,15 @@ public class ParticleCommand {
     }
     private static int particleAtPosWithId(CommandContext<CommandSourceStack> context) {
         Vec3 spawnPos = Vec3Argument.getVec3(context, XYZ);
-        int particleId = IntegerArgumentType.getInteger(context, ID);
+        int particleId = IntegerArgument.getInteger(context, ID);
         CommandSourceStack source = context.getSource();
 
         return spawnParticle(source, spawnPos, particleId, DEFAULT_CHANNEL_COOLDOWN);
     }
     private static int particleAtPosWithIdAndCooldown(CommandContext<CommandSourceStack> context) {
         Vec3 spawnPos = Vec3Argument.getVec3(context, XYZ);
-        int particleId = IntegerArgumentType.getInteger(context, ID);
-        int cooldown = IntegerArgumentType.getInteger(context, COOLDOWN);
+        int particleId = IntegerArgument.getInteger(context, ID);
+        int cooldown = IntegerArgument.getInteger(context, COOLDOWN);
         CommandSourceStack source = context.getSource();
 
         return spawnParticle(source, spawnPos, particleId, cooldown);

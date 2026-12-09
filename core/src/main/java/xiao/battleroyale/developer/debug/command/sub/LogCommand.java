@@ -1,7 +1,7 @@
 package xiao.battleroyale.developer.debug.command.sub;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.client.Minecraft;
@@ -19,22 +19,22 @@ public class LogCommand {
     public static LiteralArgumentBuilder<CommandSourceStack> getServer(boolean useFullName) {
         return Commands.literal(LOG)
                 .then(Commands.literal(useFullName ? LOG_ERROR : LOG_ERROR_SHORT)
-                        .then(Commands.argument(MSG, StringArgumentType.string())
+                        .then(Commands.argument(MSG, StringArgument.string())
                                 .executes(LogCommand::logError)
                         )
                 )
                 .then(Commands.literal(useFullName ? LOG_WARN : LOG_WARN_SHORT)
-                        .then(Commands.argument(MSG, StringArgumentType.string())
+                        .then(Commands.argument(MSG, StringArgument.string())
                                 .executes(LogCommand::logWarn)
                         )
                 )
                 .then(Commands.literal(useFullName ? LOG_INFO : LOG_INFO_SHORT)
-                        .then(Commands.argument(MSG, StringArgumentType.string())
+                        .then(Commands.argument(MSG, StringArgument.string())
                                 .executes(LogCommand::logInfo)
                         )
                 )
                 .then(Commands.literal(useFullName ? LOG_DEBUG : LOG_DEBUG_SHORT)
-                        .then(Commands.argument(MSG, StringArgumentType.string())
+                        .then(Commands.argument(MSG, StringArgument.string())
                                 .executes(LogCommand::logDebug)
                         )
                 );
@@ -43,22 +43,22 @@ public class LogCommand {
     public static LiteralArgumentBuilder<CommandSourceStack> getClient(boolean useFullName) {
         return Commands.literal(LOG)
                 .then(Commands.literal(useFullName ? LOG_ERROR : LOG_ERROR_SHORT)
-                        .then(Commands.argument(MSG, StringArgumentType.string())
+                        .then(Commands.argument(MSG, StringArgument.string())
                                 .executes(LogCommand::localLogError)
                         )
                 )
                 .then(Commands.literal(useFullName ? LOG_WARN : LOG_WARN_SHORT)
-                        .then(Commands.argument(MSG, StringArgumentType.string())
+                        .then(Commands.argument(MSG, StringArgument.string())
                                 .executes(LogCommand::localLogWarn)
                         )
                 )
                 .then(Commands.literal(useFullName ? LOG_INFO : LOG_INFO_SHORT)
-                        .then(Commands.argument(MSG, StringArgumentType.string())
+                        .then(Commands.argument(MSG, StringArgument.string())
                                 .executes(LogCommand::localLogInfo)
                         )
                 )
                 .then(Commands.literal(useFullName ? LOG_DEBUG : LOG_DEBUG_SHORT)
-                        .then(Commands.argument(MSG, StringArgumentType.string())
+                        .then(Commands.argument(MSG, StringArgument.string())
                                 .executes(LogCommand::localLogDebug)
                         )
                 );
@@ -71,7 +71,7 @@ public class LogCommand {
             return 0;
         }
 
-        DebugLog.get().logError(StringArgumentType.getString(context, MSG));
+        DebugLog.get().logError(StringArgument.getString(context, MSG));
         return Command.SINGLE_SUCCESS;
     }
     private static int localLogError(CommandContext<CommandSourceStack> context) {
@@ -82,7 +82,7 @@ public class LogCommand {
         }
 
         if (Minecraft.getInstance().player != null) {
-            DebugLog.get().logErrorLocal(StringArgumentType.getString(context, MSG));
+            DebugLog.get().logErrorLocal(StringArgument.getString(context, MSG));
         }
         return Command.SINGLE_SUCCESS;
     }
@@ -94,7 +94,7 @@ public class LogCommand {
             return 0;
         }
 
-        DebugLog.get().logWarn(StringArgumentType.getString(context, MSG));
+        DebugLog.get().logWarn(StringArgument.getString(context, MSG));
         return Command.SINGLE_SUCCESS;
     }
     private static int localLogWarn(CommandContext<CommandSourceStack> context) {
@@ -105,7 +105,7 @@ public class LogCommand {
         }
 
         if (Minecraft.getInstance().player != null) {
-            DebugLog.get().logWarnLocal(StringArgumentType.getString(context, MSG));
+            DebugLog.get().logWarnLocal(StringArgument.getString(context, MSG));
         }
         return Command.SINGLE_SUCCESS;
     }
@@ -117,7 +117,7 @@ public class LogCommand {
             return 0;
         }
 
-        DebugLog.get().logInfo(StringArgumentType.getString(context, MSG));
+        DebugLog.get().logInfo(StringArgument.getString(context, MSG));
         return Command.SINGLE_SUCCESS;
     }
     private static int localLogInfo(CommandContext<CommandSourceStack> context) {
@@ -128,7 +128,7 @@ public class LogCommand {
         }
 
         if (Minecraft.getInstance().player != null) {
-            DebugLog.get().logInfoLocal(StringArgumentType.getString(context, MSG));
+            DebugLog.get().logInfoLocal(StringArgument.getString(context, MSG));
         }
         return Command.SINGLE_SUCCESS;
     }
@@ -140,7 +140,7 @@ public class LogCommand {
             return 0;
         }
 
-        DebugLog.get().logDebug(StringArgumentType.getString(context, MSG));
+        DebugLog.get().logDebug(StringArgument.getString(context, MSG));
         return Command.SINGLE_SUCCESS;
     }
     private static int localLogDebug(CommandContext<CommandSourceStack> context) {
@@ -151,7 +151,7 @@ public class LogCommand {
         }
 
         if (Minecraft.getInstance().player != null) {
-            DebugLog.get().logDebugLocal(StringArgumentType.getString(context, MSG));
+            DebugLog.get().logDebugLocal(StringArgument.getString(context, MSG));
         }
         return Command.SINGLE_SUCCESS;
     }

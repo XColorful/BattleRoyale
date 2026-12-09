@@ -1,7 +1,7 @@
 package xiao.battleroyale.client.screen;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -69,18 +69,18 @@ public abstract class AbstractLootContainerScreen<L extends AbstractLootMenu> ex
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
 //        this.renderBackground(guiGraphics, mouseX, mouseY, partialTick); // 移到extractRenderState调用的extractContents里
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(guiGraphics);
 //        this.extractTooltip(guiGraphics, mouseX, mouseY); // 26.1 super.extractRenderState已经有了
     }
 
 //    @Override
-    protected void renderBg(GuiGraphicsExtractor guiGraphics, float partialTick, int mouseX, int mouseY) {
+    protected void renderBg(GuiGraphicsExtractor guiGraphics) {
         int x = getGuiLeft() + this.textureOffX;
         int y = getGuiTop() + this.textureOffY;
         guiGraphics.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 this.TEXTURE,
                 x, y,
                 0.0F, 0.0F,
@@ -89,11 +89,11 @@ public abstract class AbstractLootContainerScreen<L extends AbstractLootMenu> ex
         );
     }
     @Override
-    public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractContents(GuiGraphicsExtractor guiGraphics) {
         // 先画背景材质
-        renderBg(guiGraphics, partialTick, mouseX, mouseY);
+        renderBg(guiGraphics);
         // 再画其他的
-        super.extractContents(guiGraphics, mouseX, mouseY, partialTick);
+        super.extractContents(guiGraphics);
     }
 
     @ApiStatus.AvailableSince("26.1.x")

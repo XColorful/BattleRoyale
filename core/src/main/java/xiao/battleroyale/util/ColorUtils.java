@@ -3,6 +3,7 @@ package xiao.battleroyale.util;
 import net.minecraft.ChatFormatting;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.component.FireworkExplosion;
 import net.minecraft.world.scores.TeamColor;
 import org.jetbrains.annotations.NotNull;
 import xiao.battleroyale.BattleRoyale;
@@ -17,21 +18,21 @@ public class ColorUtils {
 
     public static final int[] FIREWORK_COLORS = {
             // DyeColor.BLACK.getFireworkColor(),
-            DyeColor.BLUE.getFireworkColor(),
+            FireworkExplosion.defaultFireworkTint(DyeColor.BLUE),
             // DyeColor.BROWN.getFireworkColor(),
-            DyeColor.CYAN.getFireworkColor(),
+            FireworkExplosion.defaultFireworkTint(DyeColor.CYAN),
             // DyeColor.GRAY.getFireworkColor(),
-            DyeColor.GREEN.getFireworkColor(),
-            DyeColor.LIGHT_BLUE.getFireworkColor(),
+            FireworkExplosion.defaultFireworkTint(DyeColor.GREEN),
+            FireworkExplosion.defaultFireworkTint(DyeColor.LIGHT_BLUE),
             // DyeColor.LIGHT_GRAY.getFireworkColor(),
-            DyeColor.LIME.getFireworkColor(),
-            DyeColor.MAGENTA.getFireworkColor(),
-            DyeColor.ORANGE.getFireworkColor(),
-            DyeColor.PINK.getFireworkColor(),
-            DyeColor.PURPLE.getFireworkColor(),
-            DyeColor.RED.getFireworkColor(),
-            DyeColor.WHITE.getFireworkColor(),
-            DyeColor.YELLOW.getFireworkColor()
+            FireworkExplosion.defaultFireworkTint(DyeColor.LIME),
+            FireworkExplosion.defaultFireworkTint(DyeColor.MAGENTA),
+            FireworkExplosion.defaultFireworkTint(DyeColor.ORANGE),
+            FireworkExplosion.defaultFireworkTint(DyeColor.PINK),
+            FireworkExplosion.defaultFireworkTint(DyeColor.PURPLE),
+            FireworkExplosion.defaultFireworkTint(DyeColor.RED),
+            FireworkExplosion.defaultFireworkTint(DyeColor.WHITE),
+            FireworkExplosion.defaultFireworkTint(DyeColor.YELLOW)
     };
     private static final int COLOR_TOTAL = FIREWORK_COLORS.length;
 

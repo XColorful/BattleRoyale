@@ -1,8 +1,8 @@
 package xiao.battleroyale.developer.debug.command.sub.get;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -25,16 +25,16 @@ public class GetGame {
         getCommand.then(Commands.literal(useFullName ? GAME_PLAYERS : GAME_PLAYERS_SHORT)
                 .then(Commands.literal(ALL)
                         .executes(context -> getGamePlayers(context, Integer.MIN_VALUE, Integer.MAX_VALUE - 1)))
-                .then(Commands.argument(ID_MIN, IntegerArgumentType.integer())
-                        .then(Commands.argument(ID_MAX, IntegerArgumentType.integer())
+                .then(Commands.argument(ID_MIN, IntegerArgument.integer())
+                        .then(Commands.argument(ID_MAX, IntegerArgument.integer())
                                 .executes(context -> getGamePlayers(context,
-                                        IntegerArgumentType.getInteger(context, ID_MIN),
-                                        IntegerArgumentType.getInteger(context, ID_MAX))))));
+                                        IntegerArgument.getInteger(context, ID_MIN),
+                                        IntegerArgument.getInteger(context, ID_MAX))))));
         // get gameplayer [id/name/entity]
         getCommand.then(Commands.literal(useFullName ? GAME_PLAYER : GAME_PLAYER_SHORT)
-                .then(Commands.argument(SINGLE_ID, IntegerArgumentType.integer())
+                .then(Commands.argument(SINGLE_ID, IntegerArgument.integer())
                         .executes(GetGame::getGamePlayer))
-                .then(Commands.argument(NAME, StringArgumentType.string())
+                .then(Commands.argument(NAME, StringArgument.string())
                         .executes(GetGame::getGamePlayerByName))
                 .then(Commands.argument(ENTITY, EntityArgument.entity())
                         .executes(GetGame::getGamePlayerByEntity)));
@@ -44,14 +44,14 @@ public class GetGame {
         getCommand.then(Commands.literal(useFullName ? GAME_TEAMS : GAME_TEAMS_SHORT)
                 .then(Commands.literal(ALL)
                         .executes(context -> getGameTeams(context, Integer.MIN_VALUE, Integer.MAX_VALUE - 1)))
-                .then(Commands.argument(ID_MIN, IntegerArgumentType.integer())
-                        .then(Commands.argument(ID_MAX, IntegerArgumentType.integer())
+                .then(Commands.argument(ID_MIN, IntegerArgument.integer())
+                        .then(Commands.argument(ID_MAX, IntegerArgument.integer())
                                 .executes(context -> getGameTeams(context,
-                                        IntegerArgumentType.getInteger(context, ID_MIN),
-                                        IntegerArgumentType.getInteger(context, ID_MAX))))));
+                                        IntegerArgument.getInteger(context, ID_MIN),
+                                        IntegerArgument.getInteger(context, ID_MAX))))));
         // get gameteam [id]
         getCommand.then(Commands.literal(useFullName ? GAME_TEAM : GAME_TEAM_SHORT)
-                .then(Commands.argument(SINGLE_ID, IntegerArgumentType.integer())
+                .then(Commands.argument(SINGLE_ID, IntegerArgument.integer())
                         .executes(GetGame::getGameTeam)));
 
         // 获取游戏区域
@@ -59,16 +59,16 @@ public class GetGame {
         getCommand.then(Commands.literal(useFullName ? GAME_ZONES : GAME_ZONES_SHORT)
                 .then(Commands.literal(ALL)
                         .executes(context -> getGameZones(context, Integer.MIN_VALUE, Integer.MAX_VALUE - 1)))
-                .then(Commands.argument(ID_MIN, IntegerArgumentType.integer())
-                        .then(Commands.argument(ID_MAX, IntegerArgumentType.integer())
+                .then(Commands.argument(ID_MIN, IntegerArgument.integer())
+                        .then(Commands.argument(ID_MAX, IntegerArgument.integer())
                                 .executes(context -> getGameZones(context,
-                                        IntegerArgumentType.getInteger(context, ID_MIN),
-                                        IntegerArgumentType.getInteger(context, ID_MAX))))));
+                                        IntegerArgument.getInteger(context, ID_MIN),
+                                        IntegerArgument.getInteger(context, ID_MAX))))));
         // get gamezone [id / name]
         getCommand.then(Commands.literal(useFullName ? GAME_ZONE : GAME_ZONE_SHORT)
-                .then(Commands.argument(SINGLE_ID, IntegerArgumentType.integer())
+                .then(Commands.argument(SINGLE_ID, IntegerArgument.integer())
                         .executes(GetGame::getGameZone))
-                .then(Commands.argument(NAME, StringArgumentType.string())
+                .then(Commands.argument(NAME, StringArgument.string())
                         .executes(GetGame::getGameZoneByName)));
 
         // 获取备份的玩家游戏模式
@@ -76,16 +76,16 @@ public class GetGame {
         getCommand.then(Commands.literal(useFullName ? BACKUP_PLAYER_MODES : BACKUP_PLAYER_MODES_SHORT)
                 .then(Commands.literal(ALL)
                         .executes(context -> getBackupPlayerModes(context, Integer.MIN_VALUE, Integer.MAX_VALUE - 1)))
-                .then(Commands.argument(ID_MIN, IntegerArgumentType.integer())
-                        .then(Commands.argument(ID_MAX, IntegerArgumentType.integer())
+                .then(Commands.argument(ID_MIN, IntegerArgument.integer())
+                        .then(Commands.argument(ID_MAX, IntegerArgument.integer())
                                 .executes(context -> getBackupPlayerModes(context,
-                                        IntegerArgumentType.getInteger(context, ID_MIN),
-                                        IntegerArgumentType.getInteger(context, ID_MAX))))));
+                                        IntegerArgument.getInteger(context, ID_MIN),
+                                        IntegerArgument.getInteger(context, ID_MAX))))));
         // get backupplayermode [id / name / entity]
         getCommand.then(Commands.literal(useFullName ? BACKUP_PLAYER_MODE : BACKUP_PLAYER_MODE_SHORT)
-                .then(Commands.argument(SINGLE_ID, IntegerArgumentType.integer())
+                .then(Commands.argument(SINGLE_ID, IntegerArgument.integer())
                         .executes(GetGame::getBackupPlayerMode))
-                .then(Commands.argument(NAME, StringArgumentType.string())
+                .then(Commands.argument(NAME, StringArgument.string())
                         .executes(GetGame::getBackupPlayerModeByName))
                 .then(Commands.argument(ENTITY, EntityArgument.entity())
                         .executes(GetGame::getBackupPlayerModeByEntity)));
@@ -120,7 +120,7 @@ public class GetGame {
             return 0;
         }
 
-        DebugGame.get().getGamePlayer(source, IntegerArgumentType.getInteger(context, SINGLE_ID));
+        DebugGame.get().getGamePlayer(source, IntegerArgument.getInteger(context, SINGLE_ID));
         return Command.SINGLE_SUCCESS;
     }
     public static int getGamePlayerByName(CommandContext<CommandSourceStack> context) {
@@ -130,7 +130,7 @@ public class GetGame {
             return 0;
         }
 
-        DebugGame.get().getGamePlayer(source, StringArgumentType.getString(context, NAME));
+        DebugGame.get().getGamePlayer(source, StringArgument.getString(context, NAME));
         return Command.SINGLE_SUCCESS;
     }
     public static int getGamePlayerByEntity(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
@@ -168,7 +168,7 @@ public class GetGame {
             return 0;
         }
 
-        DebugGame.get().getGameTeam(source, IntegerArgumentType.getInteger(context, SINGLE_ID));
+        DebugGame.get().getGameTeam(source, IntegerArgument.getInteger(context, SINGLE_ID));
         return Command.SINGLE_SUCCESS;
     }
 
@@ -196,7 +196,7 @@ public class GetGame {
             return 0;
         }
 
-        DebugGame.get().getGameZone(source, IntegerArgumentType.getInteger(context, SINGLE_ID));
+        DebugGame.get().getGameZone(source, IntegerArgument.getInteger(context, SINGLE_ID));
         return Command.SINGLE_SUCCESS;
     }
     private static int getGameZoneByName(CommandContext<CommandSourceStack> context) {
@@ -206,7 +206,7 @@ public class GetGame {
             return 0;
         }
 
-        DebugGame.get().getGameZone(source, StringArgumentType.getString(context, NAME));
+        DebugGame.get().getGameZone(source, StringArgument.getString(context, NAME));
         return Command.SINGLE_SUCCESS;
     }
 
@@ -230,7 +230,7 @@ public class GetGame {
             return 0;
         }
 
-        DebugGame.get().getBackupPlayermode(source, IntegerArgumentType.getInteger(context, SINGLE_ID));
+        DebugGame.get().getBackupPlayermode(source, IntegerArgument.getInteger(context, SINGLE_ID));
         return Command.SINGLE_SUCCESS;
     }
     private static int getBackupPlayerModeByName(CommandContext<CommandSourceStack> context) {
@@ -240,7 +240,7 @@ public class GetGame {
             return 0;
         }
 
-        DebugGame.get().getBackupPlayermode(source, StringArgumentType.getString(context, NAME));
+        DebugGame.get().getBackupPlayermode(source, StringArgument.getString(context, NAME));
         return Command.SINGLE_SUCCESS;
     }
     private static int getBackupPlayerModeByEntity(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {

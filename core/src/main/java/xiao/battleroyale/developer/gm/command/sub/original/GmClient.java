@@ -1,7 +1,7 @@
 package xiao.battleroyale.developer.gm.command.sub.original;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.FloatArgumentType;
+import net.minecraft.commands.arguments.FloatArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
@@ -16,7 +16,7 @@ public class GmClient {
         // 本地实体光柱
         // /battleroyale original localentity [amount]
         ogCommand.then(Commands.literal(useFullName ? LOCAL_ENTITY : LOCAL_ENTITY_SHORT)
-                .then(Commands.argument(AMOUNT, FloatArgumentType.floatArg())
+                .then(Commands.argument(AMOUNT, FloatArgument.floatArg())
                         .executes(GmClient::localEntity)));
     }
 
@@ -24,7 +24,7 @@ public class GmClient {
      * 本地实体光柱
      */
     private static int localEntity(CommandContext<CommandSourceStack> context) {
-        final float amount = FloatArgumentType.getFloat(context, AMOUNT);
+        final float amount = FloatArgument.getFloat(context, AMOUNT);
         context.getSource().sendSuccess(() -> Component.literal("Executing localentity with amount: " + amount), false);
         return Command.SINGLE_SUCCESS;
     }

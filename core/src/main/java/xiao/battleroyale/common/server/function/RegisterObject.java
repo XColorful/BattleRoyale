@@ -12,6 +12,7 @@ import xiao.battleroyale.util.CommandUtils;
 
 import java.time.LocalDateTime;
 import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -95,7 +96,7 @@ public abstract class RegisterObject<T extends Enum<T>, K extends IEvent> {
         ServerFunctionManager serverFunctionManager = finalSourceStack.getServer().getFunctions();
 
         if (this.isTag) {
-            Collection<CommandFunction<CommandSourceStack>> functions = serverFunctionManager.getTag(this.rl);
+            Collection<CommandFunction<CommandSourceStack>> functions = serverFunctionManager.getTag(this.rl).orElse(List.of());
             for (CommandFunction<CommandSourceStack> function : functions) {
                 boolean canceledBefore = event.isCanceled();
                 if (!receiveCanceled && canceledBefore) return;

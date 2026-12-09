@@ -1,8 +1,8 @@
 package xiao.battleroyale.command.sub.api;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -55,13 +55,13 @@ public class GameManagerCommand {
                                 .executes(GameManagerCommand::sendGameSpectateMessage))
                 )
                 .then(Commands.literal(FINISH_GAME)
-                        .then(Commands.argument(HAS_WINNER, BoolArgumentType.bool())
+                        .then(Commands.argument(HAS_WINNER, BooleanArgument.bool())
                                 .executes(GameManagerCommand::finishGame)))
                 .then(Commands.literal(ADD_GAME_TIME_AND_TICK).executes(GameManagerCommand::addGameTimeAndTick))
                 // IGameStatusSetter
                 .then(Commands.literal(ADD_FINISH_CHECK_AFTER_DEATH_EVENT).executes(GameManagerCommand::addFinishCheckAfterDeathEvent))
                 .then(Commands.literal(SET_HAS_WINNER)
-                        .then(Commands.argument(HAS_WINNER, BoolArgumentType.bool())
+                        .then(Commands.argument(HAS_WINNER, BooleanArgument.bool())
                                 .executes(GameManagerCommand::setHasWinner)
                         )
                 )
@@ -70,17 +70,17 @@ public class GameManagerCommand {
                 .then(Commands.literal(ADD_WINNER_GAME_PLAYER)
                         .then(Commands.literal(BY_PLAYER)
                                 .then(Commands.argument(PLAYER, EntityArgument.entity())
-                                        .then(Commands.argument(WITH_MEMBERS, BoolArgumentType.bool())
-                                                .then(Commands.argument(WITH_TEAM, BoolArgumentType.bool())
+                                        .then(Commands.argument(WITH_MEMBERS, BooleanArgument.bool())
+                                                .then(Commands.argument(WITH_TEAM, BooleanArgument.bool())
                                                         .executes(GameManagerCommand::addWinnerGamePlayerByPlayer)
                                                 )
                                         )
                                 )
                         )
                         .then(Commands.literal(BY_ID)
-                                .then(Commands.argument(ID, IntegerArgumentType.integer(0))
-                                        .then(Commands.argument(WITH_MEMBERS, BoolArgumentType.bool())
-                                                .then(Commands.argument(WITH_TEAM, BoolArgumentType.bool())
+                                .then(Commands.argument(ID, IntegerArgument.integer(0))
+                                        .then(Commands.argument(WITH_MEMBERS, BooleanArgument.bool())
+                                                .then(Commands.argument(WITH_TEAM, BooleanArgument.bool())
                                                         .executes(GameManagerCommand::addWinnerGamePlayerById)
                                                 )
                                         )
@@ -90,21 +90,21 @@ public class GameManagerCommand {
                 .then(Commands.literal(ADD_WINNER_GAME_TEAM)
                         .then(Commands.literal(BY_PLAYER)
                                 .then(Commands.argument(PLAYER, EntityArgument.entity())
-                                        .then(Commands.argument(WITH_MEMBERS, BoolArgumentType.bool())
+                                        .then(Commands.argument(WITH_MEMBERS, BooleanArgument.bool())
                                                 .executes(GameManagerCommand::addWinnerGameTeamByPlayer)
                                         )
                                 )
                         )
                         .then(Commands.literal(BY_ID)
-                                .then(Commands.argument(ID, IntegerArgumentType.integer(0))
-                                        .then(Commands.argument(WITH_MEMBERS, BoolArgumentType.bool())
+                                .then(Commands.argument(ID, IntegerArgument.integer(0))
+                                        .then(Commands.argument(WITH_MEMBERS, BooleanArgument.bool())
                                                 .executes(GameManagerCommand::addWinnerGameTeamById)
                                         )
                                 )
                         )
                 )
                 .then(Commands.literal(SET_REMAIN_RESTART_TIME)
-                        .then(Commands.argument(TIME, IntegerArgumentType.integer(0))
+                        .then(Commands.argument(TIME, IntegerArgument.integer(0))
                                 .executes(GameManagerCommand::setRemainRestartTime)
                         )
                 )
@@ -177,7 +177,7 @@ public class GameManagerCommand {
     }
     private static int finishGame(CommandContext<CommandSourceStack> context) {
         IGameFunc gameManager = BattleRoyale.getGameManager();
-        boolean hasWinner = BoolArgumentType.getBool(context, HAS_WINNER);
+        boolean hasWinner = BooleanArgument.getBool(context, HAS_WINNER);
         gameManager.finishGame(hasWinner);
         return Command.SINGLE_SUCCESS;
     }
@@ -195,7 +195,7 @@ public class GameManagerCommand {
     }
     private static int setHasWinner(CommandContext<CommandSourceStack> context) {
         IGameStatusSetter gameManager = BattleRoyale.getGameManager();
-        boolean hasWinner = BoolArgumentType.getBool(context, HAS_WINNER);
+        boolean hasWinner = BooleanArgument.getBool(context, HAS_WINNER);
         return gameManager.setHasWinner(hasWinner) ? Command.SINGLE_SUCCESS : 0;
     }
     private static int clearWinnerGamePlayers(CommandContext<CommandSourceStack> context) {
@@ -211,17 +211,17 @@ public class GameManagerCommand {
         IGameManager gameManager = BattleRoyale.getGameManager();
         @Nullable GamePlayer gamePlayer = gameManager.getTeamManager().getGamePlayerByUUID(player.getUUID());
         if (gamePlayer == null) return 0;
-        boolean withMembers = BoolArgumentType.getBool(context, WITH_MEMBERS);
-        boolean withTeam = BoolArgumentType.getBool(context, WITH_TEAM);
+        boolean withMembers = BooleanArgument.getBool(context, WITH_MEMBERS);
+        boolean withTeam = BooleanArgument.getBool(context, WITH_TEAM);
         return addWinnerGamePlayerByGamePlayer(gameManager, gamePlayer, withMembers, withTeam);
     }
     private static int addWinnerGamePlayerById(CommandContext<CommandSourceStack> context) {
-        int playerId = IntegerArgumentType.getInteger(context, ID);
+        int playerId = IntegerArgument.getInteger(context, ID);
         IGameManager gameManager = BattleRoyale.getGameManager();
         @Nullable GamePlayer gamePlayer = gameManager.getTeamManager().getGamePlayerBySingleId(playerId);
         if (gamePlayer == null) return 0;
-        boolean withMembers = BoolArgumentType.getBool(context, WITH_MEMBERS);
-        boolean withTeam = BoolArgumentType.getBool(context, WITH_TEAM);
+        boolean withMembers = BooleanArgument.getBool(context, WITH_MEMBERS);
+        boolean withTeam = BooleanArgument.getBool(context, WITH_TEAM);
         return addWinnerGamePlayerByGamePlayer(gameManager, gamePlayer, withMembers, withTeam);
     }
     private static int addWinnerGamePlayerByGamePlayer(IGameStatusSetter gameManager, GamePlayer gamePlayer, boolean withMembers, boolean withTeam) {
@@ -248,15 +248,15 @@ public class GameManagerCommand {
         IGameManager gameManager = BattleRoyale.getGameManager();
         @Nullable GamePlayer gamePlayer = gameManager.getTeamManager().getGamePlayerByUUID(player.getUUID());
         if (gamePlayer == null) return 0;
-        boolean withMembers = BoolArgumentType.getBool(context, WITH_MEMBERS);
+        boolean withMembers = BooleanArgument.getBool(context, WITH_MEMBERS);
         return addWinnerGameTeamByGameTeam(gameManager, gamePlayer.getTeam(), withMembers);
     }
     private static int addWinnerGameTeamById(CommandContext<CommandSourceStack> context) {
-        int teamId = IntegerArgumentType.getInteger(context, ID);
+        int teamId = IntegerArgument.getInteger(context, ID);
         IGameManager gameManager = BattleRoyale.getGameManager();
         @Nullable GameTeam gameTeam = gameManager.getTeamManager().getGameTeamById(teamId);
         if (gameTeam == null) return 0;
-        boolean withMembers = BoolArgumentType.getBool(context, WITH_MEMBERS);
+        boolean withMembers = BooleanArgument.getBool(context, WITH_MEMBERS);
         return addWinnerGameTeamByGameTeam(gameManager, gameTeam, withMembers);
     }
     private static int addWinnerGameTeamByGameTeam(IGameStatusSetter gameManager, GameTeam gameTeam, boolean withMembers) {
@@ -273,7 +273,7 @@ public class GameManagerCommand {
     }
     private static int setRemainRestartTime(CommandContext<CommandSourceStack> context) {
         IGameStatusSetter gameManager = BattleRoyale.getGameManager();
-        int remainTime = IntegerArgumentType.getInteger(context, TIME);
+        int remainTime = IntegerArgument.getInteger(context, TIME);
         return gameManager.setRemainRestartTime(remainTime) ? Command.SINGLE_SUCCESS : 0;
     }
 

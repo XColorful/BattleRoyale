@@ -6,11 +6,11 @@ import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 import com.mojang.renderpearl.api.pipeline.CompareOp;
 import com.mojang.renderpearl.api.pipeline.DepthStencilState;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import net.minecraft.client.renderer.BindGroupLayouts;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.ApiStatus;
 import xiao.battleroyale.BattleRoyale;
@@ -59,7 +59,7 @@ public class CustomRenderType {
 
 
     private static RenderType createSolidTranslucent() {
-        RenderSetup builder = RenderSetup.builder(SOLID_TRANSLUCENT_COLOR_PIPELINE)
+        RenderSetup builder = RenderSetup.builder(stage -> SOLID_TRANSLUCENT_COLOR_PIPELINE)
                 // .useLightmap() // 默认为false
                 // .useOverlay() // 默认为false
                 .setOutline(RenderSetup.OutlineProperty.NONE) // 默认值 (无描边)
@@ -73,7 +73,7 @@ public class CustomRenderType {
     }
 
     private static RenderType createSolidOpaque() {
-        RenderSetup builder = RenderSetup.builder(SOLID_OPAQUE_COLOR_PIPELINE)
+        RenderSetup builder = RenderSetup.builder(stage -> SOLID_OPAQUE_COLOR_PIPELINE)
                 // .useLightmap() // 默认为false
                 // .useOverlay() // 默认为false
                 .setOutline(RenderSetup.OutlineProperty.NONE) // 默认值 (无描边)

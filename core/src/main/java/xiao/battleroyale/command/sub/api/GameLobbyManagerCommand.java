@@ -1,7 +1,7 @@
 package xiao.battleroyale.command.sub.api;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.BoolArgumentType;
+import net.minecraft.commands.arguments.BooleanArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -29,7 +29,7 @@ public class GameLobbyManagerCommand {
                 .then(Commands.literal(SEND_LOBBY_TELEPORT_MESSAGE)
                         .then(Commands.argument(PLAYER, EntityArgument.entity())
                                 .executes(GameLobbyManagerCommand::sendLobbyTeleportMessageCheckWinner)
-                                .then(Commands.argument(IS_WINNER, BoolArgumentType.bool())
+                                .then(Commands.argument(IS_WINNER, BooleanArgument.bool())
                                         .executes(GameLobbyManagerCommand::sendLobbyTeleportMessage)
                                 )
                         )
@@ -66,11 +66,11 @@ public class GameLobbyManagerCommand {
                                 .executes(GameLobbyManagerCommand::setLobbyPosOnly)
                                 .then(Commands.argument(XYZ, Vec3Argument.vec3())
                                         .executes(GameLobbyManagerCommand::setLobbyPosDimOnly)
-                                        .then(Commands.argument(LOBBY_MUTEKI, BoolArgumentType.bool())
-                                                .then(Commands.argument(LOBBY_HEAL, BoolArgumentType.bool())
-                                                        .then(Commands.argument(LOBBY_CHANGE_GAMEMODE, BoolArgumentType.bool())
-                                                                .then(Commands.argument(TELEPORT_DROP_INVENTORY, BoolArgumentType.bool())
-                                                                        .then(Commands.argument(TELEPORT_CLEAR_INVENTORY, BoolArgumentType.bool())
+                                        .then(Commands.argument(LOBBY_MUTEKI, BooleanArgument.bool())
+                                                .then(Commands.argument(LOBBY_HEAL, BooleanArgument.bool())
+                                                        .then(Commands.argument(LOBBY_CHANGE_GAMEMODE, BooleanArgument.bool())
+                                                                .then(Commands.argument(TELEPORT_DROP_INVENTORY, BooleanArgument.bool())
+                                                                        .then(Commands.argument(TELEPORT_CLEAR_INVENTORY, BooleanArgument.bool())
                                                                                 .executes(GameLobbyManagerCommand::setLobby)
                                                                         )
                                                                 )
@@ -96,7 +96,7 @@ public class GameLobbyManagerCommand {
     private static int sendLobbyTeleportMessage(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         Entity entity = EntityArgument.getEntity(context, PLAYER);
         if (!(entity instanceof ServerPlayer player)) return 0;
-        BattleRoyale.getGameManager().getGameLobbyManager().sendLobbyTeleportMessage(player, BoolArgumentType.getBool(context, IS_WINNER));
+        BattleRoyale.getGameManager().getGameLobbyManager().sendLobbyTeleportMessage(player, BooleanArgument.getBool(context, IS_WINNER));
         return Command.SINGLE_SUCCESS;
     }
     private static int isLobbyCreated(CommandContext<CommandSourceStack> context) {
@@ -169,11 +169,11 @@ public class GameLobbyManagerCommand {
         return lobbyManager.setLobby(
                 Vec3Argument.getVec3(context, POS),
                 Vec3Argument.getVec3(context, XYZ),
-                BoolArgumentType.getBool(context, LOBBY_MUTEKI),
-                BoolArgumentType.getBool(context, LOBBY_HEAL),
-                BoolArgumentType.getBool(context, LOBBY_CHANGE_GAMEMODE),
-                BoolArgumentType.getBool(context, TELEPORT_DROP_INVENTORY),
-                BoolArgumentType.getBool(context, TELEPORT_CLEAR_INVENTORY)
+                BooleanArgument.getBool(context, LOBBY_MUTEKI),
+                BooleanArgument.getBool(context, LOBBY_HEAL),
+                BooleanArgument.getBool(context, LOBBY_CHANGE_GAMEMODE),
+                BooleanArgument.getBool(context, TELEPORT_DROP_INVENTORY),
+                BooleanArgument.getBool(context, TELEPORT_CLEAR_INVENTORY)
         ) ? Command.SINGLE_SUCCESS : 0;
     }
 }

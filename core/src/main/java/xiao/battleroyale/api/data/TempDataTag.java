@@ -2,7 +2,7 @@ package xiao.battleroyale.api.data;
 
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestLiteralString;
 import xiao.battleroyale.util.ClassUtils;
 
 public class TempDataTag {
@@ -54,6 +54,5 @@ public class TempDataTag {
         return "@" + selector.substring("selector.".length());
     }
 
-    public static final SuggestionProvider<CommandSourceStack> SELECTOR_TYPE_SUGGESTS = (context, builder) ->
-            SharedSuggestionProvider.suggest(selectorTypes.asList(), builder);
+    public static final SuggestionProvider<CommandSourceStack> SELECTOR_TYPE_SUGGESTS = SuggestLiteralString.suggestLiteral(selectorTypes.asList().toArray(new String[0]));
 }

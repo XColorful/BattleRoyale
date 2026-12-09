@@ -1,7 +1,7 @@
 package xiao.battleroyale.command.sub.api.deathmatch;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -26,28 +26,28 @@ public class DeathMatchProcessManagerCommand {
                 .then(Commands.literal(GET_CURRENT_MAX_KILL).executes(DeathMatchProcessManagerCommand::getCurrentMaxKill))
                 // IDeathMatchDataManagement
                 .then(Commands.literal(ADD_GAME_PLAYER_KILL)
-                        .then(Commands.argument(ADD_KILL, IntegerArgumentType.integer(0))
+                        .then(Commands.argument(ADD_KILL, IntegerArgument.integer(0))
                                 .then(Commands.literal(BY_PLAYER)
                                         .then(Commands.argument(PLAYER, EntityArgument.entity())
                                                 .executes(DeathMatchProcessManagerCommand::addGamePlayerKillByPlayer)
                                         )
                                 )
                                 .then(Commands.literal(BY_ID)
-                                        .then(Commands.argument(ID, IntegerArgumentType.integer(0))
+                                        .then(Commands.argument(ID, IntegerArgument.integer(0))
                                                 .executes(DeathMatchProcessManagerCommand::addGamePlayerKillByGamePlayerId)
                                         )
                                 )
                         )
                 )
                 .then(Commands.literal(ADD_GAME_TEAM_KILL)
-                        .then(Commands.argument(ADD_KILL, IntegerArgumentType.integer(0))
+                        .then(Commands.argument(ADD_KILL, IntegerArgument.integer(0))
                                 .then(Commands.literal(BY_PLAYER)
                                         .then(Commands.argument(PLAYER, EntityArgument.entity())
                                                 .executes(DeathMatchProcessManagerCommand::addGameTeamKillByPlayer)
                                         )
                                 )
                                 .then(Commands.literal(BY_ID)
-                                        .then(Commands.argument(ID, IntegerArgumentType.integer(0))
+                                        .then(Commands.argument(ID, IntegerArgument.integer(0))
                                                 .executes(DeathMatchProcessManagerCommand::addGameTeamKillByGameTeamId)
                                         )
                                 )
@@ -60,7 +60,7 @@ public class DeathMatchProcessManagerCommand {
                                 )
                         )
                         .then(Commands.literal(BY_ID)
-                                .then(Commands.argument(ID, IntegerArgumentType.integer(0))
+                                .then(Commands.argument(ID, IntegerArgument.integer(0))
                                         .executes(DeathMatchProcessManagerCommand::addAndTrackRestandingGamePlayerByGamePlayerId)
                                 )
                         )
@@ -73,7 +73,7 @@ public class DeathMatchProcessManagerCommand {
                                 )
                         )
                         .then(Commands.literal(BY_ID)
-                                .then(Commands.argument(ID, IntegerArgumentType.integer(0))
+                                .then(Commands.argument(ID, IntegerArgument.integer(0))
                                         .executes(DeathMatchProcessManagerCommand::respawnGamePlayerByGamePlayerId)
                                 )
                         )
@@ -100,16 +100,16 @@ public class DeathMatchProcessManagerCommand {
         Entity entity = EntityArgument.getEntity(context, PLAYER);
         @Nullable GamePlayer gamePlayer = gameManager.getTeamManager().getGamePlayerByUUID(entity.getUUID());
         if (gamePlayer == null) return -2;
-        return dmProcessManager.addGamePlayerKill(gamePlayer, IntegerArgumentType.getInteger(context, ADD_KILL)) ? Command.SINGLE_SUCCESS : 0;
+        return dmProcessManager.addGamePlayerKill(gamePlayer, IntegerArgument.getInteger(context, ADD_KILL)) ? Command.SINGLE_SUCCESS : 0;
     }
     private static int addGamePlayerKillByGamePlayerId(CommandContext<CommandSourceStack> context) {
         IGameMainManager gameManager = BattleRoyale.getGameManager();
         @Nullable IDeathMatchProcessManager dmProcessManager = getDMProcessManager(gameManager);
         if (dmProcessManager == null) return -1;
-        int playerId = IntegerArgumentType.getInteger(context, ID);
+        int playerId = IntegerArgument.getInteger(context, ID);
         @Nullable GamePlayer gamePlayer = gameManager.getTeamManager().getGamePlayerBySingleId(playerId);
         if (gamePlayer == null) return -2;
-        return dmProcessManager.addGamePlayerKill(gamePlayer, IntegerArgumentType.getInteger(context, ADD_KILL)) ? Command.SINGLE_SUCCESS : 0;
+        return dmProcessManager.addGamePlayerKill(gamePlayer, IntegerArgument.getInteger(context, ADD_KILL)) ? Command.SINGLE_SUCCESS : 0;
     }
     private static int addGameTeamKillByPlayer(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         IGameMainManager gameManager = BattleRoyale.getGameManager();
@@ -118,16 +118,16 @@ public class DeathMatchProcessManagerCommand {
         Entity entity = EntityArgument.getEntity(context, PLAYER);
         @Nullable GamePlayer gamePlayer = gameManager.getTeamManager().getGamePlayerByUUID(entity.getUUID());
         if (gamePlayer == null) return -2;
-        return dmProcessManager.addGameTeamKill(gamePlayer.getTeam(), IntegerArgumentType.getInteger(context, ADD_KILL)) ? Command.SINGLE_SUCCESS : 0;
+        return dmProcessManager.addGameTeamKill(gamePlayer.getTeam(), IntegerArgument.getInteger(context, ADD_KILL)) ? Command.SINGLE_SUCCESS : 0;
     }
     private static int addGameTeamKillByGameTeamId(CommandContext<CommandSourceStack> context) {
         IGameMainManager gameManager = BattleRoyale.getGameManager();
         @Nullable IDeathMatchProcessManager dmProcessManager = getDMProcessManager(gameManager);
         if (dmProcessManager == null) return -1;
-        int teamId = IntegerArgumentType.getInteger(context, ID);
+        int teamId = IntegerArgument.getInteger(context, ID);
         @Nullable GameTeam gameTeam = gameManager.getTeamManager().getGameTeamById(teamId);
         if (gameTeam == null) return -2;
-        return dmProcessManager.addGameTeamKill(gameTeam, IntegerArgumentType.getInteger(context, ADD_KILL)) ? Command.SINGLE_SUCCESS : 0;
+        return dmProcessManager.addGameTeamKill(gameTeam, IntegerArgument.getInteger(context, ADD_KILL)) ? Command.SINGLE_SUCCESS : 0;
     }
     private static int addAndTrackRestandingGamePlayerByPlayer(CommandContext<CommandSourceStack> context) throws CommandSyntaxException, CommandSyntaxException {
         IGameMainManager gameManager = BattleRoyale.getGameManager();
@@ -142,7 +142,7 @@ public class DeathMatchProcessManagerCommand {
         IGameMainManager gameManager = BattleRoyale.getGameManager();
         @Nullable IDeathMatchProcessManager dmProcessManager = getDMProcessManager(gameManager);
         if (dmProcessManager == null) return -1;
-        int playerId = IntegerArgumentType.getInteger(context, ID);
+        int playerId = IntegerArgument.getInteger(context, ID);
         @Nullable GamePlayer gamePlayer = gameManager.getTeamManager().getGamePlayerBySingleId(playerId);
         if (gamePlayer == null) return -2;
         return dmProcessManager.addAndTrackRestandingGamePlayer(gamePlayer) ? Command.SINGLE_SUCCESS : 0;
@@ -163,7 +163,7 @@ public class DeathMatchProcessManagerCommand {
         IGameMainManager gameManager = BattleRoyale.getGameManager();
         @Nullable IDeathMatchProcessManager dmProcessManager = getDMProcessManager(gameManager);
         if (dmProcessManager == null) return -1;
-        int playerId = IntegerArgumentType.getInteger(context, ID);
+        int playerId = IntegerArgument.getInteger(context, ID);
         @Nullable GamePlayer gamePlayer = gameManager.getTeamManager().getGamePlayerBySingleId(playerId);
         if (gamePlayer == null) return -2;
         return dmProcessManager.respawnGamePlayer(context.getSource().getLevel(), gamePlayer) ? Command.SINGLE_SUCCESS : 0;

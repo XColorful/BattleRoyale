@@ -1,7 +1,7 @@
 package xiao.battleroyale.command.sub;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
@@ -29,7 +29,7 @@ public class BoostCommand {
         LiteralArgumentBuilder<CommandSourceStack> boostCommand = Commands.literal(BOOST);
 
         RequiredArgumentBuilder<CommandSourceStack, EntitySelector> playerBase = Commands.argument(PLAYER, EntityArgument.players());
-        RequiredArgumentBuilder<CommandSourceStack, Integer> amountArg = Commands.argument(AMOUNT, IntegerArgumentType.integer(1, BoostData.getBoostLimit()));
+        RequiredArgumentBuilder<CommandSourceStack, Integer> amountArg = Commands.argument(AMOUNT, IntegerArgument.integer(1, BoostData.getBoostLimit()));
 
         // boost <players>
         playerBase.executes(BoostCommand::addBoostForPlayersDefault);
@@ -69,7 +69,7 @@ public class BoostCommand {
 
     private static int addBoostForPlayersWithAmount(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         Collection<ServerPlayer> players = EntityArgument.getPlayers(context, PLAYER);
-        int amount = IntegerArgumentType.getInteger(context, AMOUNT);
+        int amount = IntegerArgument.getInteger(context, AMOUNT);
         if (players.isEmpty()) {
             throw EntityArgument.NO_PLAYERS_FOUND.create();
         }

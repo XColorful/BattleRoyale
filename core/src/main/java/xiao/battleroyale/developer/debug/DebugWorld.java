@@ -129,7 +129,7 @@ public class DebugWorld {
 
             StructureStart structureStart = structureManager.getStructureWithPieceAt(blockPos, filter);
 
-            if (structureStart != StructureStart.INVALID_START) {
+            if (structureStart != null) {
                 structures.put(structureKey.identifier(), structureKey);
             }
         }

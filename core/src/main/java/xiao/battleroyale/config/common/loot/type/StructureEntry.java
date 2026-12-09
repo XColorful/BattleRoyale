@@ -55,7 +55,7 @@ public class StructureEntry extends AbstractLootEntry {
 
                         StructureStart structureStart = structureManager.getStructureWithPieceAt(pos, filter);
 
-                        if (structureStart != StructureStart.INVALID_START) {
+                        if (structureStart != null) {
                             inStructure = true;
                             break;
                         }

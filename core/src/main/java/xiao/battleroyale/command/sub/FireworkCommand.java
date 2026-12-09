@@ -1,8 +1,8 @@
 package xiao.battleroyale.command.sub;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.FloatArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.FloatArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
@@ -37,10 +37,10 @@ public class FireworkCommand {
 
         // firework <x> <y> <z>
         coordBase.executes(FireworkCommand::executeFixedFirework_XYZ);
-        RequiredArgumentBuilder<CommandSourceStack, Integer> amountArg_fixed = Commands.argument(AMOUNT, IntegerArgumentType.integer(1));
-        RequiredArgumentBuilder<CommandSourceStack, Integer> intervalArg_fixed = Commands.argument(INTERVAL, IntegerArgumentType.integer(0));
-        RequiredArgumentBuilder<CommandSourceStack, Float> vRangeArg_fixed = Commands.argument(VERTICAL_RANGE, FloatArgumentType.floatArg(0.0F));
-        RequiredArgumentBuilder<CommandSourceStack, Float> hRangeArg_fixed = Commands.argument(HORIZONTAL_RANGE, FloatArgumentType.floatArg(0.0F));
+        RequiredArgumentBuilder<CommandSourceStack, Integer> amountArg_fixed = Commands.argument(AMOUNT, IntegerArgument.integer(1));
+        RequiredArgumentBuilder<CommandSourceStack, Integer> intervalArg_fixed = Commands.argument(INTERVAL, IntegerArgument.integer(0));
+        RequiredArgumentBuilder<CommandSourceStack, Float> vRangeArg_fixed = Commands.argument(VERTICAL_RANGE, FloatArgument.floatArg(0.0F));
+        RequiredArgumentBuilder<CommandSourceStack, Float> hRangeArg_fixed = Commands.argument(HORIZONTAL_RANGE, FloatArgument.floatArg(0.0F));
         // firework <x> <y> <z> <amount> <interval> <vRange> <hRange>
         hRangeArg_fixed.executes(FireworkCommand::executeFixedFirework_XYZ_Amount_Interval_VRange_HRange);
         // firework <x> <y> <z> <amount> <interval> <vRange>
@@ -53,10 +53,10 @@ public class FireworkCommand {
 
         // firework <player>
         playerBase.executes(FireworkCommand::executePlayerTrackingFirework_Player);
-        RequiredArgumentBuilder<CommandSourceStack, Integer> amountArg_player = Commands.argument(AMOUNT, IntegerArgumentType.integer(1));
-        RequiredArgumentBuilder<CommandSourceStack, Integer> intervalArg_player = Commands.argument(INTERVAL, IntegerArgumentType.integer(0));
-        RequiredArgumentBuilder<CommandSourceStack, Float> vRangeArg_player = Commands.argument(VERTICAL_RANGE, FloatArgumentType.floatArg(0.0F));
-        RequiredArgumentBuilder<CommandSourceStack, Float> hRangeArg_player = Commands.argument(HORIZONTAL_RANGE, FloatArgumentType.floatArg(0.0F));
+        RequiredArgumentBuilder<CommandSourceStack, Integer> amountArg_player = Commands.argument(AMOUNT, IntegerArgument.integer(1));
+        RequiredArgumentBuilder<CommandSourceStack, Integer> intervalArg_player = Commands.argument(INTERVAL, IntegerArgument.integer(0));
+        RequiredArgumentBuilder<CommandSourceStack, Float> vRangeArg_player = Commands.argument(VERTICAL_RANGE, FloatArgument.floatArg(0.0F));
+        RequiredArgumentBuilder<CommandSourceStack, Float> hRangeArg_player = Commands.argument(HORIZONTAL_RANGE, FloatArgument.floatArg(0.0F));
         // firework <player> <amount> <interval> <vRange> <hRange>
         hRangeArg_player.executes(FireworkCommand::executePlayerTrackingFirework_Player_Amount_Interval_VRange_HRange);
         // firework <player> <amount> <interval> <vRange>
@@ -84,34 +84,34 @@ public class FireworkCommand {
     }
     private static int executeFixedFirework_XYZ_Amount(CommandContext<CommandSourceStack> context) {
         Vec3 pos = Vec3Argument.getVec3(context, XYZ);
-        int amount = IntegerArgumentType.getInteger(context, AMOUNT);
+        int amount = IntegerArgument.getInteger(context, AMOUNT);
         BattleRoyale.getEffectManager().spawnFirework(context.getSource().getLevel(), pos, amount, DEFAULT_INTERVAL, DEFAULT_V_RANGE, DEFAULT_H_RANGE);
         context.getSource().sendSuccess(() -> Component.translatable("battleroyale.message.add_fixed_firework", String.format("%.2f", pos.x), String.format("%.2f", pos.y), String.format("%.2f", pos.z)), true);
         return Command.SINGLE_SUCCESS;
     }
     private static int executeFixedFirework_XYZ_Amount_Interval(CommandContext<CommandSourceStack> context) {
         Vec3 pos = Vec3Argument.getVec3(context, XYZ);
-        int amount = IntegerArgumentType.getInteger(context, AMOUNT);
-        int interval = IntegerArgumentType.getInteger(context, INTERVAL);
+        int amount = IntegerArgument.getInteger(context, AMOUNT);
+        int interval = IntegerArgument.getInteger(context, INTERVAL);
         BattleRoyale.getEffectManager().spawnFirework(context.getSource().getLevel(), pos, amount, interval, DEFAULT_V_RANGE, DEFAULT_H_RANGE);
         context.getSource().sendSuccess(() -> Component.translatable("battleroyale.message.add_fixed_firework", String.format("%.2f", pos.x), String.format("%.2f", pos.y), String.format("%.2f", pos.z)), true);
         return Command.SINGLE_SUCCESS;
     }
     private static int executeFixedFirework_XYZ_Amount_Interval_VRange(CommandContext<CommandSourceStack> context) {
         Vec3 pos = Vec3Argument.getVec3(context, XYZ);
-        int amount = IntegerArgumentType.getInteger(context, AMOUNT);
-        int interval = IntegerArgumentType.getInteger(context, INTERVAL);
-        float vRange = FloatArgumentType.getFloat(context, VERTICAL_RANGE);
+        int amount = IntegerArgument.getInteger(context, AMOUNT);
+        int interval = IntegerArgument.getInteger(context, INTERVAL);
+        float vRange = FloatArgument.getFloat(context, VERTICAL_RANGE);
         BattleRoyale.getEffectManager().spawnFirework(context.getSource().getLevel(), pos, amount, interval, vRange, DEFAULT_H_RANGE);
         context.getSource().sendSuccess(() -> Component.translatable("battleroyale.message.add_fixed_firework", String.format("%.2f", pos.x), String.format("%.2f", pos.y), String.format("%.2f", pos.z)), true);
         return Command.SINGLE_SUCCESS;
     }
     private static int executeFixedFirework_XYZ_Amount_Interval_VRange_HRange(CommandContext<CommandSourceStack> context) {
         Vec3 pos = Vec3Argument.getVec3(context, XYZ);
-        int amount = IntegerArgumentType.getInteger(context, AMOUNT);
-        int interval = IntegerArgumentType.getInteger(context, INTERVAL);
-        float vRange = FloatArgumentType.getFloat(context, VERTICAL_RANGE);
-        float hRange = FloatArgumentType.getFloat(context, HORIZONTAL_RANGE);
+        int amount = IntegerArgument.getInteger(context, AMOUNT);
+        int interval = IntegerArgument.getInteger(context, INTERVAL);
+        float vRange = FloatArgument.getFloat(context, VERTICAL_RANGE);
+        float hRange = FloatArgument.getFloat(context, HORIZONTAL_RANGE);
         BattleRoyale.getEffectManager().spawnFirework(context.getSource().getLevel(), pos, amount, interval, vRange, hRange);
         context.getSource().sendSuccess(() -> Component.translatable("battleroyale.message.add_fixed_firework", String.format("%.2f", pos.x), String.format("%.2f", pos.y), String.format("%.2f", pos.z)), true);
         return Command.SINGLE_SUCCESS;
@@ -125,34 +125,34 @@ public class FireworkCommand {
     }
     private static int executePlayerTrackingFirework_Player_Amount(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = EntityArgument.getPlayer(context, PLAYER);
-        int amount = IntegerArgumentType.getInteger(context, AMOUNT);
+        int amount = IntegerArgument.getInteger(context, AMOUNT);
         BattleRoyale.getEffectManager().spawnPlayerFirework(player, amount, DEFAULT_INTERVAL, DEFAULT_V_RANGE, DEFAULT_H_RANGE);
         context.getSource().sendSuccess(() -> Component.translatable("battleroyale.message.add_player_firework", player.getName()), true);
         return Command.SINGLE_SUCCESS;
     }
     private static int executePlayerTrackingFirework_Player_Amount_Interval(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = EntityArgument.getPlayer(context, PLAYER);
-        int amount = IntegerArgumentType.getInteger(context, AMOUNT);
-        int interval = IntegerArgumentType.getInteger(context, INTERVAL);
+        int amount = IntegerArgument.getInteger(context, AMOUNT);
+        int interval = IntegerArgument.getInteger(context, INTERVAL);
         BattleRoyale.getEffectManager().spawnPlayerFirework(player, amount, interval, DEFAULT_V_RANGE, DEFAULT_H_RANGE);
         context.getSource().sendSuccess(() -> Component.translatable("battleroyale.message.add_player_firework", player.getName()), true);
         return Command.SINGLE_SUCCESS;
     }
     private static int executePlayerTrackingFirework_Player_Amount_Interval_VRange(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = EntityArgument.getPlayer(context, PLAYER);
-        int amount = IntegerArgumentType.getInteger(context, AMOUNT);
-        int interval = IntegerArgumentType.getInteger(context, INTERVAL);
-        float vRange = FloatArgumentType.getFloat(context, VERTICAL_RANGE);
+        int amount = IntegerArgument.getInteger(context, AMOUNT);
+        int interval = IntegerArgument.getInteger(context, INTERVAL);
+        float vRange = FloatArgument.getFloat(context, VERTICAL_RANGE);
         BattleRoyale.getEffectManager().spawnPlayerFirework(player, amount, interval, vRange, DEFAULT_H_RANGE);
         context.getSource().sendSuccess(() -> Component.translatable("battleroyale.message.add_player_firework", player.getName()), true);
         return Command.SINGLE_SUCCESS;
     }
     private static int executePlayerTrackingFirework_Player_Amount_Interval_VRange_HRange(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = EntityArgument.getPlayer(context, PLAYER);
-        int amount = IntegerArgumentType.getInteger(context, AMOUNT);
-        int interval = IntegerArgumentType.getInteger(context, INTERVAL);
-        float vRange = FloatArgumentType.getFloat(context, VERTICAL_RANGE);
-        float hRange = FloatArgumentType.getFloat(context, HORIZONTAL_RANGE);
+        int amount = IntegerArgument.getInteger(context, AMOUNT);
+        int interval = IntegerArgument.getInteger(context, INTERVAL);
+        float vRange = FloatArgument.getFloat(context, VERTICAL_RANGE);
+        float hRange = FloatArgument.getFloat(context, HORIZONTAL_RANGE);
         BattleRoyale.getEffectManager().spawnPlayerFirework(player, amount, interval, vRange, hRange);
         context.getSource().sendSuccess(() -> Component.translatable("battleroyale.message.add_player_firework", player.getName()), true);
         return Command.SINGLE_SUCCESS;

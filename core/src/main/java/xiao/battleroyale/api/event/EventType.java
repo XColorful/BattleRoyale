@@ -2,7 +2,7 @@ package xiao.battleroyale.api.event;
 
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestLiteralString;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 
@@ -71,8 +71,7 @@ public enum EventType {
         return this.name();
     }
 
-    public static final SuggestionProvider<CommandSourceStack> EVENT_TYPE_SUGGESTS = (context, builder) ->
-            SharedSuggestionProvider.suggest(new String[]{
+    public static final SuggestionProvider<CommandSourceStack> EVENT_TYPE_SUGGESTS = SuggestLiteralString.suggestLiteral(new String[]{
                     SERVER_TICK_EVENT.getName(),
 //                    CLIENT_TICK_EVENT.getName(),
                     LIVING_ATTACK_EVENT.getName(),
@@ -105,5 +104,5 @@ public enum EventType {
 //                    SUBMIT_CUSTOM_GEOMETRY_EVENT.getName(),
 //                    RENDER_GUI_EVENT.getName(),
 //                    ITEM_TOOLTIP_EVENT.getName(),
-            }, builder);
+            });
 }

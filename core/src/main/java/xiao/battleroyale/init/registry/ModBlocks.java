@@ -3,7 +3,7 @@ package xiao.battleroyale.init.registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import xiao.battleroyale.BattleRoyale;
@@ -28,7 +28,7 @@ public class ModBlocks {
     public static final IRegistryObject<Block> LOOT_SPAWNER = BLOCKS.register("loot_spawner", () ->
             new LootSpawner(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, BattleRoyale.getMcRegistry().createResourceLocation(String.format("%s:loot_spawner", BattleRoyale.MOD_ID))))
-                    .sound(SoundType.WOOD)
+                    .sound(BlockSoundSets.WOOD)
                     .strength(2.5F, 2.5F)
                     .noOcclusion()
                     .noCollision()
@@ -36,7 +36,7 @@ public class ModBlocks {
     public static final IRegistryObject<Block> ENTITY_SPAWNER = BLOCKS.register("entity_spawner", () ->
             new EntitySpawner(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, BattleRoyale.getMcRegistry().createResourceLocation(String.format("%s:entity_spawner", BattleRoyale.MOD_ID))))
-                    .sound(SoundType.WOOD)
+                    .sound(BlockSoundSets.WOOD)
                     .strength(2.5F, 2.5F)
                     .noOcclusion()
                     .noCollision()
@@ -44,7 +44,7 @@ public class ModBlocks {
     public static final IRegistryObject<Block> ZONE_CONTROLLER = BLOCKS.register("zone_controller", () ->
             new ZoneController(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, BattleRoyale.getMcRegistry().createResourceLocation(String.format("%s:zone_controller", BattleRoyale.MOD_ID))))
-                    .sound(SoundType.STONE)
+                    .sound(BlockSoundSets.STONE)
                     .strength(2.5F, 2.5F)
                     .noOcclusion()
                     .noCollision()
