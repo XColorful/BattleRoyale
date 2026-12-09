@@ -1,5 +1,8 @@
 ### 0.5.x
 
+#### 0.5.7.1
+> Add 26.4neoforge
+
 #### 0.5.7
 - Fixed JourneyMap API 2.0 compatibility
 - Fixed a deadlock when installing Immersive Vehicles #59
