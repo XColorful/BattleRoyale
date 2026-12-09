@@ -13,14 +13,14 @@ import java.util.function.Predicate;
 public class CommandLevel {
 
     public static boolean hasPermission(CommandSourceStack sourceStack, int level) {
-        return dev.xcolorful.customgun.core.api.minecraft.command.CommandLevel.hasPermission(sourceStack, level);
+        return xiao.battleroyale.api.minecraft.command.CommandLevel.hasPermission(sourceStack, level);
     }
 
     public static Predicate<CommandSourceStack> hasPermission(int level) {
-        return dev.xcolorful.customgun.core.api.minecraft.command.CommandLevel.hasPermission(level);
+        return xiao.battleroyale.api.minecraft.command.CommandLevel.hasPermission(level);
     }
 
     public static PermissionSet permission(int level) {
-        return dev.xcolorful.customgun.core.api.minecraft.command.CommandLevel.permission(level);
+        return xiao.battleroyale.api.minecraft.command.CommandLevel.permission(level);
     }
 }
