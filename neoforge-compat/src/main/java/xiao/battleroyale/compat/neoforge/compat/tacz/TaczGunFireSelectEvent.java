@@ -11,7 +11,7 @@ import net.minecraft.world.phys.Vec2;
 import org.jetbrains.annotations.Nullable;
 import xiao.battleroyale.api.common.McSide;
 import xiao.battleroyale.api.compat.tacz.IGunFireSelectEvent;
-import xiao.battleroyale.api.minecraft.CommandLevel;
+import xiao.battleroyale.api.minecraft.command.CommandLevel;
 import xiao.battleroyale.compat.neoforge.event.NeoEvent;
 import xiao.battleroyale.util.CommandUtils;
 
