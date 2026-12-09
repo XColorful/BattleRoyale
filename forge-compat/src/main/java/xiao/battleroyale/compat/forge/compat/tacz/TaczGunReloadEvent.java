@@ -11,7 +11,7 @@ import net.minecraftforge.fml.LogicalSide;
 import org.jetbrains.annotations.Nullable;
 import xiao.battleroyale.api.common.McSide;
 import xiao.battleroyale.api.compat.tacz.IGunReloadEvent;
-import xiao.battleroyale.api.minecraft.CommandLevel;
+import xiao.battleroyale.api.minecraft.command.CommandLevel;
 import xiao.battleroyale.compat.forge.event.ForgeEvent;
 import xiao.battleroyale.util.CommandUtils;
 
