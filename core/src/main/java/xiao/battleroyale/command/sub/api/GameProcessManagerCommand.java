@@ -1,14 +1,11 @@
 package xiao.battleroyale.command.sub.api;
 
 import com.mojang.brigadier.Command;
-import net.minecraft.commands.arguments.BooleanArgument;
-import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -19,6 +16,7 @@ import xiao.battleroyale.api.game.IGameMainManager;
 import xiao.battleroyale.api.game.IGameManager;
 import xiao.battleroyale.command.sub.api.deathmatch.DeathMatchProcessManagerCommand;
 import xiao.battleroyale.common.game.team.GamePlayer;
+import xiao.battleroyale.api.minecraft.command.CommandArgument;
 
 import static xiao.battleroyale.command.CommandArg.*;
 
@@ -32,67 +30,67 @@ public class GameProcessManagerCommand {
                 // IGameManagement
                 .then(Commands.literal(CHECK_AND_UPDATE_INVALID_GAME_PLAYER).executes(GameProcessManagerCommand::checkAndUpdateInvalidGamePlayer))
                 .then(Commands.literal(TELEPORT_TO_LOBBY_IN_GAME)
-                        .then(Commands.argument(PLAYER, EntityArgument.entity())
+                        .then(Commands.argument(PLAYER, CommandArgument._entity())
                                 .executes(GameProcessManagerCommand::teleportToLobbyInGame)))
                 .then(Commands.literal(TELEPORT_AFTER_GAME)
-                        .then(Commands.argument(TELEPORT_WINNER, BooleanArgument.bool())
-                                .then(Commands.argument(TELEPORT_NON_WINNER, BooleanArgument.bool())
+                        .then(Commands.argument(TELEPORT_WINNER, CommandArgument._bool())
+                                .then(Commands.argument(TELEPORT_NON_WINNER, CommandArgument._bool())
                                         .executes(GameProcessManagerCommand::teleportAfterGame))))
                 .then(Commands.literal(SPECTATE_GAME)
-                        .then(Commands.argument(PLAYER, EntityArgument.entity())
+                        .then(Commands.argument(PLAYER, CommandArgument._entity())
                                 .executes(GameProcessManagerCommand::spectateGame)))
                 .then(Commands.literal(HEAL_GAME_PLAYERS).executes(GameProcessManagerCommand::healGamePlayers))
                 .then(Commands.literal(FINISH_GAME_ADD_WINNER)
-                        .then(Commands.argument(HAS_WINNER, BooleanArgument.bool())
+                        .then(Commands.argument(HAS_WINNER, CommandArgument._bool())
                                 .executes(GameProcessManagerCommand::finishGameAddWinner)))
                 // IGameNotification
                 .then(Commands.literal(SEND_WINNER_RESULT).executes(GameProcessManagerCommand::sendWinnerResult))
                 .then(Commands.literal(NOTIFY_WINNER)
-                        .then(Commands.argument(PLAYER, EntityArgument.entity())
-                                .then(Commands.argument(ID, IntegerArgument.integer(0))
+                        .then(Commands.argument(PLAYER, CommandArgument._entity())
+                                .then(Commands.argument(ID, CommandArgument._int(0))
                                         .executes(GameProcessManagerCommand::notifyWinner)
                                 )
                         )
                 )
                 .then(Commands.literal(SEND_GAME_SPECTATE_MESSAGE)
-                        .then(Commands.argument(PLAYER, EntityArgument.entity())
-                                .then(Commands.argument(ALLOW_SPECTATE, BooleanArgument.bool())
+                        .then(Commands.argument(PLAYER, CommandArgument._entity())
+                                .then(Commands.argument(ALLOW_SPECTATE, CommandArgument._bool())
                                         .executes(GameProcessManagerCommand::sendGameSpectateMessage)
                                 )
                         )
                 )
                 .then(Commands.literal(SEND_DOWN_MESSAGE)
                         .then(Commands.literal(BY_PLAYER)
-                                .then(Commands.argument(PLAYER, EntityArgument.entity())
+                                .then(Commands.argument(PLAYER, CommandArgument._entity())
                                         .executes(GameProcessManagerCommand::sendDownMessageByPlayer)
                                 )
                         )
                         .then(Commands.literal(BY_ID)
-                                .then(Commands.argument(ID, IntegerArgument.integer(0))
+                                .then(Commands.argument(ID, CommandArgument._int(0))
                                         .executes(GameProcessManagerCommand::sendDownMessageByGamePlayerId)
                                 )
                         )
                 )
                 .then(Commands.literal(SEND_REVIVE_MESSAGE)
                         .then(Commands.literal(BY_PLAYER)
-                                .then(Commands.argument(PLAYER, EntityArgument.entity())
+                                .then(Commands.argument(PLAYER, CommandArgument._entity())
                                         .executes(GameProcessManagerCommand::sendReviveMessageByPlayer)
                                 )
                         )
                         .then(Commands.literal(BY_ID)
-                                .then(Commands.argument(ID, IntegerArgument.integer(0))
+                                .then(Commands.argument(ID, CommandArgument._int(0))
                                         .executes(GameProcessManagerCommand::sendReviveMessageByGamePlayerId)
                                 )
                         )
                 )
                 .then(Commands.literal(SEND_ELIMINATE_MESSAGE)
                         .then(Commands.literal(BY_PLAYER)
-                                .then(Commands.argument(PLAYER, EntityArgument.entity())
+                                .then(Commands.argument(PLAYER, CommandArgument._entity())
                                         .executes(GameProcessManagerCommand::sendEliminateMessageByPlayer)
                                 )
                         )
                         .then(Commands.literal(BY_ID)
-                                .then(Commands.argument(ID, IntegerArgument.integer(0))
+                                .then(Commands.argument(ID, CommandArgument._int(0))
                                         .executes(GameProcessManagerCommand::sendEliminateMessageByGamePlayerId)
                                 )
                         )
@@ -126,7 +124,7 @@ public class GameProcessManagerCommand {
         return Command.SINGLE_SUCCESS;
     }
     private static int teleportToLobbyInGame(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        Entity entity = EntityArgument.getEntity(context, PLAYER);
+        Entity entity = CommandArgument.getEntity(context, PLAYER);
         if (!(entity instanceof LivingEntity player)) return 0;
         BattleRoyale.getGameManager().getGameProcessManager().teleportToLobbyInGame(player);
         return Command.SINGLE_SUCCESS;
@@ -135,14 +133,14 @@ public class GameProcessManagerCommand {
         IGameManager gameManager = BattleRoyale.getGameManager();
         @Nullable ServerLevel serverLevel = gameManager.getServerLevel();
         if (serverLevel == null) return 0;
-        boolean teleportWinner = BooleanArgument.getBool(context, TELEPORT_WINNER);
-        boolean teleportNonWinner = BooleanArgument.getBool(context, TELEPORT_NON_WINNER);
+        boolean teleportWinner = CommandArgument.getBool(context, TELEPORT_WINNER);
+        boolean teleportNonWinner = CommandArgument.getBool(context, TELEPORT_NON_WINNER);
         gameManager.getGameProcessManager().teleportAfterGame(serverLevel, gameManager.getWinnerGamePlayers(), gameManager.getWinnerGameTeams(),
                 teleportWinner, teleportNonWinner);
         return Command.SINGLE_SUCCESS;
     }
     private static int spectateGame(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        Entity entity = EntityArgument.getEntity(context, PLAYER);
+        Entity entity = CommandArgument.getEntity(context, PLAYER);
         if (!(entity instanceof ServerPlayer player)) return 0;
         return BattleRoyale.getGameManager().getGameProcessManager().spectateGame(player)
                 ? Command.SINGLE_SUCCESS : 0;
@@ -155,7 +153,7 @@ public class GameProcessManagerCommand {
         return Command.SINGLE_SUCCESS;
     }
     private static int finishGameAddWinner(CommandContext<CommandSourceStack> context) {
-        boolean hasWinner = BooleanArgument.getBool(context, HAS_WINNER);
+        boolean hasWinner = CommandArgument.getBool(context, HAS_WINNER);
         IGameManager gameManager = BattleRoyale.getGameManager();
         if (!gameManager.isInGame()) return 0;
         gameManager.getGameProcessManager().finishGameAddWinner(hasWinner);
@@ -175,21 +173,21 @@ public class GameProcessManagerCommand {
         IGameManager gameManager = BattleRoyale.getGameManager();
         @Nullable ServerLevel serverLevel = gameManager.getServerLevel();
         if (serverLevel == null) return 0;
-        Entity player = EntityArgument.getEntity(context, PLAYER);
+        Entity player = CommandArgument.getEntity(context, PLAYER);
         @Nullable GamePlayer gamePlayer = gameManager.getTeamManager().getGamePlayerByUUID(player.getUUID());
         if (gamePlayer == null) return 0;
-        gameManager.getGameProcessManager().notifyWinner(serverLevel, gamePlayer, IntegerArgument.getInteger(context, ID));
+        gameManager.getGameProcessManager().notifyWinner(serverLevel, gamePlayer, CommandArgument.getInteger(context, ID));
         return Command.SINGLE_SUCCESS;
     }
     private static int sendGameSpectateMessage(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        Entity player = EntityArgument.getEntity(context, PLAYER);
+        Entity player = CommandArgument.getEntity(context, PLAYER);
         if (!(player instanceof ServerPlayer serverPlayer)) return 0;
-        boolean allowSpectate = BooleanArgument.getBool(context, ALLOW_SPECTATE);
+        boolean allowSpectate = CommandArgument.getBool(context, ALLOW_SPECTATE);
         BattleRoyale.getGameManager().getGameProcessManager().sendGameSpectateMessage(serverPlayer, allowSpectate);
         return Command.SINGLE_SUCCESS;
     }
     private static int sendDownMessageByPlayer(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        Entity player = EntityArgument.getEntity(context, PLAYER);
+        Entity player = CommandArgument.getEntity(context, PLAYER);
         IGameManager gameManager = BattleRoyale.getGameManager();
         @Nullable GamePlayer gamePlayer = gameManager.getTeamManager().getGamePlayerByUUID(player.getUUID());
         if (gamePlayer == null) return 0;
@@ -197,7 +195,7 @@ public class GameProcessManagerCommand {
         return Command.SINGLE_SUCCESS;
     }
     private static int sendDownMessageByGamePlayerId(CommandContext<CommandSourceStack> context) {
-        int playerId = IntegerArgument.getInteger(context, ID);
+        int playerId = CommandArgument.getInteger(context, ID);
         IGameManager gameManager = BattleRoyale.getGameManager();
         @Nullable GamePlayer gamePlayer = gameManager.getTeamManager().getGamePlayerBySingleId(playerId);
         if (gamePlayer == null) return 0;
@@ -205,7 +203,7 @@ public class GameProcessManagerCommand {
         return Command.SINGLE_SUCCESS;
     }
     private static int sendReviveMessageByPlayer(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        Entity player = EntityArgument.getEntity(context, PLAYER);
+        Entity player = CommandArgument.getEntity(context, PLAYER);
         IGameManager gameManager = BattleRoyale.getGameManager();
         @Nullable GamePlayer gamePlayer = gameManager.getTeamManager().getGamePlayerByUUID(player.getUUID());
         if (gamePlayer == null) return 0;
@@ -213,7 +211,7 @@ public class GameProcessManagerCommand {
         return Command.SINGLE_SUCCESS;
     }
     private static int sendReviveMessageByGamePlayerId(CommandContext<CommandSourceStack> context) {
-        int playerId = IntegerArgument.getInteger(context, ID);
+        int playerId = CommandArgument.getInteger(context, ID);
         IGameManager gameManager = BattleRoyale.getGameManager();
         @Nullable GamePlayer gamePlayer = gameManager.getTeamManager().getGamePlayerBySingleId(playerId);
         if (gamePlayer == null) return 0;
@@ -221,7 +219,7 @@ public class GameProcessManagerCommand {
         return Command.SINGLE_SUCCESS;
     }
     private static int sendEliminateMessageByPlayer(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        Entity player = EntityArgument.getEntity(context, PLAYER);
+        Entity player = CommandArgument.getEntity(context, PLAYER);
         IGameManager gameManager = BattleRoyale.getGameManager();
         @Nullable GamePlayer gamePlayer = gameManager.getTeamManager().getGamePlayerByUUID(player.getUUID());
         if (gamePlayer == null) return 0;
@@ -229,7 +227,7 @@ public class GameProcessManagerCommand {
         return Command.SINGLE_SUCCESS;
     }
     private static int sendEliminateMessageByGamePlayerId(CommandContext<CommandSourceStack> context) {
-        int playerId = IntegerArgument.getInteger(context, ID);
+        int playerId = CommandArgument.getInteger(context, ID);
         IGameManager gameManager = BattleRoyale.getGameManager();
         @Nullable GamePlayer gamePlayer = gameManager.getTeamManager().getGamePlayerBySingleId(playerId);
         if (gamePlayer == null) return 0;

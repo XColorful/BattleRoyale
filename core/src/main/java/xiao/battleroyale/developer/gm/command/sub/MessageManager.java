@@ -1,12 +1,12 @@
 package xiao.battleroyale.developer.gm.command.sub;
 
 import com.mojang.brigadier.Command;
-import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
+import xiao.battleroyale.api.minecraft.command.CommandArgument;
 
 import static xiao.battleroyale.developer.gm.command.CommandArg.*;
 
@@ -23,33 +23,33 @@ public class MessageManager {
                 .then(Commands.literal(useFullName ? ZONE_MESSAGE : ZONE_MESSAGE_SHORT)
                         .then(Commands.literal(ALL)
                                 .executes(context -> deleteZoneMessage(context, Integer.MIN_VALUE, Integer.MAX_VALUE)))
-                        .then(Commands.argument(ID_MIN, IntegerArgument.integer())
-                                .then(Commands.argument(ID_MAX, IntegerArgument.integer())
+                        .then(Commands.argument(ID_MIN, CommandArgument._int())
+                                .then(Commands.argument(ID_MAX, CommandArgument._int())
                                         .executes(context -> deleteZoneMessage(context,
-                                                IntegerArgument.getInteger(context, ID_MIN),
-                                                IntegerArgument.getInteger(context, ID_MAX)))))));
+                                                CommandArgument.getInteger(context, ID_MIN),
+                                                CommandArgument.getInteger(context, ID_MAX)))))));
         // 删除队伍消息
         // /battleroyale gamemaster delete teammessage [min max] / [all]
         gmCommand.then(Commands.literal(useFullName ? DELETE : DELETE_SHORT)
                 .then(Commands.literal(useFullName ? TEAM_MESSAGE : TEAM_MESSAGE_SHORT)
                         .then(Commands.literal(ALL)
                                 .executes(context -> deleteTeamMessage(context, Integer.MIN_VALUE, Integer.MAX_VALUE)))
-                        .then(Commands.argument(ID_MIN, IntegerArgument.integer())
-                                .then(Commands.argument(ID_MAX, IntegerArgument.integer())
+                        .then(Commands.argument(ID_MIN, CommandArgument._int())
+                                .then(Commands.argument(ID_MAX, CommandArgument._int())
                                         .executes(context -> deleteTeamMessage(context,
-                                                IntegerArgument.getInteger(context, ID_MIN),
-                                                IntegerArgument.getInteger(context, ID_MAX)))))));
+                                                CommandArgument.getInteger(context, ID_MIN),
+                                                CommandArgument.getInteger(context, ID_MAX)))))));
         // 删除游戏消息
         // /battleroyale gamemaster delete gamemessage [min max] / [all]
         gmCommand.then(Commands.literal(useFullName ? DELETE : DELETE_SHORT)
                 .then(Commands.literal(useFullName ? GAME_MESSAGE : GAME_MESSAGE_SHORT)
                         .then(Commands.literal(ALL)
                                 .executes(context -> deleteGameMessage(context, Integer.MIN_VALUE, Integer.MAX_VALUE)))
-                        .then(Commands.argument(ID_MIN, IntegerArgument.integer())
-                                .then(Commands.argument(ID_MAX, IntegerArgument.integer())
+                        .then(Commands.argument(ID_MIN, CommandArgument._int())
+                                .then(Commands.argument(ID_MAX, CommandArgument._int())
                                         .executes(context -> deleteGameMessage(context,
-                                                IntegerArgument.getInteger(context, ID_MIN),
-                                                IntegerArgument.getInteger(context, ID_MAX)))))));
+                                                CommandArgument.getInteger(context, ID_MIN),
+                                                CommandArgument.getInteger(context, ID_MAX)))))));
     }
 
     /**

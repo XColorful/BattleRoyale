@@ -1,9 +1,6 @@
 package xiao.battleroyale.command.sub;
 
 import com.mojang.brigadier.Command;
-import net.minecraft.commands.arguments.BooleanArgument;
-import net.minecraft.commands.arguments.IntegerArgument;
-import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
@@ -14,6 +11,7 @@ import xiao.battleroyale.api.data.TempDataTag;
 import xiao.battleroyale.api.minecraft.command.CommandLevel;
 import xiao.battleroyale.data.io.TempDataManager;
 import xiao.battleroyale.init.CommandSelector;
+import xiao.battleroyale.api.minecraft.command.CommandArgument;
 
 import static xiao.battleroyale.command.CommandArg.*;
 
@@ -22,26 +20,26 @@ public class TempCommand {
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         return Commands.literal(TEMP)
                 .then(Commands.literal(ENTITY_SELECTOR)
-                        .then(Commands.argument(BOOL, BooleanArgument.bool())
+                        .then(Commands.argument(BOOL, CommandArgument._bool())
                                 .executes(TempCommand::turnAllEntitySelector)
                         )
-                        .then(Commands.argument(TYPE, StringArgument.word())
+                        .then(Commands.argument(TYPE, CommandArgument._word())
                                 .suggests(TempDataTag.SELECTOR_TYPE_SUGGESTS)
-                                .then(Commands.argument(BOOL, BooleanArgument.bool())
+                                .then(Commands.argument(BOOL, CommandArgument._bool())
                                         .executes(TempCommand::turnEntitySelector)
                                 )
                         )
                 )
                 .then(Commands.literal(PUBGMC)
-                        .then(Commands.argument(BOOL, BooleanArgument.bool())
+                        .then(Commands.argument(BOOL, CommandArgument._bool())
                                 .executes(TempCommand::turnPubgmcCompatibility)
                         )
                 )
                 .then(Commands.literal(INIT_STACK_ZONE_CONFIG)
-                        .then(Commands.argument(BOOL, BooleanArgument.bool())
+                        .then(Commands.argument(BOOL, CommandArgument._bool())
                                 .executes(TempCommand::turnInitStackZoneConfig)))
                 .then(Commands.literal(GAME_STEP)
-                        .then(Commands.argument(INTERVAL, IntegerArgument.integer())
+                        .then(Commands.argument(INTERVAL, CommandArgument._int())
                                 .executes(TempCommand::changeGameStep)))
                 .then(Commands.literal(CLEAR)
                         .requires(CommandLevel.hasPermission(3))
@@ -50,7 +48,7 @@ public class TempCommand {
     }
 
     private static int turnAllEntitySelector(CommandContext<CommandSourceStack> context) {
-        boolean turn = BooleanArgument.getBool(context, BOOL);
+        boolean turn = CommandArgument.getBool(context, BOOL);
         TempDataManager tempDataManager = TempDataManager.get();
         tempDataManager.writeBool(TempDataTag.REGISTRY, TempDataTag.ENTITY_SELECTOR, turn);
         tempDataManager.saveTempData();
@@ -62,13 +60,13 @@ public class TempCommand {
         return Command.SINGLE_SUCCESS;
     }
     private static int turnEntitySelector(CommandContext<CommandSourceStack> context) {
-        String selectorType = StringArgument.getString(context, TYPE);
+        String selectorType = CommandArgument.getString(context, TYPE);
         if (!TempDataTag.selectorTypes.contains(selectorType)) {
             context.getSource().sendFailure(Component.translatable("battleroyale.message.no_entity_selector_type", selectorType));
             return 0;
         }
 
-        boolean turn = BooleanArgument.getBool(context, BOOL);
+        boolean turn = CommandArgument.getBool(context, BOOL);
         TempDataManager tempDataManager = TempDataManager.get();
         tempDataManager.writeBool(TempDataTag.REGISTRY, selectorType, turn);
         if (turn) {
@@ -96,7 +94,7 @@ public class TempCommand {
     }
 
     private static int turnPubgmcCompatibility(CommandContext<CommandSourceStack> context) {
-        boolean turn = BooleanArgument.getBool(context, BOOL);
+        boolean turn = CommandArgument.getBool(context, BOOL);
         TempDataManager tempDataManager = TempDataManager.get();
         tempDataManager.writeBool(TempDataTag.REGISTRY, TempDataTag.PUBGMC_COMMAND, turn);
         tempDataManager.saveTempData();
@@ -109,7 +107,7 @@ public class TempCommand {
     }
 
     private static int turnInitStackZoneConfig(CommandContext<CommandSourceStack> context) {
-        boolean turn = BooleanArgument.getBool(context, BOOL);
+        boolean turn = CommandArgument.getBool(context, BOOL);
         BattleRoyale.getGameManager().getZoneManager().setStackZoneConfig(turn);
         if (turn) {
             context.getSource().sendSuccess(() -> Component.translatable("battleroyale.message.enable_init_stack_zone_config"), false);
@@ -120,7 +118,7 @@ public class TempCommand {
     }
 
     private static int changeGameStep(CommandContext<CommandSourceStack> context) {
-        int gameStep = IntegerArgument.getInteger(context, INTERVAL);
+        int gameStep = CommandArgument.getInteger(context, INTERVAL);
         if (BattleRoyale.getGameManager().setGameStep(gameStep)) {
             context.getSource().sendSuccess(() -> Component.translatable("battleroyale.message.set_game_step_success", gameStep), false);
         } else {

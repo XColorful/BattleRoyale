@@ -1,7 +1,6 @@
 package xiao.battleroyale.command.sub;
 
 import com.mojang.brigadier.Command;
-import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
@@ -10,6 +9,7 @@ import net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion;
 import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.network.chat.Component;
 import xiao.battleroyale.BattleRoyale;
+import xiao.battleroyale.api.minecraft.command.CommandArgument;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -30,8 +30,8 @@ public class RegisterCommand {
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         return Commands.literal(REGISTER)
                 .then(Commands.literal(MANAGER)
-                                .then(Commands.argument(PROTOCOL, StringArgument.string())
-                                        .suggests(((ServerOnlyCustomSuggestion) (server, context, builder) -> {
+                                .then(Commands.argument(PROTOCOL, CommandArgument._string())
+                                        .suggests((context, builder) -> {
                                             synchronized (lock) {
                                                 return SuggestionContext.suggest(EXTRA_PROTOCOLS, builder);
                                             }
@@ -44,7 +44,7 @@ public class RegisterCommand {
 
     public static int registerManager(CommandContext<CommandSourceStack> context) {
         CommandSourceStack source = context.getSource();
-        String protocol = StringArgument.getString(context, PROTOCOL);
+        String protocol = CommandArgument.getString(context, PROTOCOL);
         if (BattleRoyale.registerManager(source, protocol)) {
             source.sendSuccess(() -> Component.translatable("battleroyale.message.register_manager_success", protocol), true);
             return Command.SINGLE_SUCCESS;

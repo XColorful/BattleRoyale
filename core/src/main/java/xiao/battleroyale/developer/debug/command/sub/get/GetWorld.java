@@ -1,20 +1,17 @@
 package xiao.battleroyale.developer.debug.command.sub.get;
 
 import com.mojang.brigadier.Command;
-import net.minecraft.commands.arguments.IntegerArgument;
-import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.EntityArgument;
-import net.minecraft.commands.arguments.coordinates.Vec3Argument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
 import xiao.battleroyale.api.minecraft.InventoryIndex;
 import xiao.battleroyale.developer.debug.DebugManager;
 import xiao.battleroyale.developer.debug.DebugWorld;
+import xiao.battleroyale.api.minecraft.command.CommandArgument;
 
 import static xiao.battleroyale.developer.debug.command.CommandArg.*;
 import static xiao.battleroyale.developer.debug.command.sub.GetCommand.buildDebugCommandString;
@@ -26,53 +23,53 @@ public class GetWorld {
         // get blockentitiesnbt [xyz]
         getCommand.then(Commands.literal(useFullName ? BLOCK_ENTITIES_NBT : BLOCK_ENTITIES_NBT_SHORT)
                 .executes(context -> getBlockEntitiesNBT(context, context.getSource().getPosition()))
-                .then(Commands.argument(XYZ, Vec3Argument.vec3())
-                        .executes(context -> getBlockEntitiesNBT(context, Vec3Argument.getVec3(context, XYZ)))));
+                .then(Commands.argument(XYZ, CommandArgument._vec3())
+                        .executes(context -> getBlockEntitiesNBT(context, CommandArgument.getVec3(context, XYZ)))));
 
         // get blockentitynbt [xyz]
         getCommand.then(Commands.literal(useFullName ? BLOCK_ENTITY_NBT : BLOCK_ENTITY_NBT_SHORT)
                 .executes(context -> getBlockEntityNBT(context, context.getSource().getPosition()))
-                .then(Commands.argument(XYZ, Vec3Argument.vec3())
-                        .executes(context -> getBlockEntityNBT(context, Vec3Argument.getVec3(context, XYZ)))));
+                .then(Commands.argument(XYZ, CommandArgument._vec3())
+                        .executes(context -> getBlockEntityNBT(context, CommandArgument.getVec3(context, XYZ)))));
 
         // get playeritemstacks [player] [min max / all]
         getCommand.then(Commands.literal(useFullName ? PLAYER_ITEM_STACKS : PLAYER_ITEM_STACKS_SHORT)
-                .then(Commands.argument(PLAYER, EntityArgument.player())
+                .then(Commands.argument(PLAYER, CommandArgument._player())
                         .then(Commands.literal(ALL)
                                 .executes(context -> getPlayerItemStacks(context,
-                                        EntityArgument.getPlayer(context, PLAYER),
+                                        CommandArgument.getPlayer(context, PLAYER),
                                         0,
                                         Integer.MAX_VALUE - 1)))
-                        .then(Commands.argument(ID_MIN, IntegerArgument.integer(0))
-                                .then(Commands.argument(ID_MAX, IntegerArgument.integer())
+                        .then(Commands.argument(ID_MIN, CommandArgument._int(0))
+                                .then(Commands.argument(ID_MAX, CommandArgument._int())
                                         .executes(context -> getPlayerItemStacks(context,
-                                                EntityArgument.getPlayer(context, PLAYER),
-                                                IntegerArgument.getInteger(context, ID_MIN),
-                                                IntegerArgument.getInteger(context, ID_MAX)))))));
+                                                CommandArgument.getPlayer(context, PLAYER),
+                                                CommandArgument.getInteger(context, ID_MIN),
+                                                CommandArgument.getInteger(context, ID_MAX)))))));
 
         // get playeritemstack [player]
         getCommand.then(Commands.literal(useFullName ? PLAYER_ITEM_STACK : PLAYER_ITEM_STACK_SHORT)
-                .then(Commands.argument(PLAYER, EntityArgument.player())
+                .then(Commands.argument(PLAYER, CommandArgument._player())
                         .executes(context -> getPlayerItemStack(context,
-                                EntityArgument.getPlayer(context, PLAYER)))));
+                                CommandArgument.getPlayer(context, PLAYER)))));
 
 
         // get biome [xyz]
         getCommand.then(Commands.literal(useFullName ? BIOME : BIOME_SHORT)
                 .executes(context -> getBiome(context, context.getSource().getPosition()))
-                .then(Commands.argument(XYZ, Vec3Argument.vec3())
-                        .executes(context -> getBiome(context, Vec3Argument.getVec3(context, XYZ)))));
+                .then(Commands.argument(XYZ, CommandArgument._vec3())
+                        .executes(context -> getBiome(context, CommandArgument.getVec3(context, XYZ)))));
 
         // get structures [xyz]
         getCommand.then(Commands.literal(useFullName ? STRUCTURES : STRUCTURES_SHORT)
                 .executes(context -> getStructures(context, context.getSource().getPosition()))
-                .then(Commands.argument(XYZ, Vec3Argument.vec3())
-                        .executes(context -> getStructures(context, Vec3Argument.getVec3(context, XYZ)))));
+                .then(Commands.argument(XYZ, CommandArgument._vec3())
+                        .executes(context -> getStructures(context, CommandArgument.getVec3(context, XYZ)))));
 
         // get serverlevel [name]
         getCommand.then(Commands.literal(useFullName ? SERVER_LEVEL : SERVER_LEVEL_SHORT)
-                .then(Commands.argument(NAME, StringArgument.greedyString())
-                        .executes(context -> getServerLevel(context, StringArgument.getString(context, NAME)))));
+                .then(Commands.argument(NAME, CommandArgument._greedyString())
+                        .executes(context -> getServerLevel(context, CommandArgument.getString(context, NAME)))));
 
         // get levelkey
         getCommand.then(Commands.literal(useFullName ? LEVEL_KEY : LEVEL_KEY_SHORT)

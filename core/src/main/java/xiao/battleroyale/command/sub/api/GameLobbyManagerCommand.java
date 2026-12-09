@@ -1,14 +1,11 @@
 package xiao.battleroyale.command.sub.api;
 
 import com.mojang.brigadier.Command;
-import net.minecraft.commands.arguments.BooleanArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.EntityArgument;
-import net.minecraft.commands.arguments.coordinates.Vec3Argument;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -18,6 +15,7 @@ import xiao.battleroyale.BattleRoyale;
 import xiao.battleroyale.api.game.IGameManager;
 import xiao.battleroyale.api.game.lobby.IGameLobbyManager;
 import xiao.battleroyale.common.game.team.GamePlayer;
+import xiao.battleroyale.api.minecraft.command.CommandArgument;
 
 import static xiao.battleroyale.command.CommandArg.*;
 
@@ -27,9 +25,9 @@ public class GameLobbyManagerCommand {
         return Commands.literal(GAME_LOBBY_MANAGER)
                 // IGameLobbyReadApi
                 .then(Commands.literal(SEND_LOBBY_TELEPORT_MESSAGE)
-                        .then(Commands.argument(PLAYER, EntityArgument.entity())
+                        .then(Commands.argument(PLAYER, CommandArgument._entity())
                                 .executes(GameLobbyManagerCommand::sendLobbyTeleportMessageCheckWinner)
-                                .then(Commands.argument(IS_WINNER, BooleanArgument.bool())
+                                .then(Commands.argument(IS_WINNER, CommandArgument._bool())
                                         .executes(GameLobbyManagerCommand::sendLobbyTeleportMessage)
                                 )
                         )
@@ -41,36 +39,36 @@ public class GameLobbyManagerCommand {
                 .then(Commands.literal(TELEPORT_DROP_INVENTORY).executes(GameLobbyManagerCommand::teleportDropInventory))
                 .then(Commands.literal(TELEPORT_CLEAR_INVENTORY).executes(GameLobbyManagerCommand::teleportClearInventory))
                 .then(Commands.literal(IS_IN_LOBBY_RANGE)
-                        .then(Commands.argument(XYZ, Vec3Argument.vec3())
+                        .then(Commands.argument(XYZ, CommandArgument._vec3())
                                 .executes(GameLobbyManagerCommand::isInLobbyRange)
                         )
                 )
                 .then(Commands.literal(CAN_MUTEKI)
-                        .then(Commands.argument(PLAYER, EntityArgument.entity())
+                        .then(Commands.argument(PLAYER, CommandArgument._entity())
                                 .executes(GameLobbyManagerCommand::canMuteki)
                         )
                 )
                 // ILobbyFuncApi
                 .then(Commands.literal(HEAL_PLAYER)
-                        .then(Commands.argument(PLAYER, EntityArgument.entity())
+                        .then(Commands.argument(PLAYER, CommandArgument._entity())
                                 .executes(GameLobbyManagerCommand::healPlayer)
                         )
                 )
                 .then(Commands.literal(TELEPORT_TO_LOBBY)
-                        .then(Commands.argument(PLAYER, EntityArgument.entity())
+                        .then(Commands.argument(PLAYER, CommandArgument._entity())
                                 .executes(GameLobbyManagerCommand::teleportToLobby)
                         )
                 )
                 .then(Commands.literal(SET_LOBBY)
-                        .then(Commands.argument(POS, Vec3Argument.vec3())
+                        .then(Commands.argument(POS, CommandArgument._vec3())
                                 .executes(GameLobbyManagerCommand::setLobbyPosOnly)
-                                .then(Commands.argument(XYZ, Vec3Argument.vec3())
+                                .then(Commands.argument(XYZ, CommandArgument._vec3())
                                         .executes(GameLobbyManagerCommand::setLobbyPosDimOnly)
-                                        .then(Commands.argument(LOBBY_MUTEKI, BooleanArgument.bool())
-                                                .then(Commands.argument(LOBBY_HEAL, BooleanArgument.bool())
-                                                        .then(Commands.argument(LOBBY_CHANGE_GAMEMODE, BooleanArgument.bool())
-                                                                .then(Commands.argument(TELEPORT_DROP_INVENTORY, BooleanArgument.bool())
-                                                                        .then(Commands.argument(TELEPORT_CLEAR_INVENTORY, BooleanArgument.bool())
+                                        .then(Commands.argument(LOBBY_MUTEKI, CommandArgument._bool())
+                                                .then(Commands.argument(LOBBY_HEAL, CommandArgument._bool())
+                                                        .then(Commands.argument(LOBBY_CHANGE_GAMEMODE, CommandArgument._bool())
+                                                                .then(Commands.argument(TELEPORT_DROP_INVENTORY, CommandArgument._bool())
+                                                                        .then(Commands.argument(TELEPORT_CLEAR_INVENTORY, CommandArgument._bool())
                                                                                 .executes(GameLobbyManagerCommand::setLobby)
                                                                         )
                                                                 )
@@ -85,7 +83,7 @@ public class GameLobbyManagerCommand {
     // --------IGameLobbyReadApi--------
 
     private static int sendLobbyTeleportMessageCheckWinner(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        Entity entity = EntityArgument.getEntity(context, PLAYER);
+        Entity entity = CommandArgument.getEntity(context, PLAYER);
         if (!(entity instanceof ServerPlayer player)) return 0;
         IGameManager gameManager = BattleRoyale.getGameManager();
         @Nullable GamePlayer gamePlayer = gameManager.getTeamManager().getGamePlayerByUUID(player.getUUID());
@@ -94,9 +92,9 @@ public class GameLobbyManagerCommand {
         return Command.SINGLE_SUCCESS;
     }
     private static int sendLobbyTeleportMessage(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        Entity entity = EntityArgument.getEntity(context, PLAYER);
+        Entity entity = CommandArgument.getEntity(context, PLAYER);
         if (!(entity instanceof ServerPlayer player)) return 0;
-        BattleRoyale.getGameManager().getGameLobbyManager().sendLobbyTeleportMessage(player, BooleanArgument.getBool(context, IS_WINNER));
+        BattleRoyale.getGameManager().getGameLobbyManager().sendLobbyTeleportMessage(player, CommandArgument.getBool(context, IS_WINNER));
         return Command.SINGLE_SUCCESS;
     }
     private static int isLobbyCreated(CommandContext<CommandSourceStack> context) {
@@ -118,11 +116,11 @@ public class GameLobbyManagerCommand {
         return BattleRoyale.getGameManager().getGameLobbyManager().teleportClearInventory() ? Command.SINGLE_SUCCESS : 0;
     }
     private static int isInLobbyRange(CommandContext<CommandSourceStack> context) {
-        Vec3 pos = Vec3Argument.getVec3(context, XYZ);
+        Vec3 pos = CommandArgument.getVec3(context, XYZ);
         return BattleRoyale.getGameManager().getGameLobbyManager().isInLobbyRange(pos, context.getSource().getLevel()) ? Command.SINGLE_SUCCESS : 0;
     }
     private static int canMuteki(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        Entity entity = EntityArgument.getEntity(context, PLAYER);
+        Entity entity = CommandArgument.getEntity(context, PLAYER);
         if (!(entity instanceof LivingEntity livingEntity)) return 0;
         return BattleRoyale.getGameManager().getGameLobbyManager().canMuteki(livingEntity) ? Command.SINGLE_SUCCESS : 0;
     }
@@ -130,20 +128,20 @@ public class GameLobbyManagerCommand {
     // --------ILobbyFuncApi--------
 
     private static int healPlayer(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        Entity entity = EntityArgument.getEntity(context, PLAYER);
+        Entity entity = CommandArgument.getEntity(context, PLAYER);
         if (!(entity instanceof LivingEntity livingEntity)) return 0;
         BattleRoyale.getGameManager().getGameLobbyManager().healPlayer(livingEntity);
         return Command.SINGLE_SUCCESS;
     }
     private static int teleportToLobby(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        Entity entity = EntityArgument.getEntity(context, PLAYER);
+        Entity entity = CommandArgument.getEntity(context, PLAYER);
         if (!(entity instanceof LivingEntity livingEntity)) return 0;
         return BattleRoyale.getGameManager().getGameLobbyManager().teleportToLobby(livingEntity) ? Command.SINGLE_SUCCESS : 0;
     }
     private static int setLobbyPosOnly(CommandContext<CommandSourceStack> context) {
         IGameLobbyManager lobbyManager = BattleRoyale.getGameManager().getGameLobbyManager();
         return lobbyManager.setLobby(
-                Vec3Argument.getVec3(context, POS),
+                CommandArgument.getVec3(context, POS),
                 lobbyManager.lobbyDimension(),
                 lobbyManager.lobbyMuteki(),
                 lobbyManager.lobbyHeal(),
@@ -155,8 +153,8 @@ public class GameLobbyManagerCommand {
     private static int setLobbyPosDimOnly(CommandContext<CommandSourceStack> context) {
         IGameLobbyManager lobbyManager = BattleRoyale.getGameManager().getGameLobbyManager();
         return lobbyManager.setLobby(
-                Vec3Argument.getVec3(context, POS),
-                Vec3Argument.getVec3(context, XYZ),
+                CommandArgument.getVec3(context, POS),
+                CommandArgument.getVec3(context, XYZ),
                 lobbyManager.lobbyMuteki(),
                 lobbyManager.lobbyHeal(),
                 lobbyManager.lobbyChangeGamemode(),
@@ -167,13 +165,13 @@ public class GameLobbyManagerCommand {
     private static int setLobby(CommandContext<CommandSourceStack> context) {
         IGameLobbyManager lobbyManager = BattleRoyale.getGameManager().getGameLobbyManager();
         return lobbyManager.setLobby(
-                Vec3Argument.getVec3(context, POS),
-                Vec3Argument.getVec3(context, XYZ),
-                BooleanArgument.getBool(context, LOBBY_MUTEKI),
-                BooleanArgument.getBool(context, LOBBY_HEAL),
-                BooleanArgument.getBool(context, LOBBY_CHANGE_GAMEMODE),
-                BooleanArgument.getBool(context, TELEPORT_DROP_INVENTORY),
-                BooleanArgument.getBool(context, TELEPORT_CLEAR_INVENTORY)
+                CommandArgument.getVec3(context, POS),
+                CommandArgument.getVec3(context, XYZ),
+                CommandArgument.getBool(context, LOBBY_MUTEKI),
+                CommandArgument.getBool(context, LOBBY_HEAL),
+                CommandArgument.getBool(context, LOBBY_CHANGE_GAMEMODE),
+                CommandArgument.getBool(context, TELEPORT_DROP_INVENTORY),
+                CommandArgument.getBool(context, TELEPORT_CLEAR_INVENTORY)
         ) ? Command.SINGLE_SUCCESS : 0;
     }
 }

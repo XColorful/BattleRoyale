@@ -1,15 +1,11 @@
 package xiao.battleroyale.command.sub;
 
 import com.mojang.brigadier.Command;
-import net.minecraft.commands.arguments.BooleanArgument;
-import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.EntityArgument;
-import net.minecraft.commands.arguments.coordinates.Vec3Argument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
@@ -18,6 +14,7 @@ import xiao.battleroyale.api.loot.ICommonInventoryManager;
 import xiao.battleroyale.api.minecraft.InventoryIndex;
 import xiao.battleroyale.common.loot.LootStatus;
 import xiao.battleroyale.util.StringUtils;
+import xiao.battleroyale.api.minecraft.command.CommandArgument;
 
 import java.util.List;
 
@@ -41,30 +38,30 @@ public class LootCommand {
         // loot chunk [<x> <y> <z>]
         loot.then(Commands.literal(CHUNK)
                 .executes(context -> lootChunk(context, context.getSource().getPosition()))
-                .then(Commands.argument(XYZ, Vec3Argument.vec3())
-                        .executes(context -> lootChunk(context, Vec3Argument.getVec3(context, XYZ))))
+                .then(Commands.argument(XYZ, CommandArgument._vec3())
+                        .executes(context -> lootChunk(context, CommandArgument.getVec3(context, XYZ))))
         );
         // loot pos [<x> <y> <z>]
         loot.then(Commands.literal(POS)
                 .executes(context -> lootPos(context, context.getSource().getPosition()))
-                .then(Commands.argument(XYZ, Vec3Argument.vec3())
-                        .executes(context -> lootPos(context, Vec3Argument.getVec3(context, XYZ))))
+                .then(Commands.argument(XYZ, CommandArgument._vec3())
+                        .executes(context -> lootPos(context, CommandArgument.getVec3(context, XYZ))))
         );
 
         // 背包刷新
 
         // loot player lootId generate
         // loot player lootId skipNonEmpty dropBeforeReplace first last
-        loot.then(Commands.argument(PLAYER, EntityArgument.players())
-                .then(Commands.argument(ID, IntegerArgument.integer(0))
+        loot.then(Commands.argument(PLAYER, CommandArgument._players())
+                .then(Commands.argument(ID, CommandArgument._int(0))
                         .then(Commands.literal(RESET)
                                 .executes(LootCommand::resetInventoryWithLoot)
                         )
                         .then(Commands.literal(GENERATE)
-                                .then(Commands.argument(SKIP_NON_EMPTY, BooleanArgument.bool())
-                                        .then(Commands.argument(DROP_BEFORE_REPLACE, BooleanArgument.bool())
-                                                .then(Commands.argument(FIRST_SLOT_INDEX, IntegerArgument.integer(InventoryIndex.HOTBAR_START, InventoryIndex.OFFHAND_END))
-                                                        .then(Commands.argument(LAST_SLOT_INDEX, IntegerArgument.integer(InventoryIndex.HOTBAR_START, InventoryIndex.OFFHAND_END))
+                                .then(Commands.argument(SKIP_NON_EMPTY, CommandArgument._bool())
+                                        .then(Commands.argument(DROP_BEFORE_REPLACE, CommandArgument._bool())
+                                                .then(Commands.argument(FIRST_SLOT_INDEX, CommandArgument._int(InventoryIndex.HOTBAR_START, InventoryIndex.OFFHAND_END))
+                                                        .then(Commands.argument(LAST_SLOT_INDEX, CommandArgument._int(InventoryIndex.HOTBAR_START, InventoryIndex.OFFHAND_END))
                                                                 .executes(LootCommand::generatePlayerInventoryLoot)
                                                         )
                                                 )
@@ -126,8 +123,8 @@ public class LootCommand {
 
     public static int resetInventoryWithLoot(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         CommandSourceStack source = context.getSource();
-        List<ServerPlayer> players = net.minecraft.commands.arguments.EntityArgument.getPlayers(context, PLAYER).stream().toList();
-        int lootId = IntegerArgument.getInteger(context, ID);
+        List<ServerPlayer> players = net.minecraft.commands.arguments.CommandArgument.getPlayers(context, PLAYER).stream().toList();
+        int lootId = CommandArgument.getInteger(context, ID);
 
         ICommonInventoryManager inventoryManager = BattleRoyale.getCommonInventoryManager();
 
@@ -143,12 +140,12 @@ public class LootCommand {
 
     public static int generatePlayerInventoryLoot(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         CommandSourceStack source = context.getSource();
-        List<ServerPlayer> players = net.minecraft.commands.arguments.EntityArgument.getPlayers(context, PLAYER).stream().toList();
-        int lootId = IntegerArgument.getInteger(context, ID);
-        boolean skipNonEmpty = BooleanArgument.getBool(context, SKIP_NON_EMPTY);
-        boolean dropBeforeReplace = BooleanArgument.getBool(context, DROP_BEFORE_REPLACE);
-        int firstIndex = IntegerArgument.getInteger(context, FIRST_SLOT_INDEX);
-        int lastIndex = IntegerArgument.getInteger(context, LAST_SLOT_INDEX);
+        List<ServerPlayer> players = net.minecraft.commands.arguments.CommandArgument.getPlayers(context, PLAYER).stream().toList();
+        int lootId = CommandArgument.getInteger(context, ID);
+        boolean skipNonEmpty = CommandArgument.getBool(context, SKIP_NON_EMPTY);
+        boolean dropBeforeReplace = CommandArgument.getBool(context, DROP_BEFORE_REPLACE);
+        int firstIndex = CommandArgument.getInteger(context, FIRST_SLOT_INDEX);
+        int lastIndex = CommandArgument.getInteger(context, LAST_SLOT_INDEX);
 
         ICommonInventoryManager inventoryManager = BattleRoyale.getCommonInventoryManager();
 
