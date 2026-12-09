@@ -12,7 +12,7 @@ import net.minecraftforge.eventbus.api.Event;
 import org.jetbrains.annotations.Nullable;
 import xiao.battleroyale.api.event.EventType;
 import xiao.battleroyale.api.event.IItemEntityPickupEvent;
-import xiao.battleroyale.api.minecraft.CommandLevel;
+import xiao.battleroyale.api.minecraft.command.CommandLevel;
 import xiao.battleroyale.api.minecraft.TriResult;
 import xiao.battleroyale.compat.forge.minecraft.TriResultHelper;
 import xiao.battleroyale.util.CommandUtils;
