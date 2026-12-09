@@ -12,9 +12,9 @@ import net.minecraft.commands.arguments.selector.EntitySelector;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import xiao.battleroyale.BattleRoyale;
+import xiao.battleroyale.api.minecraft.command.CommandArgument;
 import xiao.battleroyale.api.minecraft.command.CommandLevel;
 import xiao.battleroyale.common.effect.boost.BoostData;
-import xiao.battleroyale.api.minecraft.command.CommandArgument;
 
 import java.util.Collection;
 
