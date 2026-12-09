@@ -7,7 +7,6 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.coordinates.Vec3Argument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -16,6 +15,7 @@ import xiao.battleroyale.BattleRoyale;
 import xiao.battleroyale.api.game.IGameManager;
 import xiao.battleroyale.api.minecraft.command.CommandLevel;
 import xiao.battleroyale.common.game._GameNotification;
+import xiao.battleroyale.api.minecraft.command.CommandArgument;
 
 import static xiao.battleroyale.command.CommandArg.*;
 import static xiao.battleroyale.util.StringUtils.buildCommandString;
@@ -52,7 +52,7 @@ public class GameCommand {
                 .then(Commands.literal(OFFSET)
                         .requires(CommandLevel.hasPermission(2))
                         .executes(GameCommand::getGlobalOffset)
-                        .then(Commands.argument(XYZ, Vec3Argument.vec3())
+                        .then(Commands.argument(XYZ, CommandArgument._vec3())
                                 .executes(GameCommand::globalOffset)));
 
         return gameCommand;
@@ -167,7 +167,7 @@ public class GameCommand {
 
     private static int globalOffset(CommandContext<CommandSourceStack> context) {
         CommandSourceStack source = context.getSource();
-        Vec3 offset = Vec3Argument.getVec3(context, XYZ);
+        Vec3 offset = CommandArgument.getVec3(context, XYZ);
         IGameManager gameManager = BattleRoyale.getGameManager();
         if (gameManager.setGlobalCenterOffset(offset)) {
             if (source.isPlayer()) {

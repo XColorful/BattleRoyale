@@ -1,7 +1,5 @@
 package xiao.battleroyale.developer.debug.command.sub;
 
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.ChatFormatting;
@@ -13,14 +11,15 @@ import net.minecraft.network.chat.MutableComponent;
 import xiao.battleroyale.BattleRoyale;
 import xiao.battleroyale.api.event.*;
 import xiao.battleroyale.api.event.special.TriggerEvent;
+import xiao.battleroyale.api.minecraft.command.CommandArgument;
 
 public class TestCommand {
 
     public static LiteralArgumentBuilder<CommandSourceStack> getServer(boolean useFullName) {
         return Commands.literal("test")
                 .then(Commands.literal("postEvent")
-                        .then(Commands.argument("count", IntegerArgumentType.integer())
-                                .then(Commands.argument("postOnly", BoolArgumentType.bool())
+                        .then(Commands.argument("count", CommandArgument._int())
+                                .then(Commands.argument("postOnly", CommandArgument._bool())
                                         .executes(TestCommand::testPostEvent)
                                 )
                         )
@@ -35,8 +34,8 @@ public class TestCommand {
 
         CommandSourceStack source = context.getSource();
         int count = 0;
-        int total = IntegerArgumentType.getInteger(context, "count");
-        boolean postOnly = BoolArgumentType.getBool(context, "postOnly");
+        int total = CommandArgument.getInteger(context, "count");
+        boolean postOnly = CommandArgument.getBool(context, "postOnly");
 
         BattleRoyale.getEventRegister().register(_Handler.INSTANCE, CustomEventType.TRIGGER_EVENT, EventPriority.NORMAL, false);
 

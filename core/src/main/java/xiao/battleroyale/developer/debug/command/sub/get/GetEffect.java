@@ -1,18 +1,16 @@
 package xiao.battleroyale.developer.debug.command.sub.get;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import xiao.battleroyale.developer.debug.DebugEffect;
 import xiao.battleroyale.developer.debug.DebugManager;
+import xiao.battleroyale.api.minecraft.command.CommandArgument;
 
 import static xiao.battleroyale.developer.debug.command.CommandArg.*;
 import static xiao.battleroyale.developer.debug.command.sub.GetCommand.buildDebugCommandString;
@@ -27,36 +25,36 @@ public class GetEffect {
         getCommand.then(Commands.literal(useFullName ? PARTICLES : PARTICLES_SHORT)
                 .then(Commands.literal(ALL)
                         .executes(context -> getParticles(context, Integer.MIN_VALUE, Integer.MAX_VALUE - 1)))
-                .then(Commands.argument(ID_MIN, IntegerArgumentType.integer())
-                        .then(Commands.argument(ID_MAX, IntegerArgumentType.integer())
+                .then(Commands.argument(ID_MIN, CommandArgument._int())
+                        .then(Commands.argument(ID_MAX, CommandArgument._int())
                                 .executes(context -> getParticles(context,
-                                        IntegerArgumentType.getInteger(context, ID_MIN),
-                                        IntegerArgumentType.getInteger(context, ID_MAX))))));
+                                        CommandArgument.getInteger(context, ID_MIN),
+                                        CommandArgument.getInteger(context, ID_MAX))))));
         // get particle [channel / entity channel] [min max / all]
         getCommand.then(Commands.literal(useFullName ? PARTICLE : PARTICLE_SHORT)
-                .then(Commands.argument(CHANNEL, StringArgumentType.string())
+                .then(Commands.argument(CHANNEL, CommandArgument._string())
                         .then(Commands.literal(ALL)
-                                .executes(context -> getParticleByChannel(context, StringArgumentType.getString(context, CHANNEL), Integer.MIN_VALUE, Integer.MAX_VALUE - 1)))
-                        .then(Commands.argument(ID_MIN, IntegerArgumentType.integer())
-                                .then(Commands.argument(ID_MAX, IntegerArgumentType.integer())
+                                .executes(context -> getParticleByChannel(context, CommandArgument.getString(context, CHANNEL), Integer.MIN_VALUE, Integer.MAX_VALUE - 1)))
+                        .then(Commands.argument(ID_MIN, CommandArgument._int())
+                                .then(Commands.argument(ID_MAX, CommandArgument._int())
                                         .executes(context -> getParticleByChannel(context,
-                                                StringArgumentType.getString(context, CHANNEL),
-                                                IntegerArgumentType.getInteger(context, ID_MIN),
-                                                IntegerArgumentType.getInteger(context, ID_MAX))))))
-                .then(Commands.argument(ENTITY, EntityArgument.entity())
-                        .then(Commands.argument(CHANNEL, StringArgumentType.string())
+                                                CommandArgument.getString(context, CHANNEL),
+                                                CommandArgument.getInteger(context, ID_MIN),
+                                                CommandArgument.getInteger(context, ID_MAX))))))
+                .then(Commands.argument(ENTITY, CommandArgument._entity())
+                        .then(Commands.argument(CHANNEL, CommandArgument._string())
                                 .then(Commands.literal(ALL)
                                         .executes(context -> getParticleByEntity(context,
-                                                EntityArgument.getEntity(context, ENTITY),
-                                                StringArgumentType.getString(context, CHANNEL),
+                                                CommandArgument.getEntity(context, ENTITY),
+                                                CommandArgument.getString(context, CHANNEL),
                                                 Integer.MIN_VALUE, Integer.MAX_VALUE - 1)))
-                                .then(Commands.argument(ID_MIN, IntegerArgumentType.integer())
-                                        .then(Commands.argument(ID_MAX, IntegerArgumentType.integer())
+                                .then(Commands.argument(ID_MIN, CommandArgument._int())
+                                        .then(Commands.argument(ID_MAX, CommandArgument._int())
                                                 .executes(context -> getParticleByEntity(context,
-                                                        EntityArgument.getEntity(context, ENTITY),
-                                                        StringArgumentType.getString(context, CHANNEL),
-                                                        IntegerArgumentType.getInteger(context, ID_MIN),
-                                                        IntegerArgumentType.getInteger(context, ID_MAX))))))));
+                                                        CommandArgument.getEntity(context, ENTITY),
+                                                        CommandArgument.getString(context, CHANNEL),
+                                                        CommandArgument.getInteger(context, ID_MIN),
+                                                        CommandArgument.getInteger(context, ID_MAX))))))));
 
 
         // 获取烟花队列
@@ -64,16 +62,16 @@ public class GetEffect {
         getCommand.then(Commands.literal(useFullName ? FIREWORKS : FIREWORKS_SHORT)
                 .then(Commands.literal(ALL)
                         .executes(context -> getFireworks(context, Integer.MIN_VALUE, Integer.MAX_VALUE - 1)))
-                .then(Commands.argument(ID_MIN, IntegerArgumentType.integer())
-                        .then(Commands.argument(ID_MAX, IntegerArgumentType.integer())
+                .then(Commands.argument(ID_MIN, CommandArgument._int())
+                        .then(Commands.argument(ID_MAX, CommandArgument._int())
                                 .executes(context -> getFireworks(context,
-                                        IntegerArgumentType.getInteger(context, ID_MIN),
-                                        IntegerArgumentType.getInteger(context, ID_MAX))))));
+                                        CommandArgument.getInteger(context, ID_MIN),
+                                        CommandArgument.getInteger(context, ID_MAX))))));
         // get firework [id / entity]
         getCommand.then(Commands.literal(useFullName ? FIREWORK : FIREWORK_SHORT)
-                .then(Commands.argument(SINGLE_ID, IntegerArgumentType.integer())
+                .then(Commands.argument(SINGLE_ID, CommandArgument._int())
                         .executes(GetEffect::getFirework))
-                .then(Commands.argument(ENTITY, EntityArgument.entity())
+                .then(Commands.argument(ENTITY, CommandArgument._entity())
                         .executes(GetEffect::getFireworkByEntity)));
 
         // 获取无敌队列
@@ -81,16 +79,16 @@ public class GetEffect {
         getCommand.then(Commands.literal(useFullName ? MUTEKIS : MUTEKIS_SHORT)
                 .then(Commands.literal(ALL)
                         .executes(context -> getMutekis(context, Integer.MIN_VALUE, Integer.MAX_VALUE - 1)))
-                .then(Commands.argument(ID_MIN, IntegerArgumentType.integer())
-                        .then(Commands.argument(ID_MAX, IntegerArgumentType.integer())
+                .then(Commands.argument(ID_MIN, CommandArgument._int())
+                        .then(Commands.argument(ID_MAX, CommandArgument._int())
                                 .executes(context -> getMutekis(context,
-                                        IntegerArgumentType.getInteger(context, ID_MIN),
-                                        IntegerArgumentType.getInteger(context, ID_MAX))))));
+                                        CommandArgument.getInteger(context, ID_MIN),
+                                        CommandArgument.getInteger(context, ID_MAX))))));
         // get muteki [id / entity]
         getCommand.then(Commands.literal(useFullName ? MUTEKI : MUTEKI_SHORT)
-                .then(Commands.argument(SINGLE_ID, IntegerArgumentType.integer())
+                .then(Commands.argument(SINGLE_ID, CommandArgument._int())
                         .executes(GetEffect::getMutekiById))
-                .then(Commands.argument(ENTITY, EntityArgument.entity())
+                .then(Commands.argument(ENTITY, CommandArgument._entity())
                         .executes(GetEffect::getMutekiByEntity)));
 
         // 获取能量队列
@@ -98,16 +96,16 @@ public class GetEffect {
         getCommand.then(Commands.literal(useFullName ? BOOSTS : BOOSTS_SHORT)
                 .then(Commands.literal(ALL)
                         .executes(context -> getBoosts(context, Integer.MIN_VALUE, Integer.MAX_VALUE - 1)))
-                .then(Commands.argument(ID_MIN, IntegerArgumentType.integer())
-                        .then(Commands.argument(ID_MAX, IntegerArgumentType.integer())
+                .then(Commands.argument(ID_MIN, CommandArgument._int())
+                        .then(Commands.argument(ID_MAX, CommandArgument._int())
                                 .executes(context -> getBoosts(context,
-                                        IntegerArgumentType.getInteger(context, ID_MIN),
-                                        IntegerArgumentType.getInteger(context, ID_MAX))))));
+                                        CommandArgument.getInteger(context, ID_MIN),
+                                        CommandArgument.getInteger(context, ID_MAX))))));
         // get boost [id / entity]
         getCommand.then(Commands.literal(useFullName ? BOOST : BOOST_SHORT)
-                .then(Commands.argument(SINGLE_ID, IntegerArgumentType.integer())
+                .then(Commands.argument(SINGLE_ID, CommandArgument._int())
                         .executes(GetEffect::getBoostById))
-                .then(Commands.argument(ENTITY, EntityArgument.entity())
+                .then(Commands.argument(ENTITY, CommandArgument._entity())
                         .executes(GetEffect::getBoostByEntity)));
     }
 
@@ -165,7 +163,7 @@ public class GetEffect {
             return 0;
         }
 
-        DebugEffect.get().getFirework(source, IntegerArgumentType.getInteger(context, SINGLE_ID));
+        DebugEffect.get().getFirework(source, CommandArgument.getInteger(context, SINGLE_ID));
         return Command.SINGLE_SUCCESS;
     }
     private static int getFireworkByEntity(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
@@ -175,7 +173,7 @@ public class GetEffect {
             return 0;
         }
 
-        DebugEffect.get().getFirework(source, EntityArgument.getEntity(context, ENTITY));
+        DebugEffect.get().getFirework(source, CommandArgument.getEntity(context, ENTITY));
         return Command.SINGLE_SUCCESS;
     }
 
@@ -199,7 +197,7 @@ public class GetEffect {
             return 0;
         }
 
-        DebugEffect.get().getMuteki(source, IntegerArgumentType.getInteger(context, SINGLE_ID));
+        DebugEffect.get().getMuteki(source, CommandArgument.getInteger(context, SINGLE_ID));
         return Command.SINGLE_SUCCESS;
     }
     private static int getMutekiByEntity(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
@@ -209,7 +207,7 @@ public class GetEffect {
             return 0;
         }
 
-        DebugEffect.get().getMuteki(source, EntityArgument.getEntity(context, ENTITY));
+        DebugEffect.get().getMuteki(source, CommandArgument.getEntity(context, ENTITY));
         return Command.SINGLE_SUCCESS;
     }
 
@@ -233,7 +231,7 @@ public class GetEffect {
             return 0;
         }
 
-        DebugEffect.get().getBoost(source, IntegerArgumentType.getInteger(context, SINGLE_ID));
+        DebugEffect.get().getBoost(source, CommandArgument.getInteger(context, SINGLE_ID));
         return Command.SINGLE_SUCCESS;
     }
     private static int getBoostByEntity(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
@@ -243,7 +241,7 @@ public class GetEffect {
             return 0;
         }
 
-        DebugEffect.get().getBoost(source, EntityArgument.getEntity(context, ENTITY));
+        DebugEffect.get().getBoost(source, CommandArgument.getEntity(context, ENTITY));
         return Command.SINGLE_SUCCESS;
     }
 
