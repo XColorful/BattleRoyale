@@ -4,7 +4,8 @@ import com.mojang.brigadier.arguments.*;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 //import net.minecraft.advancements.critereon.MinMaxBounds; // [1.20.1, 1.21.11)
-import net.minecraft.advancements.criterion.MinMaxBounds;
+//import net.minecraft.advancements.criterion.MinMaxBounds; // [1.21.11, 26.2)
+import net.minecraft.advancements.predicates.MinMaxBounds;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.*;
