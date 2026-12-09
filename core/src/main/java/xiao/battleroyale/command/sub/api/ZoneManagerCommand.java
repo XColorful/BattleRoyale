@@ -14,8 +14,8 @@ import xiao.battleroyale.api.game.IGameMainManager;
 import xiao.battleroyale.api.game.zone.gamezone.IGameZone;
 import xiao.battleroyale.api.game.zone.gamezone.ISpatialZone;
 import xiao.battleroyale.api.game.zone.gamezone.ITickableZone;
-import xiao.battleroyale.common.game.team.GamePlayer;
 import xiao.battleroyale.api.minecraft.command.CommandArgument;
+import xiao.battleroyale.common.game.team.GamePlayer;
 
 import static xiao.battleroyale.command.CommandArg.*;
 

@@ -7,9 +7,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.NbtPathArgument;
-import net.minecraft.commands.arguments.coordinates.Coordinates;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -19,10 +17,10 @@ import net.minecraft.world.phys.Vec2;
 import org.jetbrains.annotations.Nullable;
 import xiao.battleroyale.BattleRoyale;
 import xiao.battleroyale.api.game.*;
+import xiao.battleroyale.api.minecraft.command.CommandArgument;
 import xiao.battleroyale.common.game.team.GamePlayer;
 import xiao.battleroyale.common.game.team.GameTeam;
 import xiao.battleroyale.util.NBTUtils;
-import xiao.battleroyale.api.minecraft.command.CommandArgument;
 
 import static xiao.battleroyale.command.CommandArg.*;
 
@@ -133,7 +131,7 @@ public class GameManagerCommand {
         return gameManager.isInGame() ? Command.SINGLE_SUCCESS : 0;
     }
     private static int getGlobalCenterOffset(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        ResourceLocation storageId = CommandArgument.getLocation(context, RESOURCE_LOCATION);
+        var storageId = CommandArgument.getLocation(context, RESOURCE_LOCATION);
         CommandStorage storage = context.getSource().getServer().getCommandStorage();
         CompoundTag compoundtag = storage.get(storageId);
         NbtPathArgument.NbtPath path = CommandArgument.getNbtPath(context, STORAGE_PATH);
