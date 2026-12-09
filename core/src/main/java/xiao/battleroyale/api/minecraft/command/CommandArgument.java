@@ -17,6 +17,7 @@ import net.minecraft.commands.arguments.item.FunctionArgument;
 import net.minecraft.commands.arguments.item.ItemArgument;
 import net.minecraft.commands.arguments.item.ItemInput;
 import net.minecraft.commands.arguments.item.ItemPredicateArgument;
+import net.minecraft.commands.arguments.selector.EntitySelector;
 import net.minecraft.commands.functions.CommandFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -37,6 +38,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.pattern.BlockInWorld;
@@ -44,6 +46,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.scores.DisplaySlot;
 import net.minecraft.world.scores.Objective;
 import net.minecraft.world.scores.PlayerTeam;
 import net.minecraft.world.scores.criteria.ObjectiveCriteria;
@@ -63,267 +66,297 @@ import java.util.function.Predicate;
  */
 public class CommandArgument {
 
-    public static BoolArgumentType _bool() {
-        return BoolArgumentType.bool();
+    public static ArgumentType<Boolean> _bool() {
+//        return BoolArgumentType.bool();
+        return BooleanArgument.bool();
     }
 
-    public static IntegerArgumentType _int() {
-        return IntegerArgumentType.integer();
+    public static ArgumentType<Integer> _int() {
+//        return IntegerArgumentType.integer();
+        return IntegerArgument.integer();
     }
-    public static IntegerArgumentType _int(int min) {
-        return IntegerArgumentType.integer(min);
+    public static ArgumentType<Integer> _int(int min) {
+//        return IntegerArgumentType.integer(min);
+        return IntegerArgument.integer(min);
     }
-    public static IntegerArgumentType _int(int min, int max) {
-        return IntegerArgumentType.integer(min, max);
-    }
-
-    public static LongArgumentType _long() {
-        return LongArgumentType.longArg();
-    }
-    public static LongArgumentType _long(long min) {
-        return LongArgumentType.longArg(min);
-    }
-    public static LongArgumentType _long(long min, long max) {
-        return LongArgumentType.longArg(min, max);
+    public static ArgumentType<Integer> _int(int min, int max) {
+//        return IntegerArgumentType.integer(min, max);
+        return IntegerArgument.integer(min, max);
     }
 
-    public static DoubleArgumentType _double() {
-        return DoubleArgumentType.doubleArg();
+    public static ArgumentType<Long> _long() {
+//        return LongArgumentType.longArg();
+        return LongArgument.longArg();
     }
-    public static DoubleArgumentType _double(double min) {
-        return DoubleArgumentType.doubleArg(min);
+    public static ArgumentType<Long> _long(long min) {
+//        return LongArgumentType.longArg(min);
+        return LongArgument.longArg(min);
     }
-    public static DoubleArgumentType _double(double min, double max) {
-        return DoubleArgumentType.doubleArg(min, max);
-    }
-
-    public static FloatArgumentType _float() {
-        return FloatArgumentType.floatArg();
-    }
-    public static FloatArgumentType _float(float min) {
-        return FloatArgumentType.floatArg(min);
-    }
-    public static FloatArgumentType _float(float min, float max) {
-        return FloatArgumentType.floatArg(min, max);
+    public static ArgumentType<Long> _long(long min, long max) {
+//        return LongArgumentType.longArg(min, max);
+        return LongArgument.longArg(min, max);
     }
 
-    public static StringArgumentType _word() {
-        return StringArgumentType.word();
+    public static ArgumentType<Double> _double() {
+//        return DoubleArgumentType.doubleArg();
+        return DoubleArgument.doubleArg();
     }
-    public static StringArgumentType _string() {
-        return StringArgumentType.string();
+    public static ArgumentType<Double> _double(double min) {
+//        return DoubleArgumentType.doubleArg(min);
+        return DoubleArgument.doubleArg(min);
     }
-    public static StringArgumentType _greedyString() {
-        return StringArgumentType.greedyString();
+    public static ArgumentType<Double> _double(double min, double max) {
+//        return DoubleArgumentType.doubleArg(min, max);
+        return DoubleArgument.doubleArg(min, max);
     }
 
-    public static EntityArgument _entity() {
+    public static ArgumentType<Float> _float() {
+//        return FloatArgumentType.floatArg();
+        return FloatArgument.floatArg();
+    }
+    public static ArgumentType<Float> _float(float min) {
+//        return FloatArgumentType.floatArg(min);
+        return FloatArgument.floatArg(min);
+    }
+    public static ArgumentType<Float> _float(float min, float max) {
+//        return FloatArgumentType.floatArg(min, max);
+        return FloatArgument.floatArg(min, max);
+    }
+
+    public static ArgumentType<String> _word() {
+//        return StringArgumentType.word();
+        return StringArgument.word();
+    }
+    public static ArgumentType<String> _string() {
+//        return StringArgumentType.string();
+        return StringArgument.string();
+    }
+    public static ArgumentType<String> _greedyString() {
+//        return StringArgumentType.greedyString();
+        return StringArgument.greedyString();
+    }
+
+    public static ArgumentType<EntitySelector> _entity() {
         return EntityArgument.entity();
     }
-    public static EntityArgument _entities() {
+    public static ArgumentType<EntitySelector> _entities() {
         return EntityArgument.entities();
     }
-    public static EntityArgument _player() {
+    public static ArgumentType<EntitySelector> _player() {
         return EntityArgument.player();
     }
-    public static EntityArgument _players() {
+    public static ArgumentType<EntitySelector> _players() {
         return EntityArgument.players();
     }
 
-    public static IdentifierArgument _location() {
+    public static ArgumentType<Identifier> _location() {
         return IdentifierArgument.id();
     }
 
-    public static NbtPathArgument _nbtPath() {
+    public static ArgumentType<NbtPathArgument.NbtPath> _nbtPath() {
         return NbtPathArgument.nbtPath();
     }
 
-    public static RotationArgument _rotation() {
+    public static ArgumentType<Coordinates> _rotation() {
         return RotationArgument.rotation();
     }
 
-    public static Vec2Argument _vec2() {
+    public static ArgumentType<Coordinates> _vec2() {
         return Vec2Argument.vec2();
     }
-    public static Vec2Argument _vec2(boolean centerCorrect) {
+    public static ArgumentType<Coordinates> _vec2(boolean centerCorrect) {
         return Vec2Argument.vec2(centerCorrect);
     }
 
-    public static Vec3Argument _vec3() {
+    public static ArgumentType<Coordinates> _vec3() {
         return Vec3Argument.vec3();
     }
-    public static Vec3Argument _vec3(boolean centerCorrect) {
+    public static ArgumentType<Coordinates> _vec3(boolean centerCorrect) {
         return Vec3Argument.vec3(centerCorrect);
     }
 
-    public static AngleArgument _angle() {
+    public static ArgumentType<AngleArgument.SingleAngle> _angle() {
         return AngleArgument.angle();
     }
 
-    public static ComponentArgument _textComponent(CommandBuildContext context) {
+    public static ArgumentType<Component> _textComponent(CommandBuildContext context) {
 //        return ComponentArgument.textComponent();
-        return ComponentArgument.textComponent(context);
+//        return ComponentArgument.textComponent(context);
+        return ComponentArgument.textComponent();
     }
 
-    public static CompoundTagArgument _compoundTag() {
+    public static ArgumentType<CompoundTag> _compoundTag() {
         return CompoundTagArgument.compoundTag();
     }
 
-    public static NbtTagArgument _nbtTag() {
+    public static ArgumentType<Tag> _nbtTag() {
         return NbtTagArgument.nbtTag();
     }
 
-    public static DimensionArgument _dimension() {
+    public static ArgumentType<ResourceKey<Level>> _dimension() {
         return DimensionArgument.dimension();
     }
 
-    public static EntityAnchorArgument _anchor() {
+    public static ArgumentType<EntityAnchorArgument.Anchor> _anchor() {
         return EntityAnchorArgument.anchor();
     }
 
-    public static GameModeArgument _gameMode() {
+    public static ArgumentType<GameType> _gameMode() {
         return GameModeArgument.gameMode();
     }
 
-    public static GameProfileArgument _gameProfile() {
+    public static ArgumentType<GameProfileArgument.Result> _gameProfile() {
         return GameProfileArgument.gameProfile();
     }
 
-    public static HeightmapTypeArgument _heightmap() {
+    public static ArgumentType<Heightmap.Types> _heightmap() {
         return HeightmapTypeArgument.heightmap();
     }
 
-    public static MessageArgument _message() {
+    public static ArgumentType<MessageArgument.Message> _message() {
         return MessageArgument.message();
     }
 
-    public static ObjectiveArgument _objective() {
+    public static ArgumentType<String> _objective() {
         return ObjectiveArgument.objective();
     }
 
-    public static ObjectiveCriteriaArgument _criteria() {
+    public static ArgumentType<ObjectiveCriteria> _criteria() {
         return ObjectiveCriteriaArgument.criteria();
     }
 
-    public static OperationArgument _operation() {
+    public static ArgumentType<OperationArgument.Operation> _operation() {
         return OperationArgument.operation();
     }
 
-    public static ParticleArgument _particle(CommandBuildContext context) {
-        return ParticleArgument.particle(context);
+    public static ArgumentType<ParticleOptions> _particle(CommandBuildContext context) {
+//        return ParticleArgument.particle(context);
+        return ParticleArgument.particle();
     }
 
-    public static RangeArgument.Ints _intRange() {
+    public static ArgumentType<MinMaxBounds.Ints> _intRange() {
         return RangeArgument.intRange();
     }
-    public static RangeArgument.Floats _floatRange() {
+    public static ArgumentType<MinMaxBounds.Doubles> _floatRange() {
         return RangeArgument.floatRange();
     }
 
-    public static <T> ResourceArgument<T> _resource(CommandBuildContext context, ResourceKey<? extends Registry<T>> key) {
-//        return ResourceArgument.getStructure(context, name);
-        return ResourceKeyArgument.getStructure(context, name);
+    public static <T> ArgumentType<Holder.Reference<?>> _resource(CommandBuildContext context, ResourceKey<? extends Registry<T>> key) {
+//        return ResourceArgument.resource(context, key);
+        return ResourceArgument.resource(key);
     }
 
-    public static <T> ResourceOrTagArgument<T> _resourceOrTag(CommandBuildContext context, ResourceKey<? extends Registry<T>> key) {
-        return ResourceOrTagArgument.resourceOrTag(context, key);
+    public static <T> ArgumentType<ResourceOrTagArgument.Result<?>> _resourceOrTag(CommandBuildContext context, ResourceKey<? extends Registry<T>> key) {
+//        return ResourceOrTagArgument.resourceOrTag(context, key);
+        return ResourceOrTagArgument.resourceOrTag(key);
     }
 
-    public static ScoreHolderArgument _scoreHolder() {
+    public static ArgumentType<ScoreHolderArgument.Result> _scoreHolder() {
         return ScoreHolderArgument.scoreHolder();
     }
-    public static ScoreHolderArgument _scoreHolders() {
+    public static ArgumentType<ScoreHolderArgument.Result> _scoreHolders() {
         return ScoreHolderArgument.scoreHolders();
     }
 
-    public static ScoreboardSlotArgument _displaySlot() {
+    public static ArgumentType<DisplaySlot> _displaySlot() {
         return ScoreboardSlotArgument.displaySlot();
     }
 
-    public static SlotArgument _slot() {
+    public static ArgumentType<Integer> _slot() {
         return SlotArgument.slot();
     }
 
-    public static TeamArgument _team() {
+    public static ArgumentType<String> _team() {
         return TeamArgument.team();
     }
 
-    public static StringRepresentableArgument<Mirror> _templateMirror() {
+    public static ArgumentType<Mirror> _templateMirror() {
         return TemplateMirrorArgument.templateMirror();
     }
 
-    public static TemplateRotationArgument _templateRotation() {
+    public static ArgumentType<Rotation> _templateRotation() {
         return TemplateRotationArgument.templateRotation();
     }
 
-    public static TimeArgument _time() {
-        return TimeArgument.time();
+    public static ArgumentType<Integer> _time() {
+//        return TimeArgument.time();
+        return TimeArgument.unboundedTime();
     }
-    public static TimeArgument _time(int min) {
+    public static ArgumentType<Integer> _time(int min) {
         return TimeArgument.time(min);
     }
 
-    public static UuidArgument _uuid() {
+    public static ArgumentType<UUID> _uuid() {
         return UuidArgument.uuid();
     }
 
-    public static BlockPredicateArgument _blockPredicate(CommandBuildContext context) {
-        return BlockPredicateArgument.blockPredicate(context);
+    public static ArgumentType<BlockPredicateArgument.Result> _blockPredicate(CommandBuildContext context) {
+//        return BlockPredicateArgument.blockPredicate(context);
+        return BlockPredicateArgument.blockPredicate();
     }
 
-    public static BlockStateArgument _block(CommandBuildContext context) {
-        return BlockStateArgument.block(context);
+    public static ArgumentType<BlockInput> _block(CommandBuildContext context) {
+//        return BlockStateArgument.block(context);
+        return BlockStateArgument.block();
     }
 
-    public static BlockPosArgument _blockPos() {
+    public static ArgumentType<Coordinates> _blockPos() {
         return BlockPosArgument.blockPos();
     }
 
-    public static ColumnPosArgument _columnPos() {
+    public static ArgumentType<Coordinates> _columnPos() {
         return ColumnPosArgument.columnPos();
     }
 
-    public static SwizzleArgument _swizzle() {
+    public static ArgumentType<EnumSet<Direction.Axis>> _swizzle() {
         return SwizzleArgument.swizzle();
     }
 
     /**
      * {@link #getFunctions} 各版本返回值不同
      */
-    public static FunctionArgument _functions() {
+    public static ArgumentType<FunctionArgument.Result> _functions() {
         return FunctionArgument.functions();
     }
 
-    public static ItemArgument _item(CommandBuildContext context) {
-        return ItemArgument.item(context);
+    public static ArgumentType<ItemInput> _item(CommandBuildContext context) {
+//        return ItemArgument.item(context);
+        return ItemArgument.item();
     }
 
-    public static ItemPredicateArgument _itemPredicate(CommandBuildContext context) {
-        return ItemPredicateArgument.itemPredicate(context);
+    public static ArgumentType<ItemPredicateArgument.Result> _itemPredicate(CommandBuildContext context) {
+//        return ItemPredicateArgument.itemPredicate(context);
+        return ItemPredicateArgument.itemPredicate();
     }
 
     public static boolean getBool(CommandContext<CommandSourceStack> context, String name) {
-        return BoolArgumentType.getBool(context, name);
+//        return BoolArgumentType.getBool(context, name);
+        return BooleanArgument.getBool(context, name);
     }
 
     public static int getInteger(CommandContext<CommandSourceStack> context, String name) {
-        return IntegerArgumentType.getInteger(context, name);
+//        return IntegerArgumentType.getInteger(context, name);
+        return IntegerArgument.getInteger(context, name);
     }
 
     public static long getLong(CommandContext<CommandSourceStack> context, String name) {
-        return LongArgumentType.getLong(context, name);
+//        return LongArgumentType.getLong(context, name);
+        return LongArgument.getLong(context, name);
     }
 
     public static double getDouble(CommandContext<CommandSourceStack> context, String name) {
-        return DoubleArgumentType.getDouble(context, name);
+//        return DoubleArgumentType.getDouble(context, name);
+        return DoubleArgument.getDouble(context, name);
     }
 
     public static float getFloat(CommandContext<CommandSourceStack> context, String name) {
-        return FloatArgumentType.getFloat(context, name);
+//        return FloatArgumentType.getFloat(context, name);
+        return FloatArgument.getFloat(context, name);
     }
 
     public static String getString(CommandContext<CommandSourceStack> context, String name) {
-        return StringArgumentType.getString(context, name);
+//        return StringArgumentType.getString(context, name);
+        return StringArgument.getString(context, name);
     }
 
     public static Entity getEntity(CommandContext<CommandSourceStack> context, String name) throws CommandSyntaxException {
@@ -440,6 +473,8 @@ public class CommandArgument {
         return ResourceArgument.getAttribute(context, name);
     }
     public static Holder.Reference<Structure> getStructure(CommandContext<CommandSourceStack> context, String name) throws CommandSyntaxException {
+//        return ResourceArgument.getStructure(context, name);
+//        return ResourceKeyArgument.getStructure(context, name);
         return ResourceArgument.getStructure(context, name);
     }
     public static Holder.Reference<EntityType<?>> getSummonableEntityType(CommandContext<CommandSourceStack> context, String name) throws CommandSyntaxException {
