@@ -6,8 +6,8 @@ import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import xiao.battleroyale.BattleRoyale;
-import xiao.battleroyale.util.WorldUtils;
 import xiao.battleroyale.api.minecraft.command.CommandArgument;
+import xiao.battleroyale.util.WorldUtils;
 
 import static xiao.battleroyale.command.CommandArg.*;
 
