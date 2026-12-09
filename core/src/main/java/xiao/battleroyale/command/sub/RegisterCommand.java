@@ -31,7 +31,7 @@ public class RegisterCommand {
         return Commands.literal(REGISTER)
                 .then(Commands.literal(MANAGER)
                                 .then(Commands.argument(PROTOCOL, CommandArgument._string())
-                                        .suggests((context, builder) -> {
+                                        .suggests(((ServerOnlyCustomSuggestion) (server, context, builder) -> {
                                             synchronized (lock) {
                                                 return SuggestionContext.suggest(EXTRA_PROTOCOLS, builder);
                                             }

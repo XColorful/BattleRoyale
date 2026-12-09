@@ -7,7 +7,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestLiteralString;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
@@ -120,11 +120,7 @@ public class AlgorithmCommand {
                                 .then(Commands.argument(MAX_HANG_TIME, CommandArgument._int(0))
                                         .then(Commands.literal(GAME_PLAYER)
                                                 .then(Commands.argument(TYPE, CommandArgument._word())
-                                                        .suggests((context, builder) -> {
-                                                            builder.suggest(GAME_PLAYERS);
-                                                            builder.suggest(STANDING_GAME_PLAYERS);
-                                                            return builder.buildFuture();
-                                                        })
+                                                        .suggests(SuggestLiteralString.suggestLiteral(GAME_PLAYERS, STANDING_GAME_PLAYERS))
                                                         .executes(teleportGamePlayers)
                                                 )
                                         )

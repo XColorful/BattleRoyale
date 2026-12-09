@@ -9,7 +9,7 @@ import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.NbtPathArgument;
 import net.minecraft.commands.arguments.coordinates.Coordinates;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -133,7 +133,7 @@ public class GameManagerCommand {
         return gameManager.isInGame() ? Command.SINGLE_SUCCESS : 0;
     }
     private static int getGlobalCenterOffset(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        ResourceLocation storageId = CommandArgument.getLocation(context, RESOURCE_LOCATION);
+        Identifier storageId = CommandArgument.getLocation(context, RESOURCE_LOCATION);
         CommandStorage storage = context.getSource().getServer().getCommandStorage();
         CompoundTag compoundtag = storage.get(storageId);
         NbtPathArgument.NbtPath path = CommandArgument.getNbtPath(context, STORAGE_PATH);

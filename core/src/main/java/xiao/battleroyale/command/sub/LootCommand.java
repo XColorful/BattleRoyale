@@ -123,7 +123,7 @@ public class LootCommand {
 
     public static int resetInventoryWithLoot(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         CommandSourceStack source = context.getSource();
-        List<ServerPlayer> players = net.minecraft.commands.arguments.CommandArgument.getPlayers(context, PLAYER).stream().toList();
+        List<ServerPlayer> players = CommandArgument.getPlayers(context, PLAYER).stream().toList();
         int lootId = CommandArgument.getInteger(context, ID);
 
         ICommonInventoryManager inventoryManager = BattleRoyale.getCommonInventoryManager();
@@ -140,7 +140,7 @@ public class LootCommand {
 
     public static int generatePlayerInventoryLoot(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         CommandSourceStack source = context.getSource();
-        List<ServerPlayer> players = net.minecraft.commands.arguments.CommandArgument.getPlayers(context, PLAYER).stream().toList();
+        List<ServerPlayer> players = CommandArgument.getPlayers(context, PLAYER).stream().toList();
         int lootId = CommandArgument.getInteger(context, ID);
         boolean skipNonEmpty = CommandArgument.getBool(context, SKIP_NON_EMPTY);
         boolean dropBeforeReplace = CommandArgument.getBool(context, DROP_BEFORE_REPLACE);

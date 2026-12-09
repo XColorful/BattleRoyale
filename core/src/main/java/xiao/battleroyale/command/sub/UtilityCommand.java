@@ -6,6 +6,7 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.suggestions.SuggestLiteralString;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -36,12 +37,7 @@ public class UtilityCommand {
                 .requires(CommandLevel.hasPermission(3))
                 .then(Commands.argument(ID, CommandArgument._int())
                         .then(Commands.argument(TYPE, CommandArgument._word())
-                                .suggests((context, builder) -> {
-                                    builder.suggest(SLOT);
-                                    builder.suggest(BLOCK);
-                                    builder.suggest(CHUNK);
-                                    return builder.buildFuture();
-                                })
+                                .suggests(SuggestLiteralString.suggestLiteral(SLOT, BLOCK, CHUNK))
                                 .then(Commands.argument(XYZ, CommandArgument._vec3())
                                         .executes(UtilityCommand::autoLootConfigSimple)
                                         .then(Commands.argument(REPEAT, CommandArgument._int(1))
