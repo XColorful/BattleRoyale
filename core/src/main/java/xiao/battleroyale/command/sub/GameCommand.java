@@ -13,9 +13,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
 import xiao.battleroyale.BattleRoyale;
 import xiao.battleroyale.api.game.IGameManager;
+import xiao.battleroyale.api.minecraft.command.CommandArgument;
 import xiao.battleroyale.api.minecraft.command.CommandLevel;
 import xiao.battleroyale.common.game._GameNotification;
-import xiao.battleroyale.api.minecraft.command.CommandArgument;
 
 import static xiao.battleroyale.command.CommandArg.*;
 import static xiao.battleroyale.util.StringUtils.buildCommandString;

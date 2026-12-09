@@ -9,8 +9,8 @@ import xiao.battleroyale.BattleRoyale;
 import xiao.battleroyale.api.event.CustomEventType;
 import xiao.battleroyale.api.event.EventPriority;
 import xiao.battleroyale.api.event.EventType;
-import xiao.battleroyale.api.server.function.IFunctionRegisterApi;
 import xiao.battleroyale.api.minecraft.command.CommandArgument;
+import xiao.battleroyale.api.server.function.IFunctionRegisterApi;
 
 import static xiao.battleroyale.command.CommandArg.*;
 
