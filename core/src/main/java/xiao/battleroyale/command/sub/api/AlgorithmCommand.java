@@ -9,19 +9,21 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import xiao.battleroyale.BattleRoyale;
 import xiao.battleroyale.api.algorithm.ICircleGrid;
 import xiao.battleroyale.api.algorithm.IGoldenSpiral;
 import xiao.battleroyale.api.algorithm.IRectangleGrid;
+import xiao.battleroyale.api.minecraft.command.CommandArgument;
 import xiao.battleroyale.common.game.team.GamePlayer;
 import xiao.battleroyale.util.ListUtils;
 import xiao.battleroyale.util.Vec3Utils;
-import xiao.battleroyale.api.minecraft.command.CommandArgument;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
 
 import static xiao.battleroyale.command.CommandArg.*;
 

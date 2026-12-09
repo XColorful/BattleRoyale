@@ -8,8 +8,8 @@ import net.minecraft.world.level.GameType;
 import xiao.battleroyale.BattleRoyale;
 import xiao.battleroyale.api.game.gamerule.IGameruleManager;
 
-import static xiao.battleroyale.command.CommandArg.GET_GAME_MODE;
 import static xiao.battleroyale.command.CommandArg.GAMERULE_MANAGER;
+import static xiao.battleroyale.command.CommandArg.GET_GAME_MODE;
 
 public class GameruleManagerCommand {
 
