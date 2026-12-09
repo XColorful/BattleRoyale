@@ -5,7 +5,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import xiao.battleroyale.command.sub.api.*;
 
-import static xiao.battleroyale.command.CommandArg.*;
+import static xiao.battleroyale.command.CommandArg.API;
 
 public class ApiCommand {
 
