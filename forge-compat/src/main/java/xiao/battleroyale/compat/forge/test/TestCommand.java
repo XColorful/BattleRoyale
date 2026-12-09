@@ -1,6 +1,5 @@
 package xiao.battleroyale.compat.forge.test;
 
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
@@ -14,6 +13,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import xiao.battleroyale.BattleRoyale;
 import xiao.battleroyale.api.minecraft.command.CommandLevel;
+import xiao.battleroyale.api.minecraft.command.CommandArgument;
 
 /**
  * 同 {@link xiao.battleroyale.developer.debug.command.sub.TestCommand}
@@ -27,7 +27,7 @@ public class TestCommand {
                 .then(Commands.literal("db")
                         .requires(CommandLevel.hasPermission(4))
                         .then(Commands.literal("testForge")
-                                .then(Commands.argument("count", IntegerArgumentType.integer(1))
+                                .then(Commands.argument("count", CommandArgument._int(1))
                                         .executes(TestCommand::testForgePostEvent)
                                 )
                         )
@@ -46,7 +46,7 @@ public class TestCommand {
 
         CommandSourceStack source = context.getSource();
         int count = 0;
-        int total = IntegerArgumentType.getInteger(context, "count");
+        int total = CommandArgument.getInteger(context, "count");
 
         MinecraftForge.EVENT_BUS.register(_Handler.INSTANCE);
 
