@@ -8,7 +8,7 @@ import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import xiao.battleroyale.api.event.loot.AbstractLootEvent;
-import xiao.battleroyale.api.minecraft.CommandLevel;
+import xiao.battleroyale.api.minecraft.command.CommandLevel;
 import xiao.battleroyale.common.loot.LootGenerator;
 import xiao.battleroyale.util.CommandUtils;
 

@@ -8,41 +8,22 @@ import net.minecraft.server.permissions.PermissionSet;
 
 import java.util.function.Predicate;
 
+/**
+ * 历史遗留的原因，这个位置留一个代理类
+ * 26.4 ojang 这么改 command 那得提高警戒加大力度防御了
+ */
+@Deprecated(forRemoval = false)
 public class CommandLevel {
 
-    /**
-     * 手动检查是否有足够权限
-     */
     public static boolean hasPermission(CommandSourceStack sourceStack, int level) {
-        return sourceStack.permissions().hasPermission(new Permission.HasCommandLevel(PermissionLevel.byId(level)));
+        return xiao.battleroyale.api.minecraft.command.CommandLevel.hasPermission(sourceStack, level);
     }
 
-    /**
-     * <ul>
-     *     <li>[1.20.1, 26.4) 返回 {@code Predicate<CommandSourceStack>}</li>
-     *     <li>[26.4, ) 返回 {@code PermissionProviderCheck<CommandSourceStack>}，裸 lambda 会让建图时的 {@code CommandBox#convertNodePermissionCheck} 抛 {@code Unsupported predicate}</li>
-     * </ul>
-     */
     public static Predicate<CommandSourceStack> hasPermission(int level) {
-        // [1.20.1, 26.4)
-        return source -> hasPermission(source, level);
-
-        // [26.4, )
-//        return new PermissionProviderCheck<>(
-//                new PermissionCheck.Require(
-//                        new Permission.HasCommandLevel(PermissionLevel.byId(level))
-//                )
-//        );
+        return xiao.battleroyale.api.minecraft.command.CommandLevel.hasPermission(level);
     }
 
-    /**
-     * <ul>
-     *     <li>[1.20.1, 1.21.11) 返回 {@code int}</li>
-     *     <li>[1.21.11, ) 返回 {@code net.minecraft.server.permissions.PermissionSet}</li>
-     *     <li>调用方如需左值则使用 {@code var permission} 来跨版本编译期兼容</li>
-     * </ul>
-     */
-    public static PermissionSet permission(int level) {
-        return LevelBasedPermissionSet.forLevel(PermissionLevel.byId(level));
+    public static int permission(int level) {
+        return xiao.battleroyale.api.minecraft.command.CommandLevel.permission(level);
     }
 }
