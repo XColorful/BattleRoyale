@@ -16,7 +16,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import xiao.battleroyale.BattleRoyale;
-import xiao.battleroyale.api.minecraft.CommandLevel;
+import xiao.battleroyale.api.minecraft.command.CommandLevel;
 import xiao.battleroyale.command.sub.GameCommand;
 import xiao.battleroyale.command.sub.LootCommand;
 import xiao.battleroyale.command.sub.ReloadCommand;
