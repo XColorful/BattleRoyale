@@ -5,7 +5,6 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.advancements.critereon.MinMaxBounds;
 import net.minecraft.commands.CommandBuildContext;
-import net.minecraft.commands.CommandFunction;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.*;
 import net.minecraft.commands.arguments.blocks.BlockInput;
@@ -16,6 +15,7 @@ import net.minecraft.commands.arguments.item.FunctionArgument;
 import net.minecraft.commands.arguments.item.ItemArgument;
 import net.minecraft.commands.arguments.item.ItemInput;
 import net.minecraft.commands.arguments.item.ItemPredicateArgument;
+import net.minecraft.commands.functions.CommandFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -159,7 +159,8 @@ public class CommandArgument {
     }
 
     public static ComponentArgument _textComponent(CommandBuildContext context) {
-        return ComponentArgument.textComponent();
+//        return ComponentArgument.textComponent();
+        return ComponentArgument.textComponent(context);
     }
 
     public static CompoundTagArgument _compoundTag() {
@@ -495,7 +496,7 @@ public class CommandArgument {
      *     <li>[1.21.1, ) 返回 {@code net.minecraft.commands.functions.CommandFunction<CommandSourceStack>}</li>
      * </ul>
      */
-    public static Collection<CommandFunction> getFunctions(CommandContext<CommandSourceStack> context, String name) throws CommandSyntaxException {
+    public static Collection<CommandFunction<CommandSourceStack>> getFunctions(CommandContext<CommandSourceStack> context, String name) throws CommandSyntaxException {
         return FunctionArgument.getFunctions(context, name);
     }
 
