@@ -13,7 +13,7 @@ import xiao.battleroyale.api.event.CustomEventType;
 import xiao.battleroyale.api.event.ICustomEvent;
 import xiao.battleroyale.api.event.ICustomEventHandler;
 import xiao.battleroyale.api.game.stats.IStatsManager;
-import xiao.battleroyale.api.minecraft.CommandLevel;
+import xiao.battleroyale.api.minecraft.command.CommandLevel;
 import xiao.battleroyale.common.game.stats.record.*;
 import xiao.battleroyale.common.game.team.GamePlayer;
 import xiao.battleroyale.event.EventDispatcher;
