@@ -1,7 +1,6 @@
 package xiao.battleroyale.command.sub;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
@@ -15,6 +14,7 @@ import net.minecraft.server.level.ServerPlayer;
 import xiao.battleroyale.BattleRoyale;
 import xiao.battleroyale.api.minecraft.command.CommandLevel;
 import xiao.battleroyale.common.effect.boost.BoostData;
+import xiao.battleroyale.api.minecraft.command.CommandArgument;
 
 import java.util.Collection;
 
@@ -28,8 +28,8 @@ public class BoostCommand {
 
         LiteralArgumentBuilder<CommandSourceStack> boostCommand = Commands.literal(BOOST);
 
-        RequiredArgumentBuilder<CommandSourceStack, EntitySelector> playerBase = Commands.argument(PLAYER, EntityArgument.players());
-        RequiredArgumentBuilder<CommandSourceStack, Integer> amountArg = Commands.argument(AMOUNT, IntegerArgumentType.integer(1, BoostData.getBoostLimit()));
+        RequiredArgumentBuilder<CommandSourceStack, EntitySelector> playerBase = Commands.argument(PLAYER, CommandArgument._players());
+        RequiredArgumentBuilder<CommandSourceStack, Integer> amountArg = Commands.argument(AMOUNT, CommandArgument._int(1, BoostData.getBoostLimit()));
 
         // boost <players>
         playerBase.executes(BoostCommand::addBoostForPlayersDefault);
@@ -46,7 +46,7 @@ public class BoostCommand {
         // boost clear=
         clearCommand.executes(BoostCommand::clearAllBoost);
         // boost clear <players>
-        clearCommand.then(Commands.argument(PLAYER, EntityArgument.players())
+        clearCommand.then(Commands.argument(PLAYER, CommandArgument._players())
                 .executes(BoostCommand::clearPlayersBoost));
 
         boostCommand.then(clearCommand);
@@ -55,7 +55,7 @@ public class BoostCommand {
     }
 
     private static int addBoostForPlayersDefault(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        Collection<ServerPlayer> players = EntityArgument.getPlayers(context, PLAYER);
+        Collection<ServerPlayer> players = CommandArgument.getPlayers(context, PLAYER);
         if (players.isEmpty()) {
             throw EntityArgument.NO_PLAYERS_FOUND.create();
         }
@@ -68,8 +68,8 @@ public class BoostCommand {
     }
 
     private static int addBoostForPlayersWithAmount(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        Collection<ServerPlayer> players = EntityArgument.getPlayers(context, PLAYER);
-        int amount = IntegerArgumentType.getInteger(context, AMOUNT);
+        Collection<ServerPlayer> players = CommandArgument.getPlayers(context, PLAYER);
+        int amount = CommandArgument.getInteger(context, AMOUNT);
         if (players.isEmpty()) {
             throw EntityArgument.NO_PLAYERS_FOUND.create();
         }
@@ -88,7 +88,7 @@ public class BoostCommand {
     }
 
     private static int clearPlayersBoost(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        Collection<ServerPlayer> players = EntityArgument.getPlayers(context, PLAYER);
+        Collection<ServerPlayer> players = CommandArgument.getPlayers(context, PLAYER);
         if (players.isEmpty()) {
             throw EntityArgument.NO_PLAYERS_FOUND.create();
         }

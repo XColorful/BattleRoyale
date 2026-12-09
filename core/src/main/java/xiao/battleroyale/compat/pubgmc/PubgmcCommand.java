@@ -2,16 +2,12 @@ package xiao.battleroyale.compat.pubgmc;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.DoubleArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.coordinates.Vec2Argument;
-import net.minecraft.commands.arguments.coordinates.Vec3Argument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
@@ -22,6 +18,7 @@ import xiao.battleroyale.command.sub.LootCommand;
 import xiao.battleroyale.command.sub.ReloadCommand;
 import xiao.battleroyale.command.sub.TeamCommand;
 import xiao.battleroyale.data.io.TempDataManager;
+import xiao.battleroyale.api.minecraft.command.CommandArgument;
 
 import static xiao.battleroyale.api.data.TempDataTag.PUBGMC_COMMAND;
 import static xiao.battleroyale.api.data.TempDataTag.REGISTRY;
@@ -48,11 +45,11 @@ public class PubgmcCommand {
                         .executes(PubgmcCommand::initGame))
                 .then(Commands.literal(START)
                         .executes(PubgmcCommand::startGameWithoutMap)
-                        .then(Commands.argument(MAP_NAME, StringArgumentType.string())
+                        .then(Commands.argument(MAP_NAME, CommandArgument._string())
                                 .executes(PubgmcCommand::startGameWithMap)))
                 .then(Commands.literal(LOBBY)
-                        .then(Commands.argument(XYZ, Vec3Argument.vec3())
-                                .then(Commands.argument(RADIUS, DoubleArgumentType.doubleArg())
+                        .then(Commands.argument(XYZ, CommandArgument._vec3())
+                                .then(Commands.argument(RADIUS, CommandArgument._double())
                                         .executes(PubgmcCommand::setLobbyWithCoordsAndRadius))))
                 .then(Commands.literal(SELECT)
                         .then(Commands.literal(PUBGMC_BATTLEROYALE)
@@ -63,12 +60,12 @@ public class PubgmcCommand {
                         .executes(PubgmcCommand::reloadConfigs))
                 .then(Commands.literal(MAP)
                         .then(Commands.literal(CREATE)
-                                .then(Commands.argument(MAP_NAME, StringArgumentType.string())
+                                .then(Commands.argument(MAP_NAME, CommandArgument._string())
                                         .then(Commands.literal(CENTER)
-                                                .then(Commands.argument(XZ, Vec2Argument.vec2())
-                                                        .then(Commands.argument(SIDE, DoubleArgumentType.doubleArg())
+                                                .then(Commands.argument(XZ, CommandArgument._vec2())
+                                                        .then(Commands.argument(SIDE, CommandArgument._double())
                                                                 .executes(PubgmcCommand::createMap))))))
-                        .then(Commands.argument(MAP_NAME, StringArgumentType.string())
+                        .then(Commands.argument(MAP_NAME, CommandArgument._string())
                                 .then(Commands.literal(DELETE)
                                         .executes(PubgmcCommand::deleteMap))));
     }
@@ -93,8 +90,8 @@ public class PubgmcCommand {
     }
 
     private static int setLobbyWithCoordsAndRadius(CommandContext<CommandSourceStack> context) {
-        Vec3 coords = Vec3Argument.getVec3(context, XYZ);
-        double radius = DoubleArgumentType.getDouble(context, RADIUS);
+        Vec3 coords = CommandArgument.getVec3(context, XYZ);
+        double radius = CommandArgument.getDouble(context, RADIUS);
         if (BattleRoyale.getGameManager().getGameLobbyManager().setLobby(coords, radius)) {
             context.getSource().sendSuccess(() -> Component.translatable("commands.pubgmc.game.lobby.created"), false);
             BattleRoyale.LOGGER.info("Created lobby at {} (radius:{}) via pubgmc command", coords, radius);
@@ -125,10 +122,10 @@ public class PubgmcCommand {
 
     private static int createMap(CommandContext<CommandSourceStack> context) {
         CommandSourceStack source = context.getSource();
-        String mapName = StringArgumentType.getString(context, MAP_NAME);
-        Vec2 xzCoords = Vec2Argument.getVec2(context, XZ);
+        String mapName = CommandArgument.getString(context, MAP_NAME);
+        Vec2 xzCoords = CommandArgument.getVec2(context, XZ);
         Vec3 offset = new Vec3(xzCoords.x, 0, xzCoords.y);
-        double side = DoubleArgumentType.getDouble(context, SIDE);
+        double side = CommandArgument.getDouble(context, SIDE);
         if (BattleRoyale.getGameManager().setGlobalCenterOffset(offset)) {
             if (source.isPlayer()) {
                 source.sendSuccess(() -> Component.translatable("battleroyale.message.set_global_offset", String.format("%.2f", offset.x), String.format("%.2f", offset.y), String.format("%.2f", offset.z)).withStyle(ChatFormatting.GREEN), false);
