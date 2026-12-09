@@ -1,6 +1,7 @@
 package xiao.battleroyale.api.minecraft;
 
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.server.permissions.PermissionProviderCheck;
 import net.minecraft.server.permissions.PermissionSet;
 
 /**
@@ -14,7 +15,7 @@ public class CommandLevel {
         return xiao.battleroyale.api.minecraft.command.CommandLevel.hasPermission(sourceStack, level);
     }
 
-    public static Predicate<CommandSourceStack> hasPermission(int level) {
+    public static PermissionProviderCheck<CommandSourceStack> hasPermission(int level) {
         return xiao.battleroyale.api.minecraft.command.CommandLevel.hasPermission(level);
     }
 

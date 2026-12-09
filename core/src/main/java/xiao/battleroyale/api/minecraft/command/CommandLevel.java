@@ -1,12 +1,7 @@
 package xiao.battleroyale.api.minecraft.command;
 
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.server.permissions.LevelBasedPermissionSet;
-import net.minecraft.server.permissions.Permission;
-import net.minecraft.server.permissions.PermissionLevel;
-import net.minecraft.server.permissions.PermissionSet;
-
-import java.util.function.Predicate;
+import net.minecraft.server.permissions.*;
 
 public class CommandLevel {
 
@@ -30,16 +25,16 @@ public class CommandLevel {
      *     <li>[26.4, ) 返回 {@code PermissionProviderCheck<CommandSourceStack>}，裸 lambda 会让建图时的 {@code CommandBox#convertNodePermissionCheck} 抛 {@code Unsupported predicate}</li>
      * </ul>
      */
-    public static Predicate<CommandSourceStack> hasPermission(int level) {
+    public static PermissionProviderCheck<CommandSourceStack> hasPermission(int level) {
         // [1.20.1, 26.4)
-        return source -> hasPermission(source, level);
+//        return source -> hasPermission(source, level);
 
         // [26.4, )
-//        return new PermissionProviderCheck<>(
-//                new PermissionCheck.Require(
-//                        new Permission.HasCommandLevel(PermissionLevel.byId(level))
-//                )
-//        );
+        return new PermissionProviderCheck<>(
+                new PermissionCheck.Require(
+                        new Permission.HasCommandLevel(PermissionLevel.byId(level))
+                )
+        );
     }
 
     /**
