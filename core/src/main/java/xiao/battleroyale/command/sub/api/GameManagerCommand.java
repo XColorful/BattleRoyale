@@ -1,20 +1,14 @@
 package xiao.battleroyale.command.sub.api;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.NbtPathArgument;
-import net.minecraft.commands.arguments.IdentifierArgument;
+import net.minecraft.commands.arguments.coordinates.Coordinates;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.Identifier;
-import net.minecraft.commands.arguments.coordinates.RotationArgument;
-import net.minecraft.commands.arguments.coordinates.Vec3Argument;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -27,6 +21,7 @@ import xiao.battleroyale.api.game.*;
 import xiao.battleroyale.common.game.team.GamePlayer;
 import xiao.battleroyale.common.game.team.GameTeam;
 import xiao.battleroyale.util.NBTUtils;
+import xiao.battleroyale.api.minecraft.command.CommandArgument;
 
 import static xiao.battleroyale.command.CommandArg.*;
 
@@ -38,8 +33,8 @@ public class GameManagerCommand {
                 .then(Commands.literal(GET_GAME_TIME).executes(GameManagerCommand::getGameTime))
                 .then(Commands.literal(IS_IN_GAME).executes(GameManagerCommand::isInGame))
                 .then(Commands.literal(GET_GLOBAL_CENTER_OFFSET)
-                        .then(Commands.argument(RESOURCE_LOCATION, IdentifierArgument.id())
-                                .then(Commands.argument(STORAGE_PATH, NbtPathArgument.nbtPath())
+                        .then(Commands.argument(RESOURCE_LOCATION, CommandArgument._location())
+                                .then(Commands.argument(STORAGE_PATH, CommandArgument._nbtPath())
                                         .executes(GameManagerCommand::getGlobalCenterOffset)
                                 )
                         )
@@ -51,17 +46,17 @@ public class GameManagerCommand {
                 .then(Commands.literal(GET_REMAIN_RESTART_TIME).executes(GameManagerCommand::getRemainRestartTime))
                 // IGameFunc
                 .then(Commands.literal(SEND_GAME_SPECTATE_MESSAGE)
-                        .then(Commands.argument(PLAYER, EntityArgument.player())
+                        .then(Commands.argument(PLAYER, CommandArgument._player())
                                 .executes(GameManagerCommand::sendGameSpectateMessage))
                 )
                 .then(Commands.literal(FINISH_GAME)
-                        .then(Commands.argument(HAS_WINNER, BoolArgumentType.bool())
+                        .then(Commands.argument(HAS_WINNER, CommandArgument._bool())
                                 .executes(GameManagerCommand::finishGame)))
                 .then(Commands.literal(ADD_GAME_TIME_AND_TICK).executes(GameManagerCommand::addGameTimeAndTick))
                 // IGameStatusSetter
                 .then(Commands.literal(ADD_FINISH_CHECK_AFTER_DEATH_EVENT).executes(GameManagerCommand::addFinishCheckAfterDeathEvent))
                 .then(Commands.literal(SET_HAS_WINNER)
-                        .then(Commands.argument(HAS_WINNER, BoolArgumentType.bool())
+                        .then(Commands.argument(HAS_WINNER, CommandArgument._bool())
                                 .executes(GameManagerCommand::setHasWinner)
                         )
                 )
@@ -69,18 +64,18 @@ public class GameManagerCommand {
                 .then(Commands.literal(CLEAR_WINNER_GAME_TEAMS).executes(GameManagerCommand::clearWinnerGameTeams))
                 .then(Commands.literal(ADD_WINNER_GAME_PLAYER)
                         .then(Commands.literal(BY_PLAYER)
-                                .then(Commands.argument(PLAYER, EntityArgument.entity())
-                                        .then(Commands.argument(WITH_MEMBERS, BoolArgumentType.bool())
-                                                .then(Commands.argument(WITH_TEAM, BoolArgumentType.bool())
+                                .then(Commands.argument(PLAYER, CommandArgument._entity())
+                                        .then(Commands.argument(WITH_MEMBERS, CommandArgument._bool())
+                                                .then(Commands.argument(WITH_TEAM, CommandArgument._bool())
                                                         .executes(GameManagerCommand::addWinnerGamePlayerByPlayer)
                                                 )
                                         )
                                 )
                         )
                         .then(Commands.literal(BY_ID)
-                                .then(Commands.argument(ID, IntegerArgumentType.integer(0))
-                                        .then(Commands.argument(WITH_MEMBERS, BoolArgumentType.bool())
-                                                .then(Commands.argument(WITH_TEAM, BoolArgumentType.bool())
+                                .then(Commands.argument(ID, CommandArgument._int(0))
+                                        .then(Commands.argument(WITH_MEMBERS, CommandArgument._bool())
+                                                .then(Commands.argument(WITH_TEAM, CommandArgument._bool())
                                                         .executes(GameManagerCommand::addWinnerGamePlayerById)
                                                 )
                                         )
@@ -89,22 +84,22 @@ public class GameManagerCommand {
                 )
                 .then(Commands.literal(ADD_WINNER_GAME_TEAM)
                         .then(Commands.literal(BY_PLAYER)
-                                .then(Commands.argument(PLAYER, EntityArgument.entity())
-                                        .then(Commands.argument(WITH_MEMBERS, BoolArgumentType.bool())
+                                .then(Commands.argument(PLAYER, CommandArgument._entity())
+                                        .then(Commands.argument(WITH_MEMBERS, CommandArgument._bool())
                                                 .executes(GameManagerCommand::addWinnerGameTeamByPlayer)
                                         )
                                 )
                         )
                         .then(Commands.literal(BY_ID)
-                                .then(Commands.argument(ID, IntegerArgumentType.integer(0))
-                                        .then(Commands.argument(WITH_MEMBERS, BoolArgumentType.bool())
+                                .then(Commands.argument(ID, CommandArgument._int(0))
+                                        .then(Commands.argument(WITH_MEMBERS, CommandArgument._bool())
                                                 .executes(GameManagerCommand::addWinnerGameTeamById)
                                         )
                                 )
                         )
                 )
                 .then(Commands.literal(SET_REMAIN_RESTART_TIME)
-                        .then(Commands.argument(TIME, IntegerArgumentType.integer(0))
+                        .then(Commands.argument(TIME, CommandArgument._int(0))
                                 .executes(GameManagerCommand::setRemainRestartTime)
                         )
                 )
@@ -115,10 +110,10 @@ public class GameManagerCommand {
                 .then(Commands.literal(GET_BOT_CONFIG_ID).executes(GameManagerCommand::getBotConfigId))
                 // IGameSaveTeleporter
                 .then(Commands.literal(SAVE_TELEPORT)
-                        .then(Commands.argument(PLAYER, EntityArgument.entity())
-                                .then(Commands.argument(POS, Vec3Argument.vec3())
+                        .then(Commands.argument(PLAYER, CommandArgument._entity())
+                                .then(Commands.argument(POS, CommandArgument._vec3())
                                         .executes(GameManagerCommand::safeTeleport)
-                                        .then(Commands.argument(ROTATION, RotationArgument.rotation())
+                                        .then(Commands.argument(ROTATION, CommandArgument._rotation())
                                                 .executes(GameManagerCommand::safeTeleportFull)
                                         )
                                 )
@@ -137,10 +132,10 @@ public class GameManagerCommand {
         return gameManager.isInGame() ? Command.SINGLE_SUCCESS : 0;
     }
     private static int getGlobalCenterOffset(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        Identifier storageId = IdentifierArgument.getId(context, RESOURCE_LOCATION);
+        var storageId = CommandArgument.getLocation(context, RESOURCE_LOCATION);
         CommandStorage storage = context.getSource().getServer().getCommandStorage();
         CompoundTag compoundtag = storage.get(storageId);
-        NbtPathArgument.NbtPath path = NbtPathArgument.getPath(context, STORAGE_PATH);
+        NbtPathArgument.NbtPath path = CommandArgument.getNbtPath(context, STORAGE_PATH);
         path.getOrCreate(compoundtag, CompoundTag::new);
         path.set(compoundtag, NBTUtils.buildVec3Nbt(BattleRoyale.getGameManager().getGlobalCenterOffset()));
         storage.set(storageId, compoundtag);
@@ -171,13 +166,13 @@ public class GameManagerCommand {
 
     private static int sendGameSpectateMessage(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         IGameFunc gameManager = BattleRoyale.getGameManager();
-        ServerPlayer player = EntityArgument.getPlayer(context, PLAYER);
+        ServerPlayer player = CommandArgument.getPlayer(context, PLAYER);
         gameManager.sendGameSpectateMessage(player);
         return Command.SINGLE_SUCCESS;
     }
     private static int finishGame(CommandContext<CommandSourceStack> context) {
         IGameFunc gameManager = BattleRoyale.getGameManager();
-        boolean hasWinner = BoolArgumentType.getBool(context, HAS_WINNER);
+        boolean hasWinner = CommandArgument.getBool(context, HAS_WINNER);
         gameManager.finishGame(hasWinner);
         return Command.SINGLE_SUCCESS;
     }
@@ -195,7 +190,7 @@ public class GameManagerCommand {
     }
     private static int setHasWinner(CommandContext<CommandSourceStack> context) {
         IGameStatusSetter gameManager = BattleRoyale.getGameManager();
-        boolean hasWinner = BoolArgumentType.getBool(context, HAS_WINNER);
+        boolean hasWinner = CommandArgument.getBool(context, HAS_WINNER);
         return gameManager.setHasWinner(hasWinner) ? Command.SINGLE_SUCCESS : 0;
     }
     private static int clearWinnerGamePlayers(CommandContext<CommandSourceStack> context) {
@@ -207,21 +202,21 @@ public class GameManagerCommand {
         return gameManager.clearWinnerGameTeams() ? Command.SINGLE_SUCCESS : 0;
     }
     private static int addWinnerGamePlayerByPlayer(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        Entity player = EntityArgument.getEntity(context, PLAYER);
+        Entity player = CommandArgument.getEntity(context, PLAYER);
         IGameManager gameManager = BattleRoyale.getGameManager();
         @Nullable GamePlayer gamePlayer = gameManager.getTeamManager().getGamePlayerByUUID(player.getUUID());
         if (gamePlayer == null) return 0;
-        boolean withMembers = BoolArgumentType.getBool(context, WITH_MEMBERS);
-        boolean withTeam = BoolArgumentType.getBool(context, WITH_TEAM);
+        boolean withMembers = CommandArgument.getBool(context, WITH_MEMBERS);
+        boolean withTeam = CommandArgument.getBool(context, WITH_TEAM);
         return addWinnerGamePlayerByGamePlayer(gameManager, gamePlayer, withMembers, withTeam);
     }
     private static int addWinnerGamePlayerById(CommandContext<CommandSourceStack> context) {
-        int playerId = IntegerArgumentType.getInteger(context, ID);
+        int playerId = CommandArgument.getInteger(context, ID);
         IGameManager gameManager = BattleRoyale.getGameManager();
         @Nullable GamePlayer gamePlayer = gameManager.getTeamManager().getGamePlayerBySingleId(playerId);
         if (gamePlayer == null) return 0;
-        boolean withMembers = BoolArgumentType.getBool(context, WITH_MEMBERS);
-        boolean withTeam = BoolArgumentType.getBool(context, WITH_TEAM);
+        boolean withMembers = CommandArgument.getBool(context, WITH_MEMBERS);
+        boolean withTeam = CommandArgument.getBool(context, WITH_TEAM);
         return addWinnerGamePlayerByGamePlayer(gameManager, gamePlayer, withMembers, withTeam);
     }
     private static int addWinnerGamePlayerByGamePlayer(IGameStatusSetter gameManager, GamePlayer gamePlayer, boolean withMembers, boolean withTeam) {
@@ -244,19 +239,19 @@ public class GameManagerCommand {
         return cnt;
     }
     private static int addWinnerGameTeamByPlayer(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        Entity player = EntityArgument.getEntity(context, PLAYER);
+        Entity player = CommandArgument.getEntity(context, PLAYER);
         IGameManager gameManager = BattleRoyale.getGameManager();
         @Nullable GamePlayer gamePlayer = gameManager.getTeamManager().getGamePlayerByUUID(player.getUUID());
         if (gamePlayer == null) return 0;
-        boolean withMembers = BoolArgumentType.getBool(context, WITH_MEMBERS);
+        boolean withMembers = CommandArgument.getBool(context, WITH_MEMBERS);
         return addWinnerGameTeamByGameTeam(gameManager, gamePlayer.getTeam(), withMembers);
     }
     private static int addWinnerGameTeamById(CommandContext<CommandSourceStack> context) {
-        int teamId = IntegerArgumentType.getInteger(context, ID);
+        int teamId = CommandArgument.getInteger(context, ID);
         IGameManager gameManager = BattleRoyale.getGameManager();
         @Nullable GameTeam gameTeam = gameManager.getTeamManager().getGameTeamById(teamId);
         if (gameTeam == null) return 0;
-        boolean withMembers = BoolArgumentType.getBool(context, WITH_MEMBERS);
+        boolean withMembers = CommandArgument.getBool(context, WITH_MEMBERS);
         return addWinnerGameTeamByGameTeam(gameManager, gameTeam, withMembers);
     }
     private static int addWinnerGameTeamByGameTeam(IGameStatusSetter gameManager, GameTeam gameTeam, boolean withMembers) {
@@ -273,7 +268,7 @@ public class GameManagerCommand {
     }
     private static int setRemainRestartTime(CommandContext<CommandSourceStack> context) {
         IGameStatusSetter gameManager = BattleRoyale.getGameManager();
-        int remainTime = IntegerArgumentType.getInteger(context, TIME);
+        int remainTime = CommandArgument.getInteger(context, TIME);
         return gameManager.setRemainRestartTime(remainTime) ? Command.SINGLE_SUCCESS : 0;
     }
 
@@ -299,25 +294,25 @@ public class GameManagerCommand {
     // --------IGameSaveTeleport--------
 
     private static int safeTeleport(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        Entity entity = EntityArgument.getEntity(context, PLAYER);
+        Entity entity = CommandArgument.getEntity(context, PLAYER);
         if (!(entity instanceof LivingEntity livingEntity)) return 0;
         IGameManager gameManager = BattleRoyale.getGameManager();
         gameManager.safeTeleport(livingEntity,
-                Vec3Argument.getVec3(context, POS)
+                CommandArgument.getVec3(context, POS)
         );
         return Command.SINGLE_SUCCESS;
     }
     private static int safeTeleportFull(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        Entity entity = EntityArgument.getEntity(context, PLAYER);
+        Entity entity = CommandArgument.getEntity(context, PLAYER);
         if (!(entity instanceof LivingEntity livingEntity)) return 0;
         IGameManager gameManager = BattleRoyale.getGameManager();
         @Nullable ServerLevel serverLevel = gameManager.getServerLevel();
         if (serverLevel == null) return -1;
-        Vec2 rotation = RotationArgument.getRotation(context, ROTATION)
+        Vec2 rotation = CommandArgument.getRotation(context, ROTATION)
                 .getRotation(context.getSource());
         gameManager.safeTeleport(livingEntity,
                 serverLevel,
-                Vec3Argument.getVec3(context, POS),
+                CommandArgument.getVec3(context, POS),
                 rotation.x,
                 rotation.y
         );
