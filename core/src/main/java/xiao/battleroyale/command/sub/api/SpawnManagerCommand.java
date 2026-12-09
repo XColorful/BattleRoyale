@@ -10,16 +10,14 @@ import org.jetbrains.annotations.Nullable;
 import xiao.battleroyale.BattleRoyale;
 import xiao.battleroyale.api.game.IGameMainManager;
 import xiao.battleroyale.api.game.team.IGameTeamReadApi;
-import xiao.battleroyale.common.game.team.GamePlayer;
 import xiao.battleroyale.api.minecraft.command.CommandArgument;
+import xiao.battleroyale.common.game.team.GamePlayer;
 
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-import static xiao.battleroyale.command.CommandArg.SPAWN_MANAGER;
-import static xiao.battleroyale.command.CommandArg.RESPAWN;
-import static xiao.battleroyale.command.CommandArg.PLAYER;
+import static xiao.battleroyale.command.CommandArg.*;
 
 public class SpawnManagerCommand {
 
