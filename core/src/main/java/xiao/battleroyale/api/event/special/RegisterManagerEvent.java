@@ -12,7 +12,7 @@ import xiao.battleroyale.api.event.CustomEvent;
 import xiao.battleroyale.api.event.CustomEventType;
 import xiao.battleroyale.api.event.ICustomEvent;
 import xiao.battleroyale.api.event.ICustomEventHandler;
-import xiao.battleroyale.api.minecraft.CommandLevel;
+import xiao.battleroyale.api.minecraft.command.CommandLevel;
 import xiao.battleroyale.event.EventDispatcher;
 import xiao.battleroyale.util.CommandUtils;
 import xiao.battleroyale.util.StringUtils;
