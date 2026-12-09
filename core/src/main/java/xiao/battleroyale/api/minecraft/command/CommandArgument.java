@@ -413,6 +413,14 @@ public class CommandArgument {
         return ParticleArgument.getParticle(context, name);
     }
 
+    /**
+     * 如需左值建议用 {@code var}
+     * <ul>
+     *     <li>[1.20.1, 1.21.11) {@code net.minecraft.advancements.critereon.MinMaxBounds}</li>
+     *     <li>[1.21.11, 26.2) {@code net.minecraft.advancements.criterion.MinMaxBounds}</li>
+     *     <li>[26.2, ) {@code net.minecraft.advancements.predicates.MinMaxBounds}</li>
+     * </ul>
+     */
     public static MinMaxBounds.Ints getIntRange(CommandContext<CommandSourceStack> context, String name) {
         return RangeArgument.Ints.getRange(context, name);
     }
