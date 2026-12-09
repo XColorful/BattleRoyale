@@ -5,13 +5,13 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.world.entity.Entity;
 import org.jetbrains.annotations.Nullable;
 import xiao.battleroyale.BattleRoyale;
 import xiao.battleroyale.api.game.IGameMainManager;
 import xiao.battleroyale.api.game.team.IGameTeamReadApi;
 import xiao.battleroyale.common.game.team.GamePlayer;
+import xiao.battleroyale.api.minecraft.command.CommandArgument;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -27,7 +27,7 @@ public class SpawnManagerCommand {
         return Commands.literal(SPAWN_MANAGER)
                 // ISpawnManager
                 .then(Commands.literal(RESPAWN)
-                        .then(Commands.argument(PLAYER, EntityArgument.entities())
+                        .then(Commands.argument(PLAYER, CommandArgument._entities())
                                 .executes(SpawnManagerCommand::respawn)
                         )
                 );
@@ -38,7 +38,7 @@ public class SpawnManagerCommand {
     private static int respawn(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         IGameMainManager gameManager = BattleRoyale.getGameManager();
         IGameTeamReadApi teamManager = gameManager.getTeamManager();
-        Collection<? extends Entity> entities = EntityArgument.getEntities(context, PLAYER);
+        Collection<? extends Entity> entities = CommandArgument.getEntities(context, PLAYER);
         if (entities.isEmpty()) return 0;
         List<GamePlayer> respawnGamePlayers = new ArrayList<>();
         for (Entity entity : entities) {

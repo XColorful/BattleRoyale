@@ -2,8 +2,6 @@ package xiao.battleroyale.command.sub.api;
 
 import com.google.common.base.Function;
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -11,9 +9,7 @@ import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
-import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.NbtPathArgument;
-import net.minecraft.commands.arguments.IdentifierArgument;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.IntArrayTag;
 import net.minecraft.nbt.ListTag;
@@ -29,6 +25,7 @@ import xiao.battleroyale.api.game.team.IGameTeamReadApi;
 import xiao.battleroyale.api.game.team.ITeamManager;
 import xiao.battleroyale.common.game.team.GamePlayer;
 import xiao.battleroyale.common.game.team.GameTeam;
+import xiao.battleroyale.api.minecraft.command.CommandArgument;
 
 import java.util.List;
 
@@ -45,22 +42,22 @@ public class TeamManagerCommand {
                 // IGameTeamReadApi
                 .then(Commands.literal(GET_PLAYER_LIMIT).executes(TeamManagerCommand::getPlayerLimit))
                 .then(Commands.literal(GET_GAME_PLAYER_ID)
-                        .then(Commands.argument(PLAYER, EntityArgument.entity())
+                        .then(Commands.argument(PLAYER, CommandArgument._entity())
                                 .executes(TeamManagerCommand::getGamePlayerId)
                         )
                 )
                 .then(Commands.literal(GET_GAME_PLAYER)
-                        .then(Commands.argument(RESOURCE_LOCATION, IdentifierArgument.id())
-                                .then(Commands.argument(STORAGE_PATH, NbtPathArgument.nbtPath())
-                                        .then(Commands.argument(DETAIL_LEVEL, IntegerArgumentType.integer(0))
+                        .then(Commands.argument(RESOURCE_LOCATION, CommandArgument._location())
+                                .then(Commands.argument(STORAGE_PATH, CommandArgument._nbtPath())
+                                        .then(Commands.argument(DETAIL_LEVEL, CommandArgument._int(0))
                                                 .suggests(DETAIL_LEVEL_SUGGESTS)
                                                 .then(Commands.literal(BY_PLAYER)
-                                                        .then(Commands.argument(PLAYER, EntityArgument.entity())
+                                                        .then(Commands.argument(PLAYER, CommandArgument._entity())
                                                                 .executes(TeamManagerCommand::getGamePlayerByPlayer)
                                                         )
                                                 )
                                                 .then(Commands.literal(BY_ID)
-                                                        .then(Commands.argument(ID, IntegerArgumentType.integer(0))
+                                                        .then(Commands.argument(ID, CommandArgument._int(0))
                                                                 .executes(TeamManagerCommand::getGamePlayerByGamePlayerId)
                                                         )
                                                 )
@@ -69,35 +66,35 @@ public class TeamManagerCommand {
                         )
                 )
                 .then(Commands.literal(HAS_STANDING_GAMEPLAYER)
-                        .then(Commands.argument(PLAYER, EntityArgument.entity())
+                        .then(Commands.argument(PLAYER, CommandArgument._entity())
                                 .executes(TeamManagerCommand::hasStandingGamePlayer)
                         )
                 )
                 .then(Commands.literal(ONLY_REMAIN_BOT_TEAM).executes(TeamManagerCommand::onlyRemainBotTeam))
                 .then(Commands.literal(GET_GAME_TEAM_ID)
                         .then(Commands.literal(BY_PLAYER)
-                                .then(Commands.argument(PLAYER, EntityArgument.entity())
+                                .then(Commands.argument(PLAYER, CommandArgument._entity())
                                         .executes(TeamManagerCommand::getGameTeamIdByPlayer)
                                 )
                         )
                         .then(Commands.literal(BY_ID)
-                                .then(Commands.argument(ID, IntegerArgumentType.integer(0))
+                                .then(Commands.argument(ID, CommandArgument._int(0))
                                         .executes(TeamManagerCommand::getGameTeamIdByGamePlayerId)
                                 )
                         )
                 )
                 .then(Commands.literal(GET_GAME_TEAM)
-                        .then(Commands.argument(RESOURCE_LOCATION, IdentifierArgument.id())
-                                .then(Commands.argument(STORAGE_PATH, NbtPathArgument.nbtPath())
-                                        .then(Commands.argument(DETAIL_LEVEL, IntegerArgumentType.integer(0))
+                        .then(Commands.argument(RESOURCE_LOCATION, CommandArgument._location())
+                                .then(Commands.argument(STORAGE_PATH, CommandArgument._nbtPath())
+                                        .then(Commands.argument(DETAIL_LEVEL, CommandArgument._int(0))
                                                 .suggests(DETAIL_LEVEL_SUGGESTS)
                                                 .then(Commands.literal(BY_PLAYER)
-                                                        .then(Commands.argument(PLAYER, EntityArgument.entity())
+                                                        .then(Commands.argument(PLAYER, CommandArgument._entity())
                                                                 .executes(TeamManagerCommand::getGameTeamByPlayer)
                                                         )
                                                 )
                                                 .then(Commands.literal(BY_ID)
-                                                        .then(Commands.argument(ID, IntegerArgumentType.integer(0))
+                                                        .then(Commands.argument(ID, CommandArgument._int(0))
                                                                 .executes(TeamManagerCommand::getGameTeamByGameTeamId)
                                                         )
                                                 )
@@ -107,9 +104,9 @@ public class TeamManagerCommand {
                 )
                 .then(Commands.literal(GET_GAME_PLAYERS_TOTAL).executes(TeamManagerCommand::getGamePlayersTotal))
                 .then(Commands.literal(GET_GAME_PLAYERS)
-                        .then(Commands.argument(RESOURCE_LOCATION, IdentifierArgument.id())
-                                .then(Commands.argument(STORAGE_PATH, NbtPathArgument.nbtPath())
-                                        .then(Commands.argument(DETAIL_LEVEL, IntegerArgumentType.integer(0))
+                        .then(Commands.argument(RESOURCE_LOCATION, CommandArgument._location())
+                                .then(Commands.argument(STORAGE_PATH, CommandArgument._nbtPath())
+                                        .then(Commands.argument(DETAIL_LEVEL, CommandArgument._int(0))
                                                 .suggests(DETAIL_LEVEL_SUGGESTS)
                                                 .executes(TeamManagerCommand::getGamePlayers)
                                         )
@@ -118,9 +115,9 @@ public class TeamManagerCommand {
                 )
                 .then(Commands.literal(GET_GAME_TEAMS_TOTAL).executes(TeamManagerCommand::getGameTeamsTotal))
                 .then(Commands.literal(GET_GAME_TEAMS)
-                        .then(Commands.argument(RESOURCE_LOCATION, IdentifierArgument.id())
-                                .then(Commands.argument(STORAGE_PATH, NbtPathArgument.nbtPath())
-                                        .then(Commands.argument(DETAIL_LEVEL, IntegerArgumentType.integer(0))
+                        .then(Commands.argument(RESOURCE_LOCATION, CommandArgument._location())
+                                .then(Commands.argument(STORAGE_PATH, CommandArgument._nbtPath())
+                                        .then(Commands.argument(DETAIL_LEVEL, CommandArgument._int(0))
                                                 .suggests(DETAIL_LEVEL_SUGGESTS)
                                                 .executes(TeamManagerCommand::getGameTeams)
                                         )
@@ -129,9 +126,9 @@ public class TeamManagerCommand {
                 )
                 .then(Commands.literal(GET_STANDING_GAME_PLAYERS_TOTAL).executes(TeamManagerCommand::getStandingGamePlayersTotal))
                 .then(Commands.literal(GET_STANDING_GAME_PLAYERS)
-                        .then(Commands.argument(RESOURCE_LOCATION, IdentifierArgument.id())
-                                .then(Commands.argument(STORAGE_PATH, NbtPathArgument.nbtPath())
-                                        .then(Commands.argument(DETAIL_LEVEL, IntegerArgumentType.integer(0))
+                        .then(Commands.argument(RESOURCE_LOCATION, CommandArgument._location())
+                                .then(Commands.argument(STORAGE_PATH, CommandArgument._nbtPath())
+                                        .then(Commands.argument(DETAIL_LEVEL, CommandArgument._int(0))
                                                 .suggests(DETAIL_LEVEL_SUGGESTS)
                                                 .executes(TeamManagerCommand::getStandingGamePlayers)
                                         )
@@ -140,9 +137,9 @@ public class TeamManagerCommand {
                 )
                 .then(Commands.literal(GET_STANDING_GAME_TEAMS_TOTAL).executes(TeamManagerCommand::getStandingGameTeamsTotal))
                 .then(Commands.literal(GET_STANDING_GAME_TEAMS)
-                        .then(Commands.argument(RESOURCE_LOCATION, IdentifierArgument.id())
-                                .then(Commands.argument(STORAGE_PATH, NbtPathArgument.nbtPath())
-                                        .then(Commands.argument(DETAIL_LEVEL, IntegerArgumentType.integer(0))
+                        .then(Commands.argument(RESOURCE_LOCATION, CommandArgument._location())
+                                .then(Commands.argument(STORAGE_PATH, CommandArgument._nbtPath())
+                                        .then(Commands.argument(DETAIL_LEVEL, CommandArgument._int(0))
                                                 .suggests(DETAIL_LEVEL_SUGGESTS)
                                                 .executes(TeamManagerCommand::getStandingGameTeams)
                                         )
@@ -155,45 +152,45 @@ public class TeamManagerCommand {
                 // ITeamManagement
                 .then(Commands.literal(FORCE_ELIMINATE_PLAYER_SILENCE)
                         .then(Commands.literal(BY_PLAYER)
-                                .then(Commands.argument(PLAYER, EntityArgument.entity())
+                                .then(Commands.argument(PLAYER, CommandArgument._entity())
                                         .executes(TeamManagerCommand::forceEliminatePlayerSilenceByPlayer)
                                 )
                         )
                         .then(Commands.literal(BY_ID)
-                                .then(Commands.argument(ID, IntegerArgumentType.integer(0))
+                                .then(Commands.argument(ID, CommandArgument._int(0))
                                         .executes(TeamManagerCommand::forceEliminatePlayerSilenceByGamePlayerId)
                                 )
                         )
                 )
                 .then(Commands.literal(FORCE_ELIMINATE_PLAYER_FROM_TEAM)
-                        .then(Commands.argument(PLAYER, EntityArgument.entity())
+                        .then(Commands.argument(PLAYER, CommandArgument._entity())
                                 .executes(TeamManagerCommand::forceEliminatePlayerFromTeam)
                         )
                 )
                 // ITeamPreManagement
                 .then(Commands.literal(FORCE_JOIN_TEAM)
-                        .then(Commands.argument(PLAYER, EntityArgument.entity())
+                        .then(Commands.argument(PLAYER, CommandArgument._entity())
                                 .executes(TeamManagerCommand::forceJoinTeam)
-                                .then(Commands.argument(ID, IntegerArgumentType.integer(0))
+                                .then(Commands.argument(ID, CommandArgument._int(0))
                                         .executes(TeamManagerCommand::forceJoinSpecificTeam)
                                 )
                         )
                 )
                 .then(Commands.literal(REMOVE_PLAYER_FROM_TEAM)
                         .then(Commands.literal(BY_PLAYER)
-                                .then(Commands.argument(PLAYER, EntityArgument.entity())
+                                .then(Commands.argument(PLAYER, CommandArgument._entity())
                                         .executes(TeamManagerCommand::removePlayerFromTeamByPlayer)
                                 )
                         )
                         .then(Commands.literal(BY_ID)
-                                .then(Commands.argument(ID, IntegerArgumentType.integer(0))
+                                .then(Commands.argument(ID, CommandArgument._int(0))
                                         .executes(TeamManagerCommand::removePlayerFromTeamByGamePlayerId)
                                 )
                         )
                 )
                 // ITeamNotification
                 .then(Commands.literal(SEND_PLAYER_TEAM_ID)
-                        .then(Commands.argument(PLAYER, EntityArgument.entity())
+                        .then(Commands.argument(PLAYER, CommandArgument._entity())
                                 .executes(TeamManagerCommand::sendPlayerTeamId)
                         )
                 )
@@ -229,26 +226,26 @@ public class TeamManagerCommand {
         return BattleRoyale.getGameManager().getTeamManager().getPlayerLimit();
     }
     private static int getGamePlayerId(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        Entity player = EntityArgument.getEntity(context, PLAYER);
+        Entity player = CommandArgument.getEntity(context, PLAYER);
         @Nullable GamePlayer gamePlayer = BattleRoyale.getGameManager().getTeamManager().getGamePlayerByUUID(player.getUUID());
         if (gamePlayer == null) return 0;
         return gamePlayer.getGameSingleId();
     }
     private static int getGamePlayerByPlayer(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        Entity player = EntityArgument.getEntity(context, PLAYER);
+        Entity player = CommandArgument.getEntity(context, PLAYER);
         @Nullable GamePlayer gamePlayer = BattleRoyale.getGameManager().getTeamManager().getGamePlayerByUUID(player.getUUID());
         if (gamePlayer == null) return 0;
         return getGamePlayerByGamePlayer(context, gamePlayer,
-                IdentifierArgument.getId(context, RESOURCE_LOCATION),
-                IntegerArgumentType.getInteger(context, DETAIL_LEVEL));
+                CommandArgument.getLocation(context, RESOURCE_LOCATION),
+                CommandArgument.getInteger(context, DETAIL_LEVEL));
     }
     private static int getGamePlayerByGamePlayerId(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        int playerId = IntegerArgumentType.getInteger(context, ID);
+        int playerId = CommandArgument.getInteger(context, ID);
         @Nullable GamePlayer gamePlayer = BattleRoyale.getGameManager().getTeamManager().getGamePlayerBySingleId(playerId);
         if (gamePlayer == null) return 0;
         return getGamePlayerByGamePlayer(context, gamePlayer,
-                IdentifierArgument.getId(context, RESOURCE_LOCATION),
-                IntegerArgumentType.getInteger(context, DETAIL_LEVEL));
+                CommandArgument.getLocation(context, RESOURCE_LOCATION),
+                CommandArgument.getInteger(context, DETAIL_LEVEL));
     }
     private static int getGamePlayerByGamePlayer(CommandContext<CommandSourceStack> context, GamePlayer gamePlayer, Identifier storageId, int detailLevel) throws CommandSyntaxException {
         CompoundTag gamePlayerTag = detailLevel <= 0
@@ -260,14 +257,14 @@ public class TeamManagerCommand {
         };
         CommandStorage storage = context.getSource().getServer().getCommandStorage();
         CompoundTag compoundtag = storage.get(storageId);
-        NbtPathArgument.NbtPath path = NbtPathArgument.getPath(context, STORAGE_PATH);
+        NbtPathArgument.NbtPath path = CommandArgument.getNbtPath(context, STORAGE_PATH);
         path.getOrCreate(compoundtag, CompoundTag::new);
         path.set(compoundtag, gamePlayerTag);
         storage.set(storageId, compoundtag);
         return Command.SINGLE_SUCCESS;
     }
     private static int hasStandingGamePlayer(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        Entity entity = EntityArgument.getEntity(context, PLAYER);
+        Entity entity = CommandArgument.getEntity(context, PLAYER);
         IGameTeamReadApi teamManager = BattleRoyale.getGameManager().getTeamManager();
         return teamManager.hasStandingGamePlayer(entity.getUUID()) ? Command.SINGLE_SUCCESS : 0;
     }
@@ -275,32 +272,32 @@ public class TeamManagerCommand {
         return BattleRoyale.getGameManager().getTeamManager().onlyRemainBotTeam() ? Command.SINGLE_SUCCESS : 0;
     }
     private static int getGameTeamIdByPlayer(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        Entity player = EntityArgument.getEntity(context, PLAYER);
+        Entity player = CommandArgument.getEntity(context, PLAYER);
         @Nullable GamePlayer gamePlayer = BattleRoyale.getGameManager().getTeamManager().getGamePlayerByUUID(player.getUUID());
         if (gamePlayer == null) return 0;
         return gamePlayer.getGameTeamId();
     }
     private static int getGameTeamIdByGamePlayerId(CommandContext<CommandSourceStack> context) {
-        int playerId = IntegerArgumentType.getInteger(context, ID);
+        int playerId = CommandArgument.getInteger(context, ID);
         @Nullable GamePlayer gamePlayer = BattleRoyale.getGameManager().getTeamManager().getGamePlayerBySingleId(playerId);
         if (gamePlayer == null) return 0;
         return gamePlayer.getGameTeamId();
     }
     private static int getGameTeamByPlayer(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        Entity player = EntityArgument.getEntity(context, PLAYER);
+        Entity player = CommandArgument.getEntity(context, PLAYER);
         @Nullable GamePlayer gamePlayer = BattleRoyale.getGameManager().getTeamManager().getGamePlayerByUUID(player.getUUID());
         if (gamePlayer == null) return 0;
         return getGameTeamByGameTeam(context, gamePlayer.getTeam(),
-                IdentifierArgument.getId(context, RESOURCE_LOCATION),
-                IntegerArgumentType.getInteger(context, DETAIL_LEVEL));
+                CommandArgument.getLocation(context, RESOURCE_LOCATION),
+                CommandArgument.getInteger(context, DETAIL_LEVEL));
     }
     private static int getGameTeamByGameTeamId(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        int teamId = IntegerArgumentType.getInteger(context, ID);
+        int teamId = CommandArgument.getInteger(context, ID);
         @Nullable GameTeam gameTeam = BattleRoyale.getGameManager().getTeamManager().getGameTeamById(teamId);
         if (gameTeam == null) return 0;
         return getGameTeamByGameTeam(context, gameTeam,
-                IdentifierArgument.getId(context, RESOURCE_LOCATION),
-                IntegerArgumentType.getInteger(context, DETAIL_LEVEL));
+                CommandArgument.getLocation(context, RESOURCE_LOCATION),
+                CommandArgument.getInteger(context, DETAIL_LEVEL));
     }
     private static int getGameTeamByGameTeam(CommandContext<CommandSourceStack> context, GameTeam gameTeam, Identifier storageId, int detailLevel) throws CommandSyntaxException {
         CompoundTag gameTeamTag = detailLevel <= 0
@@ -312,7 +309,7 @@ public class TeamManagerCommand {
         };
         CommandStorage storage = context.getSource().getServer().getCommandStorage();
         CompoundTag compoundtag = storage.get(storageId);
-        NbtPathArgument.NbtPath path = NbtPathArgument.getPath(context, STORAGE_PATH);
+        NbtPathArgument.NbtPath path = CommandArgument.getNbtPath(context, STORAGE_PATH);
         path.getOrCreate(compoundtag, CompoundTag::new);
         path.set(compoundtag, gameTeamTag);
         storage.set(storageId, compoundtag);
@@ -323,8 +320,8 @@ public class TeamManagerCommand {
     }
     private static int getGamePlayers(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         return getGamePlayersInternal(context, BattleRoyale.getGameManager().getTeamManager().getGamePlayers(),
-                IdentifierArgument.getId(context, RESOURCE_LOCATION),
-                IntegerArgumentType.getInteger(context, DETAIL_LEVEL)
+                CommandArgument.getLocation(context, RESOURCE_LOCATION),
+                CommandArgument.getInteger(context, DETAIL_LEVEL)
         );
     }
     private static int getGameTeamsTotal(CommandContext<CommandSourceStack> context) {
@@ -332,8 +329,8 @@ public class TeamManagerCommand {
     }
     private static int getGameTeams(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         return getGameTeamsInternal(context, BattleRoyale.getGameManager().getTeamManager().getGameTeams(),
-                IdentifierArgument.getId(context, RESOURCE_LOCATION),
-                IntegerArgumentType.getInteger(context, DETAIL_LEVEL)
+                CommandArgument.getLocation(context, RESOURCE_LOCATION),
+                CommandArgument.getInteger(context, DETAIL_LEVEL)
         );
     }
     private static int getStandingGamePlayersTotal(CommandContext<CommandSourceStack> context) {
@@ -341,8 +338,8 @@ public class TeamManagerCommand {
     }
     private static int getStandingGamePlayers(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         return getGamePlayersInternal(context, BattleRoyale.getGameManager().getTeamManager().getStandingGamePlayers(),
-                IdentifierArgument.getId(context, RESOURCE_LOCATION),
-                IntegerArgumentType.getInteger(context, DETAIL_LEVEL)
+                CommandArgument.getLocation(context, RESOURCE_LOCATION),
+                CommandArgument.getInteger(context, DETAIL_LEVEL)
         );
     }
     private static int getStandingGameTeamsTotal(CommandContext<CommandSourceStack> context) {
@@ -350,8 +347,8 @@ public class TeamManagerCommand {
     }
     private static int getStandingGameTeams(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         return getGameTeamsInternal(context, BattleRoyale.getGameManager().getTeamManager().getStandingGameTeams(),
-                IdentifierArgument.getId(context, RESOURCE_LOCATION),
-                IntegerArgumentType.getInteger(context, DETAIL_LEVEL)
+                CommandArgument.getLocation(context, RESOURCE_LOCATION),
+                CommandArgument.getInteger(context, DETAIL_LEVEL)
         );
     }
     private static int getRandomStandingGamePlayerId(CommandContext<CommandSourceStack> context) {
@@ -387,7 +384,7 @@ public class TeamManagerCommand {
 
         CommandStorage storage = context.getSource().getServer().getCommandStorage();
         CompoundTag compoundtag = storage.get(storageId);
-        NbtPathArgument.NbtPath path = NbtPathArgument.getPath(context, STORAGE_PATH);
+        NbtPathArgument.NbtPath path = CommandArgument.getNbtPath(context, STORAGE_PATH);
         path.getOrCreate(compoundtag, CompoundTag::new);
         path.set(compoundtag, tag);
         storage.set(storageId, compoundtag);
@@ -416,7 +413,7 @@ public class TeamManagerCommand {
 
         CommandStorage storage = context.getSource().getServer().getCommandStorage();
         CompoundTag compoundtag = storage.get(storageId);
-        NbtPathArgument.NbtPath path = NbtPathArgument.getPath(context, STORAGE_PATH);
+        NbtPathArgument.NbtPath path = CommandArgument.getNbtPath(context, STORAGE_PATH);
         path.getOrCreate(compoundtag, CompoundTag::new);
         path.set(compoundtag, tag);
         storage.set(storageId, compoundtag);
@@ -426,19 +423,19 @@ public class TeamManagerCommand {
     // --------ITeamManagement--------
 
     private static int forceEliminatePlayerSilenceByPlayer(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        Entity entity = EntityArgument.getEntity(context, PLAYER);
+        Entity entity = CommandArgument.getEntity(context, PLAYER);
         @Nullable GamePlayer gamePlayer = BattleRoyale.getGameManager().getTeamManager().getGamePlayerByUUID(entity.getUUID());
         if (gamePlayer == null) return 0;
         return BattleRoyale.getGameManager().getTeamManager().forceEliminatePlayerSilence(gamePlayer) ? Command.SINGLE_SUCCESS : 0;
     }
     private static int forceEliminatePlayerSilenceByGamePlayerId(CommandContext<CommandSourceStack> context) {
-        int playerId = IntegerArgumentType.getInteger(context, ID);
+        int playerId = CommandArgument.getInteger(context, ID);
         @Nullable GamePlayer gamePlayer = BattleRoyale.getGameManager().getTeamManager().getGamePlayerBySingleId(playerId);
         if (gamePlayer == null) return 0;
         return BattleRoyale.getGameManager().getTeamManager().forceEliminatePlayerSilence(gamePlayer) ? Command.SINGLE_SUCCESS : 0;
     }
     private static int forceEliminatePlayerFromTeam(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        Entity entity = EntityArgument.getEntity(context, PLAYER);
+        Entity entity = CommandArgument.getEntity(context, PLAYER);
         if (!(entity instanceof LivingEntity livingEntity)) return 0;
         @Nullable GamePlayer gamePlayer = BattleRoyale.getGameManager().getTeamManager().getGamePlayerByUUID(livingEntity.getUUID());
         if (gamePlayer == null) return 0;
@@ -450,24 +447,24 @@ public class TeamManagerCommand {
 
     private static int forceJoinTeam(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ITeamManager teamManager = BattleRoyale.getGameManager().getTeamManager();
-        Entity entity = EntityArgument.getEntity(context, PLAYER);
+        Entity entity = CommandArgument.getEntity(context, PLAYER);
         if (!(entity instanceof LivingEntity player)) return 0;
         teamManager.forceJoinTeam(player);
         return teamManager.getGamePlayerByUUID(player.getUUID()) != null ? Command.SINGLE_SUCCESS : 0;
     }
     private static int forceJoinSpecificTeam(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ITeamManager teamManager = BattleRoyale.getGameManager().getTeamManager();
-        Entity entity = EntityArgument.getEntity(context, PLAYER);
+        Entity entity = CommandArgument.getEntity(context, PLAYER);
         if (!(entity instanceof LivingEntity player)) return 0;
-        teamManager.forceJoinTeam(player, IntegerArgumentType.getInteger(context, ID));
+        teamManager.forceJoinTeam(player, CommandArgument.getInteger(context, ID));
         return teamManager.getGamePlayerByUUID(player.getUUID()) != null ? Command.SINGLE_SUCCESS : 0;
     }
     private static int removePlayerFromTeamByPlayer(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        Entity entity = EntityArgument.getEntity(context, PLAYER);
+        Entity entity = CommandArgument.getEntity(context, PLAYER);
         return BattleRoyale.getGameManager().getTeamManager().removePlayerFromTeam(entity.getUUID()) ? Command.SINGLE_SUCCESS : 0;
     }
     private static int removePlayerFromTeamByGamePlayerId(CommandContext<CommandSourceStack> context) {
-        int playerId = IntegerArgumentType.getInteger(context, ID);
+        int playerId = CommandArgument.getInteger(context, ID);
         ITeamManager teamManager = BattleRoyale.getGameManager().getTeamManager();
         @Nullable GamePlayer gamePlayer = teamManager.getGamePlayerBySingleId(playerId);
         if (gamePlayer == null) return 0;
@@ -477,7 +474,7 @@ public class TeamManagerCommand {
     // --------ITeamNotification--------
 
     private static int sendPlayerTeamId(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        Entity entity = EntityArgument.getEntity(context, PLAYER);
+        Entity entity = CommandArgument.getEntity(context, PLAYER);
         if (entity instanceof ServerPlayer serverPlayer) {
             BattleRoyale.getGameManager().getTeamManager().sendPlayerTeamId(serverPlayer);
         }
