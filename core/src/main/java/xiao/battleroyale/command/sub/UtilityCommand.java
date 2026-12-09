@@ -1,15 +1,11 @@
 package xiao.battleroyale.command.sub;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.coordinates.Vec3Argument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -20,6 +16,7 @@ import xiao.battleroyale.api.game.team.ITeamManager;
 import xiao.battleroyale.api.minecraft.command.CommandLevel;
 import xiao.battleroyale.api.server.utilitity.ISurvivalLobbyManager;
 import xiao.battleroyale.common.server.utility.ConfigGenerator;
+import xiao.battleroyale.api.minecraft.command.CommandArgument;
 
 import static xiao.battleroyale.command.CommandArg.*;
 
@@ -37,20 +34,20 @@ public class UtilityCommand {
         // 需要权限
         utilityCommand.then(Commands.literal(LOOT_CONFIG)
                 .requires(CommandLevel.hasPermission(3))
-                .then(Commands.argument(ID, IntegerArgumentType.integer())
-                        .then(Commands.argument(TYPE, StringArgumentType.word())
+                .then(Commands.argument(ID, CommandArgument._int())
+                        .then(Commands.argument(TYPE, CommandArgument._word())
                                 .suggests((context, builder) -> {
                                     builder.suggest(SLOT);
                                     builder.suggest(BLOCK);
                                     builder.suggest(CHUNK);
                                     return builder.buildFuture();
                                 })
-                                .then(Commands.argument(XYZ, Vec3Argument.vec3())
+                                .then(Commands.argument(XYZ, CommandArgument._vec3())
                                         .executes(UtilityCommand::autoLootConfigSimple)
-                                        .then(Commands.argument(REPEAT, IntegerArgumentType.integer(1))
-                                                .then(Commands.argument(BASE_WEIGHT, IntegerArgumentType.integer(1))
-                                                        .then(Commands.argument(CHUNK_RADIUS, IntegerArgumentType.integer(0))
-                                                                .then(Commands.argument(AUTO_RELOAD, BoolArgumentType.bool())
+                                        .then(Commands.argument(REPEAT, CommandArgument._int(1))
+                                                .then(Commands.argument(BASE_WEIGHT, CommandArgument._int(1))
+                                                        .then(Commands.argument(CHUNK_RADIUS, CommandArgument._int(0))
+                                                                .then(Commands.argument(AUTO_RELOAD, CommandArgument._bool())
                                                                         .executes(UtilityCommand::autoLootConfig)
                                                                 )
                                                         )
@@ -60,7 +57,7 @@ public class UtilityCommand {
                         )
                         .requires(CommandLevel.hasPermission(4)) // 战利品表读不了就直接进不了存档
                         .then(Commands.literal(TO_LOOT_TABLE)
-                                .then(Commands.argument(FILE, StringArgumentType.string())
+                                .then(Commands.argument(FILE, CommandArgument._string())
                                         .executes(UtilityCommand::toLootTable)
                                 )
                         )
@@ -70,14 +67,14 @@ public class UtilityCommand {
         utilityCommand.then(Commands.literal(PROFILE)
                 .requires(CommandLevel.hasPermission(2))
                 .then(Commands.literal(SAVE)
-                        .then(Commands.argument(ID, IntegerArgumentType.integer())
-                                .then(Commands.argument(OVERWRITE, BoolArgumentType.bool())
+                        .then(Commands.argument(ID, CommandArgument._int())
+                                .then(Commands.argument(OVERWRITE, CommandArgument._bool())
                                         .executes(UtilityCommand::saveProfile)
                                 )
                         )
                 )
                 .then(Commands.literal(LOAD)
-                        .then(Commands.argument(ID, IntegerArgumentType.integer())
+                        .then(Commands.argument(ID, CommandArgument._int())
                                 .executes(UtilityCommand::loadProfile)
                         )
                 )
@@ -86,14 +83,14 @@ public class UtilityCommand {
         utilityCommand.then(Commands.literal(TEAM)
                 .requires(CommandLevel.hasPermission(2))
                 .then(Commands.literal(REMOVE)
-                        .then(Commands.argument(GAME_TEAM_ONLY, BoolArgumentType.bool())
+                        .then(Commands.argument(GAME_TEAM_ONLY, CommandArgument._bool())
                                 .executes(UtilityCommand::removeVanillaTeam)
                         )
                 )
                 .then(Commands.literal(REBUILD)
-                        .then(Commands.argument(FORMAT_STRING, StringArgumentType.string())
-                                .then(Commands.argument(HIDE_NAME, BoolArgumentType.bool())
-                                        .then(Commands.argument(FORCE_REBUILD, BoolArgumentType.bool())
+                        .then(Commands.argument(FORMAT_STRING, CommandArgument._string())
+                                .then(Commands.argument(HIDE_NAME, CommandArgument._bool())
+                                        .then(Commands.argument(FORCE_REBUILD, CommandArgument._bool())
                                                 .executes(UtilityCommand::rebuildVanillaTeam)
                                         )
                                 )
@@ -135,18 +132,18 @@ public class UtilityCommand {
         return autoLootConfig(context, 1, 1, 0, true);
     }
     private static int autoLootConfig(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        int repeat = IntegerArgumentType.getInteger(context, REPEAT);
-        int weight = IntegerArgumentType.getInteger(context, BASE_WEIGHT);
-        int radius = IntegerArgumentType.getInteger(context, CHUNK_RADIUS);
-        boolean autoReload = BoolArgumentType.getBool(context, AUTO_RELOAD);
+        int repeat = CommandArgument.getInteger(context, REPEAT);
+        int weight = CommandArgument.getInteger(context, BASE_WEIGHT);
+        int radius = CommandArgument.getInteger(context, CHUNK_RADIUS);
+        boolean autoReload = CommandArgument.getBool(context, AUTO_RELOAD);
         return autoLootConfig(context, repeat, weight, radius, autoReload);
     }
     private static int autoLootConfig(CommandContext<CommandSourceStack> context, int repeat, int weight, int radius, boolean autoReload) throws CommandSyntaxException {
         CommandSourceStack source = context.getSource();
         @Nullable ServerPlayer player = source.isPlayer() ? source.getPlayerOrException() : null;
-        int id = IntegerArgumentType.getInteger(context, ID);
-        String type = StringArgumentType.getString(context, TYPE);
-        Vec3 pos =  Vec3Argument.getVec3(context, XYZ);
+        int id = CommandArgument.getInteger(context, ID);
+        String type = CommandArgument.getString(context, TYPE);
+        Vec3 pos =  CommandArgument.getVec3(context, XYZ);
         if (ConfigGenerator.autoLootConfig(player, context.getSource().getLevel(),
                 id,
                 type, pos,
@@ -158,8 +155,8 @@ public class UtilityCommand {
     }
     private static int toLootTable(CommandContext<CommandSourceStack> context) {
         CommandSourceStack source = context.getSource();
-        int id = IntegerArgumentType.getInteger(context, ID);
-        String fileName = StringArgumentType.getString(context, FILE);
+        int id = CommandArgument.getInteger(context, ID);
+        String fileName = CommandArgument.getString(context, FILE);
         if (ConfigGenerator.toLootTable(source, id, fileName)) {
             return Command.SINGLE_SUCCESS;
         } else {
@@ -169,15 +166,15 @@ public class UtilityCommand {
 
     private static int saveProfile(CommandContext<CommandSourceStack> context) {
         CommandSourceStack source = context.getSource();
-        int id = IntegerArgumentType.getInteger(context, ID);
-        boolean overwrite = BoolArgumentType.getBool(context, OVERWRITE);
+        int id = CommandArgument.getInteger(context, ID);
+        boolean overwrite = CommandArgument.getBool(context, OVERWRITE);
 
         int saved = BattleRoyale.getServerManager().getProfileManager().saveCurrentProfile(source, source.getLevel(), id, overwrite);
         return saved >= 0 ? Command.SINGLE_SUCCESS : 0;
     }
     private static int loadProfile(CommandContext<CommandSourceStack> context) {
         CommandSourceStack source = context.getSource();
-        int id = IntegerArgumentType.getInteger(context, ID);
+        int id = CommandArgument.getInteger(context, ID);
 
         int loaded = BattleRoyale.getServerManager().getProfileManager().loadProfile(source, source.getLevel(), id);
         return loaded >= 0 ? Command.SINGLE_SUCCESS : 0;
@@ -185,7 +182,7 @@ public class UtilityCommand {
 
     private static int removeVanillaTeam(CommandContext<CommandSourceStack> context) {
         CommandSourceStack source = context.getSource();
-        boolean removeGameTeamOnly = BoolArgumentType.getBool(context, GAME_TEAM_ONLY);
+        boolean removeGameTeamOnly = CommandArgument.getBool(context, GAME_TEAM_ONLY);
         ITeamManager teamManager = BattleRoyale.getGameManager().getTeamManager();
         int removedTotal = teamManager.removeVanillaTeam(source.getLevel(), removeGameTeamOnly);
         if (removedTotal > 0) {
@@ -198,9 +195,9 @@ public class UtilityCommand {
     }
     private static int rebuildVanillaTeam(CommandContext<CommandSourceStack> context) {
         CommandSourceStack source = context.getSource();
-        String formatString = StringArgumentType.getString(context, FORMAT_STRING);
-        boolean hideName = BoolArgumentType.getBool(context, HIDE_NAME);
-        boolean forceRebuild = BoolArgumentType.getBool(context, FORCE_REBUILD);
+        String formatString = CommandArgument.getString(context, FORMAT_STRING);
+        boolean hideName = CommandArgument.getBool(context, HIDE_NAME);
+        boolean forceRebuild = CommandArgument.getBool(context, FORCE_REBUILD);
         ITeamManager teamManager = BattleRoyale.getGameManager().getTeamManager();
         if (teamManager.buildVanillaTeam(source.getLevel(), formatString, hideName, forceRebuild)) {
             source.sendSuccess(() -> Component.translatable("battleroyale.message.rebuild_vanilla_team"), true);
