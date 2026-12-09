@@ -9,6 +9,7 @@ import net.minecraft.network.chat.Component;
 import xiao.battleroyale.BattleRoyale;
 import xiao.battleroyale.api.config.IConfigSubManager;
 import xiao.battleroyale.api.config.sub.IConfigSingleEntry;
+import xiao.battleroyale.api.minecraft.command.CommandArgument;
 import xiao.battleroyale.config.client.ClientConfigManager;
 import xiao.battleroyale.config.client.display.DisplayConfigManager;
 import xiao.battleroyale.config.client.render.RenderConfigManager;
@@ -27,7 +28,6 @@ import xiao.battleroyale.config.common.server.function.FunctionConfigManager;
 import xiao.battleroyale.config.common.server.performance.PerformanceConfigManager;
 import xiao.battleroyale.config.common.server.profile.ProfileConfigManager;
 import xiao.battleroyale.config.common.server.utility.UtilityConfigManager;
-import xiao.battleroyale.api.minecraft.command.CommandArgument;
 
 import static xiao.battleroyale.command.CommandArg.*;
 import static xiao.battleroyale.command.sub.ConfigUtils.getConfigSubManager;

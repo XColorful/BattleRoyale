@@ -13,8 +13,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
 import xiao.battleroyale.BattleRoyale;
-import xiao.battleroyale.api.minecraft.command.CommandLevel;
 import xiao.battleroyale.api.minecraft.command.CommandArgument;
+import xiao.battleroyale.api.minecraft.command.CommandLevel;
 
 import static xiao.battleroyale.command.CommandArg.*;
 
