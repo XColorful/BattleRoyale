@@ -5,9 +5,9 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.coordinates.Vec3Argument;
 import xiao.battleroyale.BattleRoyale;
 import xiao.battleroyale.util.WorldUtils;
+import xiao.battleroyale.api.minecraft.command.CommandArgument;
 
 import static xiao.battleroyale.command.CommandArg.*;
 
@@ -36,15 +36,15 @@ public class GameLootManagerCommand {
                 // IGameLootTester
                 .then(Commands.literal(IS_IN_QUEUED_CHUNKS_REF)
                         .executes(GameLootManagerCommand::isInQueuedChunksRefAtExecute)
-                        .then(Commands.argument(XYZ, Vec3Argument.vec3())
+                        .then(Commands.argument(XYZ, CommandArgument._vec3())
                                 .executes(GameLootManagerCommand::isInQueuedChunksRef)))
                 .then(Commands.literal(IS_IN_PROCESSED_CHUNK_CACHE)
                         .executes(GameLootManagerCommand::isInProcessedChunkCacheAtExecute)
-                        .then(Commands.argument(XYZ, Vec3Argument.vec3())
+                        .then(Commands.argument(XYZ, CommandArgument._vec3())
                                 .executes(GameLootManagerCommand::isInProcessedChunkCache)))
                 .then(Commands.literal(IS_IN_CACHED_CENTER_OFFSET)
                         .executes(GameLootManagerCommand::isInCachedCenterOffsetAtExecute)
-                        .then(Commands.argument(XYZ, Vec3Argument.vec3())
+                        .then(Commands.argument(XYZ, CommandArgument._vec3())
                                 .executes(GameLootManagerCommand::isInCachedCenterOffset)))
 
                 // IGameLootOperator
@@ -113,19 +113,19 @@ public class GameLootManagerCommand {
         return BattleRoyale.getGameManager().getGameLootManager().isInQueuedChunksRef(WorldUtils.getChunkPos(context.getSource().getPosition())) ? Command.SINGLE_SUCCESS : 0;
     }
     private static int isInQueuedChunksRef(CommandContext<CommandSourceStack> context) {
-        return BattleRoyale.getGameManager().getGameLootManager().isInQueuedChunksRef(WorldUtils.getChunkPos(Vec3Argument.getVec3(context, XYZ))) ? Command.SINGLE_SUCCESS : 0;
+        return BattleRoyale.getGameManager().getGameLootManager().isInQueuedChunksRef(WorldUtils.getChunkPos(CommandArgument.getVec3(context, XYZ))) ? Command.SINGLE_SUCCESS : 0;
     }
     private static int isInProcessedChunkCacheAtExecute(CommandContext<CommandSourceStack> context) {
         return BattleRoyale.getGameManager().getGameLootManager().isInProcessedChunkCache(WorldUtils.getChunkPos(context.getSource().getPosition())) ? Command.SINGLE_SUCCESS : 0;
     }
     private static int isInProcessedChunkCache(CommandContext<CommandSourceStack> context) {
-        return BattleRoyale.getGameManager().getGameLootManager().isInProcessedChunkCache(WorldUtils.getChunkPos(Vec3Argument.getVec3(context, XYZ))) ? Command.SINGLE_SUCCESS : 0;
+        return BattleRoyale.getGameManager().getGameLootManager().isInProcessedChunkCache(WorldUtils.getChunkPos(CommandArgument.getVec3(context, XYZ))) ? Command.SINGLE_SUCCESS : 0;
     }
     private static int isInCachedCenterOffsetAtExecute(CommandContext<CommandSourceStack> context) {
         return BattleRoyale.getGameManager().getGameLootManager().isInCachedCenterOffset(WorldUtils.getChunkPos(context.getSource().getPosition())) ? Command.SINGLE_SUCCESS : 0;
     }
     private static int isInCachedCenterOffset(CommandContext<CommandSourceStack> context) {
-        return BattleRoyale.getGameManager().getGameLootManager().isInCachedCenterOffset(WorldUtils.getChunkPos(Vec3Argument.getVec3(context, XYZ))) ? Command.SINGLE_SUCCESS : 0;
+        return BattleRoyale.getGameManager().getGameLootManager().isInCachedCenterOffset(WorldUtils.getChunkPos(CommandArgument.getVec3(context, XYZ))) ? Command.SINGLE_SUCCESS : 0;
     }
 
     // --------IGameLootOperator--------
