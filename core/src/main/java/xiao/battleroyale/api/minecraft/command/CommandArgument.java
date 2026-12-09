@@ -3,7 +3,8 @@ package xiao.battleroyale.api.minecraft.command;
 import com.mojang.brigadier.arguments.*;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import net.minecraft.advancements.critereon.MinMaxBounds;
+//import net.minecraft.advancements.critereon.MinMaxBounds; // [1.20.1, 1.21.11)
+import net.minecraft.advancements.criterion.MinMaxBounds;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.*;
@@ -26,7 +27,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.PlayerChatMessage;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ColumnPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -128,8 +129,8 @@ public class CommandArgument {
         return EntityArgument.players();
     }
 
-    public static ResourceLocationArgument _location() {
-        return ResourceLocationArgument.id();
+    public static IdentifierArgument _location() {
+        return IdentifierArgument.id();
     }
 
     public static NbtPathArgument _nbtPath() {
@@ -336,8 +337,8 @@ public class CommandArgument {
         return EntityArgument.getPlayers(context, name);
     }
 
-    public static ResourceLocation getLocation(CommandContext<CommandSourceStack> context, String name) {
-        return ResourceLocationArgument.getId(context, name);
+    public static Identifier getLocation(CommandContext<CommandSourceStack> context, String name) {
+        return IdentifierArgument.getId(context, name);
     }
 
     public static NbtPathArgument.NbtPath getNbtPath(CommandContext<CommandSourceStack> context, String name) {
