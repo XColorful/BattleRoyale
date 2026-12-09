@@ -1,7 +1,6 @@
 package xiao.battleroyale.command.sub;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
@@ -14,6 +13,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import xiao.battleroyale.BattleRoyale;
 import xiao.battleroyale.api.minecraft.command.CommandLevel;
+import xiao.battleroyale.api.minecraft.command.CommandArgument;
 
 import java.util.Collection;
 
@@ -26,8 +26,8 @@ public class MutekiCommand {
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         LiteralArgumentBuilder<CommandSourceStack> mutekiCommand = Commands.literal(MUTEKI);
 
-        RequiredArgumentBuilder<CommandSourceStack, Integer> timeArgument = Commands.argument(TIME, IntegerArgumentType.integer(1, BattleRoyale.getEffectManager().getMutekiManager().getMaxMutekiTime()));
-        RequiredArgumentBuilder<CommandSourceStack, EntitySelector> playerArgument = Commands.argument(PLAYER, EntityArgument.players());
+        RequiredArgumentBuilder<CommandSourceStack, Integer> timeArgument = Commands.argument(TIME, CommandArgument._int(1, BattleRoyale.getEffectManager().getMutekiManager().getMaxMutekiTime()));
+        RequiredArgumentBuilder<CommandSourceStack, EntitySelector> playerArgument = Commands.argument(PLAYER, CommandArgument._players());
 
         // muteki <players> <time>
         timeArgument.executes(MutekiCommand::addMutekiWithTimeForPlayers);
@@ -41,7 +41,7 @@ public class MutekiCommand {
         clearCommand.executes(MutekiCommand::clearAllMuteki);
 
         // muteki clear <players>
-        clearCommand.then(Commands.argument(PLAYER, EntityArgument.players())
+        clearCommand.then(Commands.argument(PLAYER, CommandArgument._players())
                 .executes(MutekiCommand::clearPlayersMuteki));
 
         mutekiCommand.then(playerArgument);
@@ -56,7 +56,7 @@ public class MutekiCommand {
         return Command.SINGLE_SUCCESS;
     }
     private static int clearPlayersMuteki(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        Collection<ServerPlayer> players = EntityArgument.getPlayers(context, PLAYER);
+        Collection<ServerPlayer> players = CommandArgument.getPlayers(context, PLAYER);
         if (players.isEmpty()) {
             throw EntityArgument.NO_PLAYERS_FOUND.create(); // 与原版相同的提示
         }
@@ -71,7 +71,7 @@ public class MutekiCommand {
     }
 
     private static int addMutekiDefaultTimeForPlayers(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        Collection<ServerPlayer> players = EntityArgument.getPlayers(context, PLAYER);
+        Collection<ServerPlayer> players = CommandArgument.getPlayers(context, PLAYER);
         if (players.isEmpty()) {
             throw EntityArgument.NO_PLAYERS_FOUND.create(); // 与原版相同的提示
         }
@@ -82,8 +82,8 @@ public class MutekiCommand {
         return Command.SINGLE_SUCCESS;
     }
     private static int addMutekiWithTimeForPlayers(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        Collection<ServerPlayer> players = EntityArgument.getPlayers(context, PLAYER);
-        int time = IntegerArgumentType.getInteger(context, TIME);
+        Collection<ServerPlayer> players = CommandArgument.getPlayers(context, PLAYER);
+        int time = CommandArgument.getInteger(context, TIME);
         if (players.isEmpty()) {
             throw EntityArgument.NO_PLAYERS_FOUND.create(); // 与原版相同的提示
         }
