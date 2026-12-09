@@ -361,7 +361,9 @@ public class CommandArgument {
     }
 
     public static Component getComponent(CommandContext<CommandSourceStack> context, String name) {
-        return ComponentArgument.getComponent(context, name);
+//        return ComponentArgument.getComponent(context, name);
+        return ComponentArgument.getRawComponent(context, name);
+    }
     }
 
     public static CompoundTag getCompoundTag(CommandContext<CommandSourceStack> context, String name) {
