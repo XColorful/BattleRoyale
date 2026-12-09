@@ -21,7 +21,7 @@ import org.jetbrains.annotations.Nullable;
 import xiao.battleroyale.api.common.McSide;
 import xiao.battleroyale.api.event.EventType;
 import xiao.battleroyale.api.event.IEntityInteractSpecificEvent;
-import xiao.battleroyale.api.minecraft.CommandLevel;
+import xiao.battleroyale.api.minecraft.command.CommandLevel;
 import xiao.battleroyale.util.CommandUtils;
 
 public class ForgeEntityInteractSpecificEvent extends ForgeEvent implements IEntityInteractSpecificEvent {
