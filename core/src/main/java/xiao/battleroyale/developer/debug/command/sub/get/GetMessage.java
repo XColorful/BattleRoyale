@@ -1,8 +1,6 @@
 package xiao.battleroyale.developer.debug.command.sub.get;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.client.Minecraft;
@@ -12,6 +10,7 @@ import net.minecraft.network.chat.Component;
 import xiao.battleroyale.developer.debug.DebugManager;
 import xiao.battleroyale.developer.debug.DebugMessage;
 import xiao.battleroyale.developer.debug.LocalDebugManager;
+import xiao.battleroyale.api.minecraft.command.CommandArgument;
 
 import static xiao.battleroyale.developer.debug.command.CommandArg.*;
 import static xiao.battleroyale.developer.debug.command.sub.GetCommand.buildDebugCommandString;
@@ -31,16 +30,16 @@ public class GetMessage {
         getCommand.then(Commands.literal(useFullName ? ZONE_MESSAGES : ZONE_MESSAGES_SHORT)
                 .then(Commands.literal(ALL)
                         .executes(context -> getZoneMessages(context, Integer.MIN_VALUE, Integer.MAX_VALUE - 1)))
-                .then(Commands.argument(ID_MIN, IntegerArgumentType.integer())
-                        .then(Commands.argument(ID_MAX, IntegerArgumentType.integer())
+                .then(Commands.argument(ID_MIN, CommandArgument._int())
+                        .then(Commands.argument(ID_MAX, CommandArgument._int())
                                 .executes(context -> getZoneMessages(context,
-                                        IntegerArgumentType.getInteger(context, ID_MIN),
-                                        IntegerArgumentType.getInteger(context, ID_MAX))))));
+                                        CommandArgument.getInteger(context, ID_MIN),
+                                        CommandArgument.getInteger(context, ID_MAX))))));
         // get zonemessage [id / name]
         getCommand.then(Commands.literal(useFullName ? ZONE_MESSAGE : ZONE_MESSAGE_SHORT)
-                .then(Commands.argument(SINGLE_ID, IntegerArgumentType.integer())
+                .then(Commands.argument(SINGLE_ID, CommandArgument._int())
                         .executes(GetMessage::getZoneMessage))
-                .then(Commands.argument(NAME, StringArgumentType.string())
+                .then(Commands.argument(NAME, CommandArgument._string())
                         .executes(GetMessage::getZoneMessageByName)));
 
         // 获取队伍消息
@@ -48,14 +47,14 @@ public class GetMessage {
         getCommand.then(Commands.literal(useFullName ? TEAM_MESSAGES : TEAM_MESSAGES_SHORT)
                 .then(Commands.literal(ALL)
                         .executes(context -> getTeamMessages(context, Integer.MIN_VALUE, Integer.MAX_VALUE - 1)))
-                .then(Commands.argument(ID_MIN, IntegerArgumentType.integer())
-                        .then(Commands.argument(ID_MAX, IntegerArgumentType.integer())
+                .then(Commands.argument(ID_MIN, CommandArgument._int())
+                        .then(Commands.argument(ID_MAX, CommandArgument._int())
                                 .executes(context -> getTeamMessages(context,
-                                        IntegerArgumentType.getInteger(context, ID_MIN),
-                                        IntegerArgumentType.getInteger(context, ID_MAX))))));
+                                        CommandArgument.getInteger(context, ID_MIN),
+                                        CommandArgument.getInteger(context, ID_MAX))))));
         // get teammessage [id]
         getCommand.then(Commands.literal(useFullName ? TEAM_MESSAGE : TEAM_MESSAGE_SHORT)
-                .then(Commands.argument(SINGLE_ID, IntegerArgumentType.integer())
+                .then(Commands.argument(SINGLE_ID, CommandArgument._int())
                         .executes(GetMessage::getTeamMessage)));
 
         // 获取游戏消息
@@ -63,14 +62,14 @@ public class GetMessage {
         getCommand.then(Commands.literal(useFullName ? GAME_MESSAGES : GAME_MESSAGES_SHORT)
                 .then(Commands.literal(ALL)
                         .executes(context -> getGameMessages(context, Integer.MIN_VALUE, Integer.MAX_VALUE - 1)))
-                .then(Commands.argument(ID_MIN, IntegerArgumentType.integer())
-                        .then(Commands.argument(ID_MAX, IntegerArgumentType.integer())
+                .then(Commands.argument(ID_MIN, CommandArgument._int())
+                        .then(Commands.argument(ID_MAX, CommandArgument._int())
                                 .executes(context -> getGameMessages(context,
-                                        IntegerArgumentType.getInteger(context, ID_MIN),
-                                        IntegerArgumentType.getInteger(context, ID_MAX))))));
+                                        CommandArgument.getInteger(context, ID_MIN),
+                                        CommandArgument.getInteger(context, ID_MAX))))));
         // get gamemessage [id]
         getCommand.then(Commands.literal(useFullName ? GAME_MESSAGE : GAME_MESSAGE_SHORT)
-                .then(Commands.argument(SINGLE_ID, IntegerArgumentType.integer())
+                .then(Commands.argument(SINGLE_ID, CommandArgument._int())
                         .executes(GetMessage::getGameMessage)));
 
         // 获取观战消息
@@ -78,14 +77,14 @@ public class GetMessage {
         getCommand.then(Commands.literal(useFullName ? SPECTATE_MESSAGES : SPECTATE_MESSAGES_SHORT)
                 .then(Commands.literal(ALL)
                         .executes(context -> getSpectateMessages(context, Integer.MIN_VALUE, Integer.MAX_VALUE - 1)))
-                .then(Commands.argument(ID_MIN, IntegerArgumentType.integer())
-                        .then(Commands.argument(ID_MAX, IntegerArgumentType.integer())
+                .then(Commands.argument(ID_MIN, CommandArgument._int())
+                        .then(Commands.argument(ID_MAX, CommandArgument._int())
                                 .executes(context -> getSpectateMessages(context,
-                                        IntegerArgumentType.getInteger(context, ID_MIN),
-                                        IntegerArgumentType.getInteger(context, ID_MAX))))));
+                                        CommandArgument.getInteger(context, ID_MIN),
+                                        CommandArgument.getInteger(context, ID_MAX))))));
         // get spectatemessage [id]
         getCommand.then(Commands.literal(useFullName ? SPECTATE_MESSAGE : SPECTATE_MESSAGE_SHORT)
-                .then(Commands.argument(SINGLE_ID, IntegerArgumentType.integer())
+                .then(Commands.argument(SINGLE_ID, CommandArgument._int())
                         .executes(GetMessage::getSpectateMessage)));
     }
 
@@ -99,16 +98,16 @@ public class GetMessage {
         getCommand.then(Commands.literal(useFullName ? ZONE_MESSAGES : ZONE_MESSAGES_SHORT)
                 .then(Commands.literal(ALL)
                         .executes(context -> localGetZoneMessages(context, Integer.MIN_VALUE, Integer.MAX_VALUE - 1)))
-                .then(Commands.argument(ID_MIN, IntegerArgumentType.integer())
-                        .then(Commands.argument(ID_MAX, IntegerArgumentType.integer())
+                .then(Commands.argument(ID_MIN, CommandArgument._int())
+                        .then(Commands.argument(ID_MAX, CommandArgument._int())
                                 .executes(context -> localGetZoneMessages(context,
-                                        IntegerArgumentType.getInteger(context, ID_MIN),
-                                        IntegerArgumentType.getInteger(context, ID_MAX))))));
+                                        CommandArgument.getInteger(context, ID_MIN),
+                                        CommandArgument.getInteger(context, ID_MAX))))));
         // get zonemessage [id / name]
         getCommand.then(Commands.literal(useFullName ? ZONE_MESSAGE : ZONE_MESSAGE_SHORT)
-                .then(Commands.argument(SINGLE_ID, IntegerArgumentType.integer())
+                .then(Commands.argument(SINGLE_ID, CommandArgument._int())
                         .executes(GetMessage::localGetZoneMessage))
-                .then(Commands.argument(NAME, StringArgumentType.string())
+                .then(Commands.argument(NAME, CommandArgument._string())
                         .executes(GetMessage::localGetZoneMessageByName)));
 
         // 显示队伍消息
@@ -116,14 +115,14 @@ public class GetMessage {
         getCommand.then(Commands.literal(useFullName ? TEAM_MESSAGES : TEAM_MESSAGES_SHORT)
                 .then(Commands.literal(ALL)
                         .executes(context -> localGetTeamMessages(context, Integer.MIN_VALUE, Integer.MAX_VALUE - 1)))
-                .then(Commands.argument(ID_MIN, IntegerArgumentType.integer())
-                        .then(Commands.argument(ID_MAX, IntegerArgumentType.integer())
+                .then(Commands.argument(ID_MIN, CommandArgument._int())
+                        .then(Commands.argument(ID_MAX, CommandArgument._int())
                                 .executes(context -> localGetTeamMessages(context,
-                                        IntegerArgumentType.getInteger(context, ID_MIN),
-                                        IntegerArgumentType.getInteger(context, ID_MAX))))));
+                                        CommandArgument.getInteger(context, ID_MIN),
+                                        CommandArgument.getInteger(context, ID_MAX))))));
         // get teammessage [id]
         getCommand.then(Commands.literal(useFullName ? TEAM_MESSAGE : TEAM_MESSAGE_SHORT)
-                .then(Commands.argument(SINGLE_ID, IntegerArgumentType.integer())
+                .then(Commands.argument(SINGLE_ID, CommandArgument._int())
                         .executes(GetMessage::localGetTeamMessage)));
 
         // 显示游戏消息
@@ -131,14 +130,14 @@ public class GetMessage {
         getCommand.then(Commands.literal(useFullName ? GAME_MESSAGES : GAME_MESSAGES_SHORT)
                 .then(Commands.literal(ALL)
                         .executes(context -> localGetGameMessages(context, Integer.MIN_VALUE, Integer.MAX_VALUE - 1)))
-                .then(Commands.argument(ID_MIN, IntegerArgumentType.integer())
-                        .then(Commands.argument(ID_MAX, IntegerArgumentType.integer())
+                .then(Commands.argument(ID_MIN, CommandArgument._int())
+                        .then(Commands.argument(ID_MAX, CommandArgument._int())
                                 .executes(context -> localGetGameMessages(context,
-                                        IntegerArgumentType.getInteger(context, ID_MIN),
-                                        IntegerArgumentType.getInteger(context, ID_MAX))))));
+                                        CommandArgument.getInteger(context, ID_MIN),
+                                        CommandArgument.getInteger(context, ID_MAX))))));
         // get gamemessage [id]
         getCommand.then(Commands.literal(useFullName ? GAME_MESSAGE : GAME_MESSAGE_SHORT)
-                .then(Commands.argument(SINGLE_ID, IntegerArgumentType.integer())
+                .then(Commands.argument(SINGLE_ID, CommandArgument._int())
                         .executes(GetMessage::localGetGameMessage)));
 
         // 显示观战消息
@@ -146,14 +145,14 @@ public class GetMessage {
         getCommand.then(Commands.literal(useFullName ? SPECTATE_MESSAGES : SPECTATE_MESSAGES_SHORT)
                 .then(Commands.literal(ALL)
                         .executes(context -> localGetSpectateMessages(context, Integer.MIN_VALUE, Integer.MAX_VALUE - 1)))
-                .then(Commands.argument(ID_MIN, IntegerArgumentType.integer())
-                        .then(Commands.argument(ID_MAX, IntegerArgumentType.integer())
+                .then(Commands.argument(ID_MIN, CommandArgument._int())
+                        .then(Commands.argument(ID_MAX, CommandArgument._int())
                                 .executes(context -> localGetSpectateMessages(context,
-                                        IntegerArgumentType.getInteger(context, ID_MIN),
-                                        IntegerArgumentType.getInteger(context, ID_MAX))))));
+                                        CommandArgument.getInteger(context, ID_MIN),
+                                        CommandArgument.getInteger(context, ID_MAX))))));
         // get spectatemessage [id]
         getCommand.then(Commands.literal(useFullName ? SPECTATE_MESSAGE : SPECTATE_MESSAGE_SHORT)
-                .then(Commands.argument(SINGLE_ID, IntegerArgumentType.integer())
+                .then(Commands.argument(SINGLE_ID, CommandArgument._int())
                         .executes(GetMessage::localGetSpectateMessage)));
     }
 
@@ -203,7 +202,7 @@ public class GetMessage {
             return 0;
         }
 
-        DebugMessage.get().getZoneMessage(source, IntegerArgumentType.getInteger(context, SINGLE_ID));
+        DebugMessage.get().getZoneMessage(source, CommandArgument.getInteger(context, SINGLE_ID));
         return Command.SINGLE_SUCCESS;
     }
     private static int getZoneMessageByName(CommandContext<CommandSourceStack> context) {
@@ -213,7 +212,7 @@ public class GetMessage {
             return 0;
         }
 
-        DebugMessage.get().getZoneMessage(source, StringArgumentType.getString(context, NAME));
+        DebugMessage.get().getZoneMessage(source, CommandArgument.getString(context, NAME));
         return Command.SINGLE_SUCCESS;
     }
     private static int localGetZoneMessages(CommandContext<CommandSourceStack> context, int min, int max) {
@@ -236,7 +235,7 @@ public class GetMessage {
         }
 
         if (Minecraft.getInstance().player != null) {
-            DebugMessage.get().getZoneMessageLocal(source, IntegerArgumentType.getInteger(context, SINGLE_ID));
+            DebugMessage.get().getZoneMessageLocal(source, CommandArgument.getInteger(context, SINGLE_ID));
         }
         return Command.SINGLE_SUCCESS;
     }
@@ -248,7 +247,7 @@ public class GetMessage {
         }
 
         if (Minecraft.getInstance().player != null) {
-            DebugMessage.get().getZoneMessageLocal(source, StringArgumentType.getString(context, NAME));
+            DebugMessage.get().getZoneMessageLocal(source, CommandArgument.getString(context, NAME));
         }
         return Command.SINGLE_SUCCESS;
     }
@@ -273,7 +272,7 @@ public class GetMessage {
             return 0;
         }
 
-        DebugMessage.get().getTeamMessage(source, IntegerArgumentType.getInteger(context, SINGLE_ID));
+        DebugMessage.get().getTeamMessage(source, CommandArgument.getInteger(context, SINGLE_ID));
         return Command.SINGLE_SUCCESS;
     }
     private static int localGetTeamMessages(CommandContext<CommandSourceStack> context, int min, int max) {
@@ -296,7 +295,7 @@ public class GetMessage {
         }
 
         if (Minecraft.getInstance().player != null) {
-            DebugMessage.get().getTeamMessageLocal(source, IntegerArgumentType.getInteger(context, SINGLE_ID));
+            DebugMessage.get().getTeamMessageLocal(source, CommandArgument.getInteger(context, SINGLE_ID));
         }
         return Command.SINGLE_SUCCESS;
     }
@@ -321,7 +320,7 @@ public class GetMessage {
             return 0;
         }
 
-        DebugMessage.get().getGameMessage(source, IntegerArgumentType.getInteger(context, SINGLE_ID));
+        DebugMessage.get().getGameMessage(source, CommandArgument.getInteger(context, SINGLE_ID));
         return Command.SINGLE_SUCCESS;
     }
     private static int localGetGameMessages(CommandContext<CommandSourceStack> context, int min, int max) {
@@ -344,7 +343,7 @@ public class GetMessage {
         }
 
         if (Minecraft.getInstance().player != null) {
-            DebugMessage.get().getGameMessageLocal(source, IntegerArgumentType.getInteger(context, SINGLE_ID));
+            DebugMessage.get().getGameMessageLocal(source, CommandArgument.getInteger(context, SINGLE_ID));
         }
         return Command.SINGLE_SUCCESS;
     }
@@ -369,7 +368,7 @@ public class GetMessage {
             return 0;
         }
 
-        DebugMessage.get().getSpectateMessage(source, IntegerArgumentType.getInteger(context, SINGLE_ID));
+        DebugMessage.get().getSpectateMessage(source, CommandArgument.getInteger(context, SINGLE_ID));
         return Command.SINGLE_SUCCESS;
     }
     private static int localGetSpectateMessages(CommandContext<CommandSourceStack> context, int min, int max) {
@@ -392,7 +391,7 @@ public class GetMessage {
         }
 
         if (Minecraft.getInstance().player != null) {
-            DebugMessage.get().getSpectateMessageLocal(source, IntegerArgumentType.getInteger(context, SINGLE_ID));
+            DebugMessage.get().getSpectateMessageLocal(source, CommandArgument.getInteger(context, SINGLE_ID));
         }
         return Command.SINGLE_SUCCESS;
     }
