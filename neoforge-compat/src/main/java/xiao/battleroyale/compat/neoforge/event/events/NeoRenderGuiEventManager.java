@@ -2,7 +2,7 @@ package xiao.battleroyale.compat.neoforge.event.events;
 
 import net.neoforged.bus.api.Event;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.client.event.RenderGuiEvent;
+import net.neoforged.neoforge.client.event.RenderHudEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import xiao.battleroyale.api.event.EventPriority;
 import xiao.battleroyale.api.event.EventType;
@@ -50,7 +50,7 @@ public class NeoRenderGuiEventManager {
             return new NeoRenderGuiEvent(event);
         }
 
-        protected void handle(RenderGuiEvent.Post event) {
+        protected void handle(RenderHudEvent.Post event) {
             super.onEvent(event);
         }
     }
@@ -58,30 +58,30 @@ public class NeoRenderGuiEventManager {
     public static class NeoRenderGuiProxyHighest extends NeoRenderGuiProxy {
         static final NeoRenderGuiProxyHighest INSTANCE = new NeoRenderGuiProxyHighest();
         @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.HIGHEST, receiveCanceled = true)
-        public void onEvent(RenderGuiEvent.Post e) { handle(e); }
+        public void onEvent(RenderHudEvent.Post e) { handle(e); }
     }
 
     public static class NeoRenderGuiProxyHigh extends NeoRenderGuiProxy {
         static final NeoRenderGuiProxyHigh INSTANCE = new NeoRenderGuiProxyHigh();
         @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.HIGH, receiveCanceled = true)
-        public void onEvent(RenderGuiEvent.Post e) { handle(e); }
+        public void onEvent(RenderHudEvent.Post e) { handle(e); }
     }
 
     public static class NeoRenderGuiProxyNormal extends NeoRenderGuiProxy {
         static final NeoRenderGuiProxyNormal INSTANCE = new NeoRenderGuiProxyNormal();
         @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.NORMAL, receiveCanceled = true)
-        public void onEvent(RenderGuiEvent.Post e) { handle(e); }
+        public void onEvent(RenderHudEvent.Post e) { handle(e); }
     }
 
     public static class NeoRenderGuiProxyLow extends NeoRenderGuiProxy {
         static final NeoRenderGuiProxyLow INSTANCE = new NeoRenderGuiProxyLow();
         @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOW, receiveCanceled = true)
-        public void onEvent(RenderGuiEvent.Post e) { handle(e); }
+        public void onEvent(RenderHudEvent.Post e) { handle(e); }
     }
 
     public static class NeoRenderGuiProxyLowest extends NeoRenderGuiProxy {
         static final NeoRenderGuiProxyLowest INSTANCE = new NeoRenderGuiProxyLowest();
         @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST, receiveCanceled = true)
-        public void onEvent(RenderGuiEvent.Post e) { handle(e); }
+        public void onEvent(RenderHudEvent.Post e) { handle(e); }
     }
 }

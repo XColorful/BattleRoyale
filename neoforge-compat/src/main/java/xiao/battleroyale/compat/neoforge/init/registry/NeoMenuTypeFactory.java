@@ -3,7 +3,7 @@ package xiao.battleroyale.compat.neoforge.init.registry;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
-import net.neoforged.neoforge.network.IContainerFactory;
+import net.neoforged.neoforge.network.ExtendedMenuSupplier;
 import xiao.battleroyale.api.init.registry.IMenuTypeFactory;
 
 /**
@@ -13,7 +13,7 @@ public class NeoMenuTypeFactory implements IMenuTypeFactory {
 
     @Override
     public <T extends AbstractContainerMenu> MenuType<T> createBlockEntityMenu(IMenuTypeCreationHandler<T> factory) {
-        IContainerFactory<T> neoForgeFactory = factory::create;
+        ExtendedMenuSupplier<T> neoForgeFactory = factory::create;
         return IMenuTypeExtension.create(neoForgeFactory);
     }
 }
