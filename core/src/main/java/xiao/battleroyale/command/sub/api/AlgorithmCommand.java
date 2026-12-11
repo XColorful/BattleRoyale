@@ -7,7 +7,6 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.suggestions.SuggestLiteralString;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
@@ -122,7 +121,10 @@ public class AlgorithmCommand {
                                 .then(Commands.argument(MAX_HANG_TIME, CommandArgument._int(0))
                                         .then(Commands.literal(GAME_PLAYER)
                                                 .then(Commands.argument(TYPE, CommandArgument._word())
-                                                        .suggests(SuggestLiteralString.suggestLiteral(GAME_PLAYERS, STANDING_GAME_PLAYERS))
+                                                        .suggests(CommandArgument._suggests(new String[]{
+                                                                GAME_PLAYERS,
+                                                                STANDING_GAME_PLAYERS
+                                                        }))
                                                         .executes(teleportGamePlayers)
                                                 )
                                         )
@@ -136,7 +138,8 @@ public class AlgorithmCommand {
                 );
     }
 
-    private static final SuggestionProvider<CommandSourceStack> RANGE_TYPE_SUGGESTS = SuggestLiteralString.suggestLiteral(new String[]{
+    private static final SuggestionProvider<CommandSourceStack> RANGE_TYPE_SUGGESTS =
+            CommandArgument._suggests(new String[]{
                     RANDOM_ADJUST_XYZ,
                     RANDOM_ADJUST_XZ_EXPAND_Y,
                     SCALE_XYZ,

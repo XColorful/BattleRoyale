@@ -2,7 +2,6 @@ package xiao.battleroyale.api.event;
 
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.suggestions.SuggestLiteralString;
 import org.jetbrains.annotations.Nullable;
 import xiao.battleroyale.api.event.client.render.SpecialZoneRenderEvent;
 import xiao.battleroyale.api.event.game.finish.*;
@@ -21,6 +20,7 @@ import xiao.battleroyale.api.event.server.utility.SurvivalLobbyTeleportEvent;
 import xiao.battleroyale.api.event.server.utility.SurvivalLobbyTeleportFinishEvent;
 import xiao.battleroyale.api.event.special.RegisterManagerEvent;
 import xiao.battleroyale.api.event.special.TriggerEvent;
+import xiao.battleroyale.api.minecraft.command.CommandArgument;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -111,7 +111,8 @@ public enum CustomEventType {
         return this.name();
     }
 
-    public static final SuggestionProvider<CommandSourceStack> CUSTOM_EVENT_TYPE_SUGGESTS = SuggestLiteralString.suggestLiteral(new String[]{
+    public static final SuggestionProvider<CommandSourceStack> CUSTOM_EVENT_TYPE_SUGGESTS =
+            CommandArgument._suggests(new String[]{
                     // finish
                     GAME_COMPLETE_EVENT.getName(),
                     GAME_COMPLETE_FINISH_EVENT.getName(),

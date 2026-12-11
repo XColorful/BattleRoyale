@@ -2,9 +2,9 @@ package xiao.battleroyale.api.event;
 
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.suggestions.SuggestLiteralString;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
+import xiao.battleroyale.api.minecraft.command.CommandArgument;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -71,7 +71,8 @@ public enum EventType {
         return this.name();
     }
 
-    public static final SuggestionProvider<CommandSourceStack> EVENT_TYPE_SUGGESTS = SuggestLiteralString.suggestLiteral(new String[]{
+    public static final SuggestionProvider<CommandSourceStack> EVENT_TYPE_SUGGESTS =
+            CommandArgument._suggests(new String[]{
                     SERVER_TICK_EVENT.getName(),
 //                    CLIENT_TICK_EVENT.getName(),
                     LIVING_ATTACK_EVENT.getName(),

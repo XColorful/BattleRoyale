@@ -8,7 +8,6 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.suggestions.SuggestLiteralString;
 import net.minecraft.commands.arguments.NbtPathArgument;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.IntArrayTag;
@@ -198,7 +197,8 @@ public class TeamManagerCommand {
                 .then(Commands.literal(CLEAR_VANILLA_TEAM).executes(TeamManagerCommand::clearVanillaTeam));
     }
 
-    private static final SuggestionProvider<CommandSourceStack> DETAIL_LEVEL_SUGGESTS = SuggestLiteralString.suggestLiteral(new String[]{
+    private static final SuggestionProvider<CommandSourceStack> DETAIL_LEVEL_SUGGESTS =
+            CommandArgument._suggests(new String[]{
                     "0", // basic
                     "1", // simple
                     "2", // game
