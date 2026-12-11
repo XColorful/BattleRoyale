@@ -36,12 +36,11 @@ public class UtilityCommand {
                 .requires(CommandLevel.hasPermission(3))
                 .then(Commands.argument(ID, CommandArgument._int())
                         .then(Commands.argument(TYPE, CommandArgument._word())
-                                .suggests((context, builder) -> {
-                                    builder.suggest(SLOT);
-                                    builder.suggest(BLOCK);
-                                    builder.suggest(CHUNK);
-                                    return builder.buildFuture();
-                                })
+                                .suggests(CommandArgument._suggests(new String[]{
+                                        SLOT,
+                                        BLOCK,
+                                        CHUNK
+                                }))
                                 .then(Commands.argument(XYZ, CommandArgument._vec3())
                                         .executes(UtilityCommand::autoLootConfigSimple)
                                         .then(Commands.argument(REPEAT, CommandArgument._int(1))
