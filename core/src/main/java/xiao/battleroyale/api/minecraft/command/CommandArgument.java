@@ -9,7 +9,6 @@ import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.minecraft.advancements.predicates.MinMaxBounds;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.*;
 import net.minecraft.commands.arguments.blocks.BlockInput;
 import net.minecraft.commands.arguments.blocks.BlockPredicateArgument;
@@ -21,6 +20,7 @@ import net.minecraft.commands.arguments.item.ItemInput;
 import net.minecraft.commands.arguments.item.ItemPredicateArgument;
 import net.minecraft.commands.arguments.selector.EntitySelector;
 import net.minecraft.commands.functions.CommandFunction;
+import net.minecraft.commands.suggestions.SuggestLiteralString;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -76,10 +76,10 @@ public class CommandArgument {
      */
     public static SuggestionProvider<CommandSourceStack> _suggests(String[] names) {
         // [1.20.1, 26.4)
-        return (context, builder) -> SharedSuggestionProvider.suggest(names, builder);
+//        return (context, builder) -> SharedSuggestionProvider.suggest(names, builder);
 
         // [26.4, )
-//        return SuggestLiteralString.suggestLiteral(names);
+        return SuggestLiteralString.suggestLiteral(names);
     }
 
     public static ArgumentType<Boolean> _bool() {
