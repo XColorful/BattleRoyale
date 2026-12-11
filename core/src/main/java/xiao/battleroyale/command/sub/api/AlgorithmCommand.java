@@ -7,21 +7,22 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import xiao.battleroyale.BattleRoyale;
 import xiao.battleroyale.api.algorithm.ICircleGrid;
 import xiao.battleroyale.api.algorithm.IGoldenSpiral;
 import xiao.battleroyale.api.algorithm.IRectangleGrid;
+import xiao.battleroyale.api.minecraft.command.CommandArgument;
 import xiao.battleroyale.common.game.team.GamePlayer;
 import xiao.battleroyale.util.ListUtils;
 import xiao.battleroyale.util.Vec3Utils;
-import xiao.battleroyale.api.minecraft.command.CommandArgument;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
 
 import static xiao.battleroyale.command.CommandArg.*;
 
@@ -120,11 +121,10 @@ public class AlgorithmCommand {
                                 .then(Commands.argument(MAX_HANG_TIME, CommandArgument._int(0))
                                         .then(Commands.literal(GAME_PLAYER)
                                                 .then(Commands.argument(TYPE, CommandArgument._word())
-                                                        .suggests((context, builder) -> {
-                                                            builder.suggest(GAME_PLAYERS);
-                                                            builder.suggest(STANDING_GAME_PLAYERS);
-                                                            return builder.buildFuture();
-                                                        })
+                                                        .suggests(CommandArgument._suggests(new String[]{
+                                                                GAME_PLAYERS,
+                                                                STANDING_GAME_PLAYERS
+                                                        }))
                                                         .executes(teleportGamePlayers)
                                                 )
                                         )
@@ -138,14 +138,14 @@ public class AlgorithmCommand {
                 );
     }
 
-    private static final SuggestionProvider<CommandSourceStack> RANGE_TYPE_SUGGESTS = (context, builder) ->
-            SharedSuggestionProvider.suggest(new String[]{
+    private static final SuggestionProvider<CommandSourceStack> RANGE_TYPE_SUGGESTS =
+            CommandArgument._suggests(new String[]{
                     RANDOM_ADJUST_XYZ,
                     RANDOM_ADJUST_XZ_EXPAND_Y,
                     SCALE_XYZ,
                     RANDOM_CIRCLE_XZ_EXPAND_Y,
                     RANDOM_SPHERE_XYZ
-            }, builder);
+            });
 
     private static void applyRandomRange(List<Vec3> vec3List, Vec3 xyz, String rangeType) {
         switch (rangeType) {

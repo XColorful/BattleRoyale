@@ -8,7 +8,6 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.NbtPathArgument;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.IntArrayTag;
@@ -23,9 +22,9 @@ import xiao.battleroyale.BattleRoyale;
 import xiao.battleroyale.api.game.IGameMainManager;
 import xiao.battleroyale.api.game.team.IGameTeamReadApi;
 import xiao.battleroyale.api.game.team.ITeamManager;
+import xiao.battleroyale.api.minecraft.command.CommandArgument;
 import xiao.battleroyale.common.game.team.GamePlayer;
 import xiao.battleroyale.common.game.team.GameTeam;
-import xiao.battleroyale.api.minecraft.command.CommandArgument;
 
 import java.util.List;
 
@@ -198,13 +197,13 @@ public class TeamManagerCommand {
                 .then(Commands.literal(CLEAR_VANILLA_TEAM).executes(TeamManagerCommand::clearVanillaTeam));
     }
 
-    private static final SuggestionProvider<CommandSourceStack> DETAIL_LEVEL_SUGGESTS = (context, builder) ->
-            SharedSuggestionProvider.suggest(new String[]{
+    private static final SuggestionProvider<CommandSourceStack> DETAIL_LEVEL_SUGGESTS =
+            CommandArgument._suggests(new String[]{
                     "0", // basic
                     "1", // simple
                     "2", // game
                     "3" // full
-            }, builder);
+            });
 
     // --------ITeamManager--------
 

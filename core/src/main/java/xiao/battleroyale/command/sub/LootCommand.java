@@ -12,9 +12,9 @@ import net.minecraft.world.phys.Vec3;
 import xiao.battleroyale.BattleRoyale;
 import xiao.battleroyale.api.loot.ICommonInventoryManager;
 import xiao.battleroyale.api.minecraft.InventoryIndex;
+import xiao.battleroyale.api.minecraft.command.CommandArgument;
 import xiao.battleroyale.common.loot.LootStatus;
 import xiao.battleroyale.util.StringUtils;
-import xiao.battleroyale.api.minecraft.command.CommandArgument;
 
 import java.util.List;
 
