@@ -3,9 +3,11 @@ package xiao.battleroyale.api.minecraft.command;
 import com.mojang.brigadier.arguments.*;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.minecraft.advancements.critereon.MinMaxBounds;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.*;
 import net.minecraft.commands.arguments.blocks.BlockInput;
 import net.minecraft.commands.arguments.blocks.BlockPredicateArgument;
@@ -60,6 +62,20 @@ import java.util.function.Predicate;
  * </ul>
  */
 public class CommandArgument {
+
+    /**
+     * <ul>
+     *     <li>[1.20.1, 26.4) 返回 {@code SuggestionProvider<CommandSourceStack>}</li>
+     *     <li>[26.4, ) 返回 {@code SuggestionProvider<CommandSourceStack>}，裸 brigadier provider 会让 SuggestionBox 转换失败</li>
+     * </ul>
+     */
+    public static SuggestionProvider<CommandSourceStack> _suggests(String[] names) {
+        // [1.20.1, 26.4)
+        return (context, builder) -> SharedSuggestionProvider.suggest(names, builder);
+
+        // [26.4, )
+//        return SuggestLiteralString.suggestLiteral(names);
+    }
 
     public static BoolArgumentType _bool() {
         return BoolArgumentType.bool();
