@@ -1,5 +1,11 @@
 ### 0.5.x
 
+#### 0.5.7.2
+- Include license files in the built JAR
+
+26.4neoforge:
+- Update to NeoForge 26.4.0.16-beta
+
 #### 0.5.7.1
 > Add 26.4neoforge
 
