@@ -519,8 +519,8 @@ public class CommandArgument {
 
     /**
      * <ul>
-     *     <li>[1.20.1, 1.21.1) 返回 {@code net.minecraft.commands.CommandFunction}</li>
-     *     <li>[1.21.1, ) 返回 {@code net.minecraft.commands.functions.CommandFunction<CommandSourceStack>}</li>
+     *     <li>[1.20.1, 1.20.4) 返回 {@code net.minecraft.commands.CommandFunction}</li>
+     *     <li>[1.20.4, ) 返回 {@code net.minecraft.commands.functions.CommandFunction<CommandSourceStack>}</li>
      * </ul>
      */
     public static Collection<CommandFunction<CommandSourceStack>> getFunctions(CommandContext<CommandSourceStack> context, String name) throws CommandSyntaxException {
