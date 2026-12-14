@@ -1,4 +1,12 @@
 # 自定义大逃杀 | Custom BattleRoyale
+<p align="center">
+  <a href="https://www.curseforge.com/minecraft/mc-mods/custom-battleroyale/files">
+    <img src="https://img.shields.io/badge/License-GPL--3.0--or--later-green" alt="License: GPL-3.0-or-later">
+    <img src="https://img.shields.io/modrinth/v/5cs8CYZE?label=Latest&color=blue" alt="Latest Version">
+    <br>
+    <img src="https://cf.way2muchnoise.eu/versions/1277855.svg" alt="CurseForge Versions">
+  </a>
+</p>
 
 [中文](#自定义大逃杀) | [English](#custom-battleroyale)
 
