@@ -52,6 +52,8 @@ tasks.withType(ProcessResources).configureEach {
             mod_description        : mod_description,
             mod_issue_url          : mod_issue_url,
             mod_display_url        : mod_display_url,
+            mod_icon_file          : mod_icon_file,
+            mod_banner_file        : mod_banner_file,
             mod_logo_file          : mod_logo_file,
             pack_description       : pack_description,
             pack_format            : pack_format,
