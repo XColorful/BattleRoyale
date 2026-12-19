@@ -12,7 +12,8 @@
 
 [中文](#自定义大逃杀) | [English](#custom-battleroyale)
 
-[![1:1艾伦格](pic/Erangle%20Pochinki%2016：9.png)](https://space.bilibili.com/300364311)
+[![1:1艾伦格](pic/Erangle%20Pochinki%2016：9.png)](https://www.planetminecraft.com/project/pubg-erangel-amp-miramar-8000x8000/)
+> (Unofficial) [PUBG Erangel & Miramar 8000x8000](https://www.planetminecraft.com/project/pubg-erangel-amp-miramar-8000x8000/) map
 
 # 自定义大逃杀
 
