@@ -1,5 +1,12 @@
 ### 0.5.x
 
+#### 0.5.7.3
+26.2neoforge+:
+- Add mod icon to mod list sidebar
+
+26.4neoforge:
+- Reapply Iris Shaders compatibility
+
 #### 0.5.7.2
 - Include license files in the built JAR
 
