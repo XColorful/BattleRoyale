@@ -237,8 +237,7 @@ public class CommandArgument {
     }
 
     public static <T> ResourceArgument<T> _resource(CommandBuildContext context, ResourceKey<? extends Registry<T>> key) {
-//        return ResourceArgument.getStructure(context, name);
-        return ResourceKeyArgument.getStructure(context, name);
+        return ResourceArgument.resource(context, key);
     }
 
     public static <T> ResourceOrTagArgument<T> _resourceOrTag(CommandBuildContext context, ResourceKey<? extends Registry<T>> key) {
@@ -456,7 +455,8 @@ public class CommandArgument {
         return ResourceArgument.getAttribute(context, name);
     }
     public static Holder.Reference<Structure> getStructure(CommandContext<CommandSourceStack> context, String name) throws CommandSyntaxException {
-        return ResourceArgument.getStructure(context, name);
+//        return ResourceArgument.getStructure(context, name);
+        return ResourceKeyArgument.getStructure(context, name);
     }
     public static Holder.Reference<EntityType<?>> getSummonableEntityType(CommandContext<CommandSourceStack> context, String name) throws CommandSyntaxException {
         return ResourceArgument.getSummonableEntityType(context, name);
