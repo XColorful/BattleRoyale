@@ -93,5 +93,5 @@ Default to surfacing uncertainty, not hiding it.
 
 ## Rule 11 — User Authorization
 
-Always use the user's local Git identity. Never use an Agent identity.  
+Always use the user's local Git identity. Never use an Agent identity.
 Remote pushes require user testing, verification, and explicit approval before execution.
